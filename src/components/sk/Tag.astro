@@ -1,0 +1,31 @@
+---
+interface Props {
+  ton?: 'gruen' | 'ocker' | 'neutral';
+}
+
+const { ton = 'neutral' } = Astro.props;
+---
+
+<span class:list={['sk-tag', `sk-tag--${ton}`]}><slot /></span>
+
+<style>
+  .sk-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    border-radius: var(--sk-radius-pill);
+    background: var(--sk-flaeche);
+    font-family: var(--sk-font-head);
+    font-size: 13px;
+    line-height: 1.2;
+  }
+  .sk-tag--neutral {
+    color: var(--sk-schrift);
+  }
+  .sk-tag--gruen {
+    color: var(--sk-gruen);
+  }
+  .sk-tag--ocker {
+    color: var(--sk-ocker);
+  }
+</style>

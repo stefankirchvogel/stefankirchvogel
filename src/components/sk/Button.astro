@@ -1,0 +1,66 @@
+---
+interface Props {
+  href: string;
+  variant?: 'primary' | 'secondary' | 'invert';
+  arrow?: boolean;
+  class?: string;
+}
+
+const { href, variant = 'primary', arrow = false, class: className = '' } = Astro.props;
+---
+
+<a href={href} class:list={['sk-btn', `sk-btn--${variant}`, className]}>
+  <slot />{arrow && <span aria-hidden="true"> →</span>}
+</a>
+
+<style>
+  .sk-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 52px;
+    padding: 0 28px;
+    border: 1px solid transparent;
+    border-radius: var(--sk-radius-pill);
+    font-family: var(--sk-font-body);
+    font-weight: 600;
+    font-size: 16px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      background 0.15s,
+      border-color 0.15s,
+      color 0.15s;
+  }
+  .sk-btn:focus-visible {
+    outline: 2px solid var(--sk-gruen);
+    outline-offset: 3px;
+  }
+
+  .sk-btn--primary {
+    background: var(--sk-gruen);
+    color: var(--sk-kreide);
+  }
+  .sk-btn--primary:hover {
+    background: var(--sk-gruen-hover);
+  }
+
+  .sk-btn--secondary {
+    border-color: var(--sk-rand);
+    color: var(--sk-schrift);
+  }
+  .sk-btn--secondary:hover {
+    border-color: var(--sk-schrift);
+  }
+
+  .sk-btn--invert {
+    background: var(--sk-kreide);
+    color: var(--sk-schrift);
+  }
+  .sk-btn--invert:hover {
+    background: var(--sk-weiss);
+  }
+  .sk-btn--invert:focus-visible {
+    outline-color: var(--sk-kreide);
+  }
+</style>

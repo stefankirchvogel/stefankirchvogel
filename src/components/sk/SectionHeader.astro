@@ -1,0 +1,34 @@
+---
+interface Props {
+  nummer?: string;
+  label: string;
+  as?: 'h1' | 'h2';
+}
+
+const { nummer, label, as: Tag = 'h2' } = Astro.props;
+---
+
+<header class="sk-sh">
+  <p class="sk-sh__label">{nummer ? `${nummer} / ${label}` : label}</p>
+  <Tag class="sk-sh__title"><slot /></Tag>
+</header>
+
+<style>
+  .sk-sh {
+    margin-bottom: 40px;
+  }
+  .sk-sh__label {
+    margin: 0 0 16px;
+    font-family: var(--sk-font-head);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--sk-label, var(--sk-gruen));
+  }
+  .sk-sh__title {
+    margin: 0;
+    font-size: clamp(28px, 4vw, 40px);
+    line-height: 1.15;
+    color: var(--sk-head, var(--sk-schrift));
+  }
+</style>

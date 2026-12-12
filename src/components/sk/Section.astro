@@ -1,0 +1,40 @@
+---
+interface Props {
+  id?: string;
+  variant?: 'hell' | 'kohle';
+  divider?: boolean;
+  class?: string;
+}
+
+const { id, variant = 'hell', divider = false, class: className = '' } = Astro.props;
+---
+
+<section id={id} class:list={['sk-section', `sk-section--${variant}`, className]}>
+  <div class="sk-container">
+    {divider && <hr class="sk-section__divider" />}
+    <slot />
+  </div>
+</section>
+
+<style>
+  .sk-section {
+    padding-block: calc(var(--sk-section) / 2);
+  }
+
+  .sk-section--kohle {
+    padding-block: var(--sk-section);
+    background: var(--sk-kohle);
+    color: var(--sk-kreide);
+    /* Farben für alles, was in diesem Abschnitt liegt */
+    --sk-label: var(--sk-auf-kohle-akzent);
+    --sk-head: var(--sk-kreide);
+    --sk-text: var(--sk-auf-kohle-text);
+    --sk-hl: var(--sk-auf-kohle-akzent);
+  }
+
+  .sk-section__divider {
+    margin: 0 0 40px;
+    border: 0;
+    border-top: 1px solid var(--sk-linie);
+  }
+</style>
