@@ -34,14 +34,28 @@ const erste = szenen[0];
   </div>
   <div class="sk-term__body">
     {
-      erste?.zeilen.map((zeile) => (
-        <p class={`sk-term__zeile sk-term__zeile--${zeile.typ}`}>
-          <span class="sk-term__prefix">{prefix[zeile.typ]} </span>
-          <span>{zeile.text}</span>
-        </p>
-      ))
+        szenen.map((szene) => (
+        <div class="sk-term__mass" aria-hidden="true">
+            {szene.zeilen.map((zeile) => (
+            <p class={`sk-term__zeile sk-term__zeile--${zeile.typ}`}>
+                <span class="sk-term__prefix">{prefix[zeile.typ]} </span>
+                <span>{zeile.text}</span>
+            </p>
+            ))}
+        </div>
+        ))
     }
-  </div>
+    <div class="sk-term__ausgabe">
+        {
+        erste?.zeilen.map((zeile) => (
+            <p class={`sk-term__zeile sk-term__zeile--${zeile.typ}`}>
+            <span class="sk-term__prefix">{prefix[zeile.typ]} </span>
+            <span>{zeile.text}</span>
+            </p>
+        ))
+        }
+    </div>
+    </div>
 </figure>
 
 <script>
@@ -57,7 +71,7 @@ const erste = szenen[0];
       term.dataset.ready = 'true';
 
       const szenen: Szene[] = JSON.parse(term.dataset.szenen ?? '[]');
-      const body = term.querySelector<HTMLElement>('.sk-term__body');
+      const body = term.querySelector<HTMLElement>('.sk-term__ausgabe');
       const tabs = Array.from(term.querySelectorAll<HTMLButtonElement>('.sk-term__tab'));
       if (!body || szenen.length === 0) return;
       const ausgabe: HTMLElement = body;
@@ -185,12 +199,32 @@ const erste = szenen[0];
     outline-offset: 2px;
   }
 
+.sk-term__body {
+  display: grid;
+  padding: 24px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+/* Alle Ebenen liegen in derselben Zelle übereinander */
+.sk-term__body > * {
+  grid-area: 1 / 1;
+}
+/* Unsichtbare Messebenen: bestimmen die Höhe */
+.sk-term__mass {
+  visibility: hidden;
+}
+/* Platz für den Cursor mit einrechnen, damit er keinen Extra-Umbruch erzeugt */
+.sk-term__mass .sk-term__zeile:last-child::after {
+  content: '▍';
+  margin-left: 2px;
+}
+
+@media (max-width: 640px) {
   .sk-term__body {
-    min-height: 17em;
-    padding: 24px;
-    font-size: 14px;
-    line-height: 1.7;
+    padding: 20px;
+    font-size: 13px;
   }
+}
   .sk-term__zeile {
     margin: 0 0 12px;
   }

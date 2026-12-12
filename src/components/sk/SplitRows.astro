@@ -114,11 +114,26 @@ const { erste = false } = Astro.props;
     color: var(--sk-gruen);
   }
 
-  @media (max-width: 900px) {
+    @media (max-width: 900px) {
     .sk-row {
-      grid-template-columns: 1fr;
-      gap: 32px;
-      padding-block: 40px;
+        grid-template-columns: 1fr;
+        gap: 32px;
+        padding-block: 40px;
+    }
+
+    /* Logo auf dem Handy mittig in der vollen Breite */
+    .sk-row__titel :global(.sk-partner) {
+        display: flex;
+    }
+
+    /* Animation auf dem Handy unter den Text */
+    .sk-row__inhalt {
+        display: flex;
+        flex-direction: column;
+    }
+    .sk-row__inhalt :global(.sk-netz) {
+        order: 1;
+        margin: 32px auto 0;
     }
   }
 </style>
