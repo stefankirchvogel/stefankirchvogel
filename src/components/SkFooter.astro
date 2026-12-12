@@ -1,0 +1,177 @@
+---
+import SkLogo from '~/assets/images/sk-logo.svg';
+
+interface FooterLink {
+  text?: string;
+  href?: string;
+}
+
+interface Props {
+  beschreibung?: string;
+  links?: Array<{ title?: string; links: Array<FooterLink> }>;
+  kontakt?: Array<FooterLink>;
+  secondaryLinks?: Array<FooterLink>;
+  footNote?: string;
+}
+
+const { beschreibung = '', links = [], kontakt = [], secondaryLinks = [], footNote = '' } = Astro.props;
+---
+
+<footer class="sk-footer">
+  <div class="sk-footer__inner">
+    <div class="sk-footer__top">
+      <div class="sk-footer__brand">
+        <a href="/" class="sk-brand" aria-label="Stefan Kirchvogel – Startseite">
+          <SkLogo width={36} height={36} aria-hidden="true" />
+          <span class="sk-brand__name">stefan<br />kirchvogel</span>
+        </a>
+        {beschreibung && <p class="sk-footer__text">{beschreibung}</p>}
+      </div>
+
+      {
+        links.map((col) => (
+          <div class="sk-footer__col">
+            {col.title && <p class="sk-footer__title">{col.title}</p>}
+            <ul>
+              {col.links.map((item) => (
+                <li>
+                  <a href={item.href}>{item.text}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+
+      {
+        kontakt.length > 0 && (
+          <div class="sk-footer__col">
+            <p class="sk-footer__title">Kontakt</p>
+            <ul>
+              {kontakt.map((item) => (
+                <li>{item.href ? <a href={item.href}>{item.text}</a> : <span>{item.text}</span>}</li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
+    </div>
+
+    <div class="sk-footer__bottom">
+      <p>{footNote}</p>
+      <ul class="sk-footer__legal">
+        {
+          secondaryLinks.map((item) => (
+            <li>
+              <a href={item.href}>{item.text}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .sk-footer {
+    margin-top: var(--sk-section);
+    background: var(--sk-kreide);
+    border-top: 1px solid var(--sk-linie);
+  }
+  .sk-footer__inner {
+    max-width: var(--sk-container);
+    margin: 0 auto;
+    padding: 64px 32px 32px;
+  }
+  .sk-footer__top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 48px;
+    padding-bottom: 48px;
+  }
+  .sk-footer__brand {
+    flex: 2 1 320px;
+  }
+  .sk-footer__col {
+    flex: 1 1 160px;
+  }
+
+  .sk-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--sk-schrift);
+    text-decoration: none;
+  }
+  .sk-brand__name {
+    font-family: var(--sk-font-head);
+    font-weight: 600;
+    font-size: 15px;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+  }
+  .sk-footer__text {
+    max-width: 380px;
+    margin-top: 16px;
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--sk-schiefer);
+  }
+
+  .sk-footer__title {
+    margin-bottom: 16px;
+    font-family: var(--sk-font-head);
+    font-weight: 500;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--sk-schrift);
+  }
+  .sk-footer ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .sk-footer__col li + li {
+    margin-top: 10px;
+  }
+  .sk-footer__col a,
+  .sk-footer__col span,
+  .sk-footer__legal a {
+    font-size: 14px;
+    color: var(--sk-schiefer);
+    text-decoration: none;
+  }
+  .sk-footer a:hover {
+    color: var(--sk-gruen);
+  }
+  .sk-footer a:focus-visible {
+    outline: 2px solid var(--sk-gruen);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  .sk-footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 24px;
+    border-top: 1px solid var(--sk-linie);
+    font-size: 13px;
+    color: var(--sk-schiefer);
+  }
+  .sk-footer__legal {
+    display: flex;
+    gap: 24px;
+  }
+  .sk-footer__legal a {
+    font-size: 13px;
+  }
+
+  @media (max-width: 640px) {
+    .sk-footer__inner {
+      padding: 48px 20px 24px;
+    }
+  }
+</style>

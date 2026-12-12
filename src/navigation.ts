@@ -16,6 +16,7 @@ export const headerData = {
 };
 
 export const footerData = {
+  beschreibung: 'Experte für SEO, Daten und KI aus Köln. Ihr Unternehmen verdient es, gesehen zu werden.',
   links: [
     {
       title: 'Leistungen',
@@ -25,20 +26,15 @@ export const footerData = {
         { text: 'Data Analytics', href: getPermalink('/data-analytics') },
       ],
     },
-    {
-      title: 'Stefan Kirchvogel',
-      links: [
-        { text: 'Über mich', href: getPermalink('/ueber-mich') },
-        { text: 'Kontakt', href: getPermalink('/#kontakt') },
-      ],
-    },
+  ],
+  kontakt: [
+    { text: 'Email', href: 'mailto:ich@stefankirchvogel.de' },
+    { text: 'Telefon', href: 'tel:0221' },
+    { text: 'LinkedIn', href: 'https://www.linkedin.com/in/stefan-kirchvogel' },
   ],
   secondaryLinks: [
     { text: 'Impressum', href: getPermalink('/impressum') },
     { text: 'Datenschutz', href: getPermalink('/datenschutz') },
   ],
-  socialLinks: [
-    { ariaLabel: 'LinkedIn', icon: 'tabler:brand-linkedin', href: 'https://www.linkedin.com/in/stefan-kirchvogel' },
-  ],
-  footNote: `© ${new Date().getFullYear()} Stefan Kirchvogel · IT- & Unternehmensberatung Köln`,
+  footNote: `© ${new Date().getFullYear()} Stefan Kirchvogel. Alle Rechte vorbehalten.`,
 };
