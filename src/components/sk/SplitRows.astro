@@ -1,0 +1,124 @@
+---
+interface Props {
+  erste?: boolean;
+}
+
+const { erste = false } = Astro.props;
+---
+
+<div class:list={['sk-row', { 'sk-row--erste': erste }]}>
+  <div class="sk-row__titel"><slot name="titel" /></div>
+  <div class="sk-row__inhalt"><slot /></div>
+</div>
+
+<style>
+  .sk-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    gap: 64px;
+    align-items: center;
+    padding-block: 56px;
+    border-top: 1px solid var(--sk-linie);
+    }
+    .sk-row--erste {
+        padding-top: 0;
+        border-top: 0;
+    }
+
+    .sk-row__titel :global(.sk-sh) {
+        margin-bottom: 0;
+    }
+    .sk-row__titel :global(h3) {
+    margin: 0;
+    font-size: var(--sk-fs-h2);
+    line-height: 1.2;
+    color: var(--sk-schrift);
+    }
+.sk-row__titel :global(.sk-partner) {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.sk-row__titel :global(.sk-partner h3) {
+  align-self: stretch;
+}
+
+.sk-row__titel :global(.sk-partner-logo) {
+  display: inline-block;
+  margin-top: 32px;
+  transition: opacity 0.2s;
+}
+.sk-row__titel :global(.sk-partner-logo svg) {
+  display: block;
+  width: auto;
+  height: 120px;
+}
+
+.sk-row__titel :global(.sk-partner-logo:hover),
+.sk-row__titel :global(.sk-partner-logo:focus-visible) {
+  opacity: 1;
+  animation: sk-wackeln 0.5s ease-in-out;
+}
+.sk-row__titel :global(.sk-partner-logo:focus-visible) {
+  outline: 2px solid var(--sk-gruen);
+  outline-offset: 6px;
+  border-radius: 6px;
+}
+
+@keyframes sk-wackeln {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  20% {
+    transform: rotate(-8deg);
+  }
+  40% {
+    transform: rotate(6deg);
+  }
+  60% {
+    transform: rotate(-4deg);
+  }
+  80% {
+    transform: rotate(2deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sk-row__titel :global(.sk-partner-logo:hover),
+  .sk-row__titel :global(.sk-partner-logo:focus-visible) {
+    animation: none;
+  }
+}
+  .sk-row__inhalt {
+    font-size: var(--sk-fs-body, 18px);
+    line-height: 1.65;
+    color: var(--sk-schiefer);
+  }
+  .sk-row__inhalt :global(p) {
+    margin: 0 0 16px;
+  }
+  .sk-row__inhalt :global(ul) {
+    margin: 0;
+    padding-left: 20px;
+    list-style: disc;
+  }
+  .sk-row__inhalt :global(li + li) {
+    margin-top: 8px;
+  }
+  .sk-row__inhalt :global(li::marker) {
+    color: var(--sk-gruen);
+  }
+  .sk-row__inhalt :global(a) {
+    color: var(--sk-gruen);
+  }
+
+  @media (max-width: 900px) {
+    .sk-row {
+      grid-template-columns: 1fr;
+      gap: 32px;
+      padding-block: 40px;
+    }
+  }
+</style>

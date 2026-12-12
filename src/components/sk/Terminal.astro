@@ -1,0 +1,223 @@
+---
+export interface TerminalZeile {
+  typ: 'frage' | 'code' | 'antwort';
+  text: string;
+}
+export interface TerminalSzene {
+  name: string;
+  zeilen: TerminalZeile[];
+}
+
+interface Props {
+  szenen: TerminalSzene[];
+  beschreibung?: string;
+}
+
+const { szenen, beschreibung = 'Beispiele, wie Geschäftsfragen in Technik übersetzt werden' } = Astro.props;
+const prefix = { frage: '>', code: '$', antwort: '→' } as const;
+const erste = szenen[0];
+---
+
+<figure class="sk-term" data-szenen={JSON.stringify(szenen)}>
+  <figcaption class="sk-term__sr">{beschreibung}</figcaption>
+  <div class="sk-term__bar">
+    <span class="sk-term__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <div class="sk-term__tabs">
+      {
+        szenen.map((szene, i) => (
+          <button type="button" class="sk-term__tab" aria-pressed={i === 0 ? 'true' : 'false'}>
+            {szene.name}
+          </button>
+        ))
+      }
+    </div>
+  </div>
+  <div class="sk-term__body">
+    {
+      erste?.zeilen.map((zeile) => (
+        <p class={`sk-term__zeile sk-term__zeile--${zeile.typ}`}>
+          <span class="sk-term__prefix">{prefix[zeile.typ]} </span>
+          <span>{zeile.text}</span>
+        </p>
+      ))
+    }
+  </div>
+</figure>
+
+<script>
+  type Zeile = { typ: 'frage' | 'code' | 'antwort'; text: string };
+  type Szene = { name: string; zeilen: Zeile[] };
+
+  const PREFIX: Record<Zeile['typ'], string> = { frage: '>', code: '$', antwort: '→' };
+  const warte = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+  function initTerminals() {
+    document.querySelectorAll<HTMLElement>('.sk-term').forEach((term) => {
+      if (term.dataset.ready) return;
+      term.dataset.ready = 'true';
+
+      const szenen: Szene[] = JSON.parse(term.dataset.szenen ?? '[]');
+      const body = term.querySelector<HTMLElement>('.sk-term__body');
+      const tabs = Array.from(term.querySelectorAll<HTMLButtonElement>('.sk-term__tab'));
+      if (!body || szenen.length === 0) return;
+      const ausgabe: HTMLElement = body;
+
+      const ruhig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let lauf = 0;
+
+      const markiereTab = (i: number) =>
+        tabs.forEach((tab, j) => tab.setAttribute('aria-pressed', String(i === j)));
+
+      async function spiele(i: number) {
+        const meinLauf = ++lauf;
+        markiereTab(i);
+        ausgabe.innerHTML = '';
+
+        for (const zeile of szenen[i].zeilen) {
+          if (meinLauf !== lauf) return;
+
+          const p = document.createElement('p');
+          p.className = `sk-term__zeile sk-term__zeile--${zeile.typ}`;
+          const prefix = document.createElement('span');
+          prefix.className = 'sk-term__prefix';
+          prefix.textContent = `${PREFIX[zeile.typ]} `;
+          const text = document.createElement('span');
+          p.append(prefix, text);
+          ausgabe.append(p);
+
+          if (ruhig) {
+            text.textContent = zeile.text;
+            continue;
+          }
+
+          ausgabe.querySelectorAll('.is-cursor').forEach((el) => el.classList.remove('is-cursor'));
+          p.classList.add('is-cursor');
+
+          const tempo = zeile.typ === 'code' ? 16 : 26;
+          for (const zeichen of zeile.text) {
+            if (meinLauf !== lauf) return;
+            text.textContent += zeichen;
+            await warte(tempo);
+          }
+          await warte(450);
+        }
+
+        if (ruhig) return;
+        await warte(4000);
+        if (meinLauf === lauf) spiele((i + 1) % szenen.length);
+      }
+
+      tabs.forEach((tab, j) => tab.addEventListener('click', () => spiele(j)));
+
+      const beobachter = new IntersectionObserver(
+        (eintraege) => {
+          if (eintraege.some((e) => e.isIntersecting)) {
+            beobachter.disconnect();
+            if (!ruhig) spiele(0);
+          }
+        },
+        { threshold: 0.3 }
+      );
+      beobachter.observe(term);
+    });
+  }
+
+  initTerminals();
+  document.addEventListener('astro:page-load', initTerminals);
+</script>
+
+<style is:global>
+  .sk-term {
+    margin: 0;
+    overflow: hidden;
+    background: var(--sk-kohle);
+    border-radius: var(--sk-radius-card);
+    box-shadow: 0 20px 50px rgb(22 24 27 / 0.15);
+    font-family: var(--sk-font-head);
+  }
+  .sk-term__sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .sk-term__bar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 16px;
+    border-bottom: 1px solid rgb(255 255 255 / 0.08);
+  }
+  .sk-term__dots {
+    display: flex;
+    gap: 6px;
+  }
+  .sk-term__dots i {
+    display: block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #3a3d42;
+  }
+  .sk-term__tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .sk-term__tab {
+    padding: 4px 10px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    font: inherit;
+    font-size: 12px;
+    color: var(--sk-auf-kohle-text);
+    cursor: pointer;
+  }
+  .sk-term__tab[aria-pressed='true'] {
+    background: rgb(255 255 255 / 0.08);
+    color: var(--sk-kreide);
+  }
+  .sk-term__tab:focus-visible {
+    outline: 2px solid var(--sk-auf-kohle-akzent);
+    outline-offset: 2px;
+  }
+
+  .sk-term__body {
+    min-height: 17em;
+    padding: 24px;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  .sk-term__zeile {
+    margin: 0 0 12px;
+  }
+  .sk-term__prefix {
+    color: #6b7077;
+  }
+  .sk-term__zeile--frage {
+    color: var(--sk-auf-kohle-text);
+  }
+  .sk-term__zeile--code {
+    color: var(--sk-auf-kohle-akzent);
+  }
+  .sk-term__zeile--antwort {
+    color: var(--sk-kreide);
+  }
+  .sk-term__zeile--antwort .sk-term__prefix {
+    color: var(--sk-auf-kohle-akzent);
+  }
+  .sk-term__zeile.is-cursor::after {
+    content: '▍';
+    margin-left: 2px;
+    color: var(--sk-auf-kohle-akzent);
+    animation: sk-term-blink 1s steps(1) infinite;
+  }
+  @keyframes sk-term-blink {
+    50% {
+      opacity: 0;
+    }
+  }
+</style>

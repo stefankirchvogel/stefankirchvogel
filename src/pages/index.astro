@@ -10,8 +10,12 @@ import WhyMe from '~/components/sk/WhyMe.astro';
 import Steps from '~/components/sk/Steps.astro';
 import Faq from '~/components/sk/Faq.astro';
 import CtaBand from '~/components/sk/CtaBand.astro';
+import SplitRow from '~/components/sk/SplitRows.astro';
+import Terminal from '~/components/sk/Terminal.astro';
+import NetzwerkAnimation from '~/components/sk/NetworkAnimation.astro';
 import portrait from '~/assets/images/sk_home.webp';
 import bildSeo from '~/assets/images/seo_sichtbarkeit_baum.png';
+import FkLogo from '~/assets/images/fk-logo.svg';
 
 
 const metadata = {
@@ -47,8 +51,8 @@ const metadata = {
     </Fragment>
   </Hero>
 
-  <Section id="leistungen" divider>
-    <SectionHeader nummer="01" label="Leistungen">
+  <Section id="leistungen" nummer="01" label="Leistungen">
+    <SectionHeader zentriert>
       Drei Wege durch den Wald, ein Ziel: <span class="sk-hl">Klare Sicht.</span>
     </SectionHeader>
 
@@ -86,31 +90,85 @@ const metadata = {
     </div>
   </Section>
 
-  <Section divider>
-    <WhyMe
-      nummer="02"
-      label="Warum ich"
-      punkte={[
+<Section nummer="02" label="Warum ich">
+  <SplitRow erste>
+    <SectionHeader slot="titel">
+      Ich spreche <span class="sk-hl"><br />Nerd & Business.</span>
+    </SectionHeader>
+    <Terminal
+      szenen={[
         {
-          titel: 'Beide Sprachen',
-          text: 'Ich verstehe Ihre Geschäftsfrage und baue die technische Antwort – ohne Übersetzungsverluste.',
+          name: 'seo',
+          zeilen: [
+            { typ: 'frage', text: 'Geschäftsführung: „Warum finden uns Kunden in Köln nicht?“' },
+            { typ: 'code', text: 'crawl ihre-website.de --check indexierung,ladezeit,local' },
+            { typ: 'code', text: 'serp "steuerberater köln" --google --ki-antworten' },
+            {
+              typ: 'antwort',
+              text: '„Ihre Standortseite ist nicht indexiert, in KI-Antworten fehlen Sie ganz. Hier sind drei Maßnahmen – sortiert nach Wirkung.“',
+            },
+          ],
         },
         {
-          titel: 'Direkt, ohne Agentur',
-          text: 'Sie sprechen immer mit mir. Keine Juniors, keine Weitergabe, kurze Wege.',
+          name: 'engineering',
+          zeilen: [
+            { typ: 'frage', text: 'Vertrieb: „Jeden Montag führen wir fünf Excel-Listen zusammen.“' },
+            { typ: 'code', text: 'connect crm shop buchhaltung --to warehouse' },
+            { typ: 'code', text: 'schedule pipeline --taeglich 06:00' },
+            {
+              typ: 'antwort',
+              text: '„Ab sofort liegt alles jeden Morgen automatisch an einem Ort. Ihr Montag gehört wieder dem Verkaufen.“',
+            },
+          ],
         },
         {
-          titel: 'Starkes Netzwerk',
-          text: 'Für Design und Kreation arbeite ich mit der Kölner Agentur <a href="https://farbenkollektiv.de">farbenkollektiv</a> zusammen.',
+          name: 'analytics',
+          zeilen: [
+            { typ: 'frage', text: 'Geschäftsführung: „Welche Kunden verlieren wir gerade?“' },
+            { typ: 'code', text: 'SELECT kunde, umsatz_q3 - umsatz_q2 AS delta FROM umsatz ORDER BY delta;' },
+            {
+              typ: 'antwort',
+              text: '„12 Stammkunden kaufen 30 % weniger. Hier ist die Liste – und das Dashboard, das es künftig früher zeigt.“',
+            },
+          ],
         },
       ]}
-    >
-      Ich spreche <span class="sk-hl">Nerd & Business.</span>
-    </WhyMe>
-  </Section>
+    />
+  </SplitRow>
 
-  <Section variant="kohle">
-    <SectionHeader nummer="03" label="Ablauf">In drei Schritten zum Ergebnis.</SectionHeader>
+  <SplitRow>
+    <h3 slot="titel">Direkt,<br /> <span class="sk-hl">ohne Agentur.</span></h3>
+    <p>
+      Bei mir sprechen Sie vom <b>ersten Termin bis zum Ergebnis mit derselben Person</b>. Dazwischen sitzt Kein Key Account Manager, 
+      kein Projektleiter, kein Junior. 
+    </p>
+    <ul>
+      <li><b>Keine stille Post:</b> Was Sie mir erklären, muss niemand weitergeben.</li>
+      <li><b>Kurze Wege:</b> Entscheidungen in Stunden statt in Abstimmungsschleifen.</li>
+      <li><b>Sie bezahlen Arbeit an Ihrem Projekt:</b> keinen Agentur-Overhead.</li>
+      <li>Ich kenne Ihr Projekt auch in sechs Monaten noch im Detail.</li>
+    </ul>
+  </SplitRow>
+
+  <SplitRow>
+  <div slot="titel" class="sk-partner">
+    <h3>Starke <span class="sk-hl">Partner</span><br />an der Seite.</h3>
+    <a href="https://farbenkollektiv.de" class="sk-partner-logo" aria-label="farbenkollektiv – Kölner Kreativagentur">
+      <FkLogo height={64} aria-hidden="true" />
+    </a>
+  </div>
+  <NetzwerkAnimation />
+    <p>
+      Für <b>Design und Kreation</b> arbeite ich eng mit der <b>Kölner Kreativagentur{' '}
+      <a href="https://farbenkollektiv.de">farbenkollektiv</a></b> zusammen. Für zusätzliche Inhalte wie Texte, Bilder, 
+      Grafiken bis hin zu ganzen Kampagnen und Webseiten ist diese Partnerschaft direkt und unkompliziert. Sie briefen einmal 
+      und bekommen ein <b>Kreativkonzept was mit der Technik Hand in Hand geht</b>.
+    </p>
+  </SplitRow>
+</Section>
+
+<Section variant="kohle" nummer="03" label="Ablauf">
+  <SectionHeader zentriert>In drei Schritten zum Ergebnis.</SectionHeader>
     <Steps
       schritte={[
         {
@@ -129,7 +187,7 @@ const metadata = {
     />
   </Section>
 
-  <Section id="faq">
+  <Section id="faq" nummer="04" label="FAQ">
     <Faq
       nummer="04"
       fragen={[

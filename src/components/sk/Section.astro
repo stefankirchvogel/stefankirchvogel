@@ -3,15 +3,32 @@ interface Props {
   id?: string;
   variant?: 'hell' | 'kohle';
   divider?: boolean;
+  nummer?: string;
+  label?: string;
   class?: string;
 }
 
-const { id, variant = 'hell', divider = false, class: className = '' } = Astro.props;
+const { id, variant = 'hell', divider = false, nummer, label, class: className = '' } = Astro.props;
+const labelText = label ? (nummer ? `${nummer} / ${label}` : label) : undefined;
 ---
 
 <section id={id} class:list={['sk-section', `sk-section--${variant}`, className]}>
   <div class="sk-container">
-    {divider && <hr class="sk-section__divider" />}
+    {
+      labelText ? (
+        <div class="sk-section__divider">
+          <span class="sk-section__linie" />
+          <p class="sk-section__label">{labelText}</p>
+          <span class="sk-section__linie" />
+        </div>
+      ) : (
+        divider && (
+          <div class="sk-section__divider">
+            <span class="sk-section__linie" />
+          </div>
+        )
+      )
+    }
     <slot />
   </div>
 </section>
@@ -25,16 +42,32 @@ const { id, variant = 'hell', divider = false, class: className = '' } = Astro.p
     padding-block: var(--sk-section);
     background: var(--sk-kohle);
     color: var(--sk-kreide);
-    /* Farben für alles, was in diesem Abschnitt liegt */
     --sk-label: var(--sk-auf-kohle-akzent);
     --sk-head: var(--sk-kreide);
     --sk-text: var(--sk-auf-kohle-text);
     --sk-hl: var(--sk-auf-kohle-akzent);
+    --sk-trennlinie: rgb(255 255 255 / 0.12);
   }
 
   .sk-section__divider {
-    margin: 0 0 40px;
-    border: 0;
-    border-top: 1px solid var(--sk-linie);
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 48px;
+  }
+  .sk-section__linie {
+    flex: 1;
+    height: 1px;
+    background: var(--sk-trennlinie, var(--sk-linie));
+  }
+  .sk-section__label {
+    margin: 0;
+    font-family: var(--sk-font-head);
+    font-size: 20px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+    color: var(--sk-label, var(--sk-gruen));
   }
 </style>

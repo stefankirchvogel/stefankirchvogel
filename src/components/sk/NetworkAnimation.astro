@@ -1,0 +1,130 @@
+---
+import skLogo from '~/assets/images/sk-logo.svg?url';
+import fkLogo from '~/assets/images/fk-logo.svg?url';
+---
+
+<figure class="sk-netz">
+  <svg viewBox="0 0 360 236" role="img" aria-labelledby="sk-netz-titel">
+    <title id="sk-netz-titel">
+      Netzwerk: Ihr Unternehmen arbeitet mit Stefan Kirchvogel (Daten, SEO, KI) und farbenkollektiv (Design,
+      Branding) zusammen
+    </title>
+
+    <g class="sk-netz__linie">
+      <path d="M180 40 L84 170" />
+      <path d="M180 40 L276 170" />
+      <path d="M84 170 L276 170" />
+    </g>
+    <g class="sk-netz__fluss">
+      <path d="M180 40 L84 170" />
+      <path d="M180 40 L276 170" />
+      <path class="sk-netz__fluss--ocker" d="M84 170 L276 170" />
+    </g>
+
+    <!-- Ihr Unternehmen -->
+    <circle class="sk-netz__puls" cx="180" cy="40" r="22"></circle>
+    <circle cx="180" cy="40" r="22" fill="var(--sk-gruen)"></circle>
+    <text class="sk-netz__kuerzel" x="180" y="44" fill="var(--sk-kreide)">Sie</text>
+    <text class="sk-netz__name" x="212" y="38">Ihr Unternehmen</text>
+    <text class="sk-netz__rolle" x="212" y="53">Ziel & Entscheidung</text>
+
+    <!-- Stefan Kirchvogel -->
+    <image href={skLogo} x="62" y="148" width="44" height="44"></image>
+    <text class="sk-netz__name" x="84" y="212" text-anchor="middle">stefan kirchvogel</text>
+    <text class="sk-netz__rolle" x="84" y="227" text-anchor="middle">Daten · SEO · KI</text>
+
+    <!-- farbenkollektiv -->
+    <circle class="sk-netz__knoten--fk" cx="276" cy="170" r="22"></circle>
+    <image href={fkLogo} x="260" y="154" width="32" height="32" preserveAspectRatio="xMidYMid meet"></image>
+    <text class="sk-netz__name" x="276" y="212" text-anchor="middle">farbenkollektiv</text>
+    <text class="sk-netz__rolle" x="276" y="227" text-anchor="middle">Design · Branding</text>
+  </svg>
+</figure>
+
+<style>
+  .sk-netz {
+    max-width: 380px;
+    margin: 0 auto 32px;
+  }
+  .sk-netz svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .sk-netz__linie path {
+    fill: none;
+    stroke: var(--sk-linie);
+    stroke-width: 2;
+  }
+  .sk-netz__fluss path {
+    fill: none;
+    stroke: var(--sk-gruen);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-dasharray: 2 10;
+    animation: sk-fluss 1.4s linear infinite;
+  }
+  .sk-netz__fluss .sk-netz__fluss--ocker {
+    stroke: var(--sk-ocker);
+    animation-direction: reverse;
+  }
+  @keyframes sk-fluss {
+    to {
+      stroke-dashoffset: -24;
+    }
+  }
+
+  .sk-netz__puls {
+    fill: none;
+    stroke: var(--sk-gruen);
+    stroke-width: 1.5;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: sk-puls 2.4s ease-out infinite;
+  }
+  @keyframes sk-puls {
+    from {
+      transform: scale(1);
+      opacity: 0.6;
+    }
+    to {
+      transform: scale(1.8);
+      opacity: 0;
+    }
+  }
+
+  .sk-netz__kuerzel {
+    font-family: var(--sk-font-head);
+    font-weight: 600;
+    font-size: 13px;
+    text-anchor: middle;
+  }
+  .sk-netz__name {
+    font-family: var(--sk-font-head);
+    font-weight: 500;
+    font-size: 12px;
+    fill: var(--sk-schrift);
+  }
+  .sk-netz__rolle {
+    font-family: var(--sk-font-body);
+    font-size: 11px;
+    fill: var(--sk-schiefer);
+  }
+  .sk-netz__knoten--fk {
+  fill: var(--sk-weiss);
+  stroke: var(--sk-linie);
+  stroke-width: 1.6;
+    }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sk-netz__fluss path,
+    .sk-netz__puls {
+      animation: none;
+    }
+    .sk-netz__puls {
+      opacity: 0;
+    }
+  }
+</style>
