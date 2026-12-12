@@ -20,7 +20,7 @@ const isActive = (href?: string) => (href ? normalize(href) === currentPath : fa
 ---
 
 <header class="sk-header">
-  <div class="sk-header__inner">
+  <div class="sk-header__inner sk-container">
     <a href="/" class="sk-brand" aria-label="Stefan Kirchvogel – Startseite">
       <SkLogo width={44} height={44} aria-hidden="true" />
       <span class="sk-brand__name">stefan<br />kirchvogel</span>
@@ -124,10 +124,8 @@ const isActive = (href?: string) => (href ? normalize(href) === currentPath : fa
     border-bottom: 1px solid var(--sk-linie);
   }
   .sk-header__inner {
-    max-width: var(--sk-container);
     min-height: 84px;
-    margin: 0 auto;
-    padding: 16px 32px;
+    padding-block: 16px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -268,7 +266,7 @@ const isActive = (href?: string) => (href ? normalize(href) === currentPath : fa
   @media (max-width: 900px) {
     .sk-header__inner {
       flex-wrap: wrap;
-      padding: 12px 20px;
+      padding: 12px;
     }
     .sk-burger {
       display: inline-flex;

@@ -18,7 +18,7 @@ const { beschreibung = '', links = [], kontakt = [], secondaryLinks = [], footNo
 ---
 
 <footer class="sk-footer">
-  <div class="sk-footer__inner">
+  <div class="sk-footer__inner sk-container">
     <div class="sk-footer__top">
       <div class="sk-footer__brand">
         <a href="/" class="sk-brand" aria-label="Stefan Kirchvogel – Startseite">
@@ -79,21 +79,19 @@ const { beschreibung = '', links = [], kontakt = [], secondaryLinks = [], footNo
     border-top: 1px solid var(--sk-linie);
   }
   .sk-footer__inner {
-    max-width: var(--sk-container);
-    margin: 0 auto;
-    padding: 64px 32px 32px;
+    padding-block: 64px 32px;
   }
   .sk-footer__top {
     display: flex;
     flex-wrap: wrap;
-    gap: 48px;
+    gap: clamp(32px, 5vw, 96px);
     padding-bottom: 48px;
   }
   .sk-footer__brand {
-    flex: 2 1 320px;
+    flex: 1 1 320px;
   }
   .sk-footer__col {
-    flex: 1 1 160px;
+    flex: 0 0 auto;
   }
 
   .sk-brand {
@@ -167,11 +165,5 @@ const { beschreibung = '', links = [], kontakt = [], secondaryLinks = [], footNo
   }
   .sk-footer__legal a {
     font-size: 13px;
-  }
-
-  @media (max-width: 640px) {
-    .sk-footer__inner {
-      padding: 48px 20px 24px;
-    }
   }
 </style>
