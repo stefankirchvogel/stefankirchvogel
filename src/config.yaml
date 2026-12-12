@@ -1,39 +1,37 @@
 site:
-  name: AstroWind
-  site: 'https://astrowind.vercel.app'
+  name: 'Stefan Kirchvogel'
+  site: 'https://stefankirchvogel.de'
   base: '/'
   trailingSlash: false
 
-  googleSiteVerificationId: orcPxI47GSa-cRvY11tUe6iGg2IO_RPvnA1q95iEM3M
+  googleSiteVerificationId: null
 
 # Default SEO metadata
 metadata:
   title:
-    default: AstroWind
-    template: '%s — AstroWind'
-  description: "\U0001F680 Suitable for Startups, Small Business, Sass Websites, Professional Portfolios, Marketing Websites, Landing Pages & Blogs."
+    default: 'Stefan Kirchvogel | IT- und Unternehmensberater Köln'
+    template: '%s | Stefan Kirchvogel'
+  description: "SEO & GEO, Data Engineering und Data Analytics für kleine und mittelständische Unternehmen in Köln"
   robots:
     index: true
     follow: true
   openGraph:
-    site_name: AstroWind
+    site_name: Stefan Kirchvogel
     images:
-      - url: '~/assets/images/default.png'
+      - url: '~/assets/images/stefan_kirchvogel_portrait.webp'
         width: 1200
-        height: 628
+        height: 600
     type: website
   twitter:
-    handle: '@arthelokyo'
-    site: '@arthelokyo'
     cardType: summary_large_image
 
 i18n:
-  language: en
+  language: de
   textDirection: ltr
 
 apps:
   blog:
-    isEnabled: true
+    isEnabled: false
     postsPerPage: 8
 
     post:
@@ -69,4 +67,4 @@ analytics:
       id: null # or "G-XXXXXXXXXX"
 
 ui:
-  theme: 'system' # Values: "system" | "light" | "dark" | "light:only" | "dark:only"
+  theme: 'light:only'
