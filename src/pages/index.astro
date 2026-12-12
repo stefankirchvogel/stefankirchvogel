@@ -6,7 +6,6 @@ import Button from '~/components/sk/Button.astro';
 import Tag from '~/components/sk/Tag.astro';
 import Hero from '~/components/sk/Hero.astro';
 import ServiceCard from '~/components/sk/ServiceCard.astro';
-import WhyMe from '~/components/sk/WhyMe.astro';
 import Steps from '~/components/sk/Steps.astro';
 import Faq from '~/components/sk/Faq.astro';
 import CtaBand from '~/components/sk/CtaBand.astro';
@@ -16,7 +15,6 @@ import NetzwerkAnimation from '~/components/sk/NetworkAnimation.astro';
 import portrait from '~/assets/images/sk_home.webp';
 import bildSeo from '~/assets/images/seo_sichtbarkeit_baum.png';
 import FkLogo from '~/assets/images/fk-logo.svg';
-
 
 const metadata = {
   title: 'Stefan Kirchvogel | IT- und Unternehmensberater Köln',
@@ -65,8 +63,8 @@ const metadata = {
         bildAlt="Stilistiche Darstellung von Suchergebnissen bei Google und in einer KI-Antwort mit einem Baum der die Anderen überragt"
         einstieg={{ titel: 'Sichtbarkeits-Audit', text: 'Was sieht man heute?', preis: 'ab 800 €' }}
       >
-        Google, ChatGPT und Co.: Wollen Sie aus dem Wald herausstechen, müssen Sie die Maschinen hegen und pflegen,
-        auf dass Ihr Unternehmen alle überragt.
+        Google, ChatGPT und Co.: Wollen Sie aus dem Wald herausstechen, müssen Sie die Maschinen hegen und pflegen, auf
+        dass Ihr Unternehmen alle überragt.
       </ServiceCard>
 
       <ServiceCard
@@ -83,92 +81,99 @@ const metadata = {
         titel="Data Analytics & Visualisierung"
         karte="analytics"
         href="/data-analytics"
-        einstieg={{ titel: 'Dashboard-Sprint', text: 'Kleines Dashboard, große Wirkung', preis:'ab 1.000 €' }}
+        einstieg={{ titel: 'Dashboard-Sprint', text: 'Kleines Dashboard, große Wirkung', preis: 'ab 1.000 €' }}
       >
         Die Maschine arbeitet mit Einsen und Nullen im Wimpernschlag, der Mensch aber ist ein Augentier.
       </ServiceCard>
     </div>
   </Section>
 
-<Section nummer="02" label="Warum ich">
-  <SplitRow erste>
-    <SectionHeader slot="titel">
-      Ich spreche <span class="sk-hl"><br />Nerd & Business.</span>
-    </SectionHeader>
-    <Terminal
-      szenen={[
-        {
-          name: 'seo',
-          zeilen: [
-            { typ: 'frage', text: 'Geschäftsführung: „Warum finden uns Kunden in Köln nicht?“' },
-            { typ: 'code', text: 'crawl ihre-website.de --check indexierung,ladezeit,local' },
-            { typ: 'code', text: 'serp "steuerberater köln" --google --ki-antworten' },
-            {
-              typ: 'antwort',
-              text: '„Ihre Standortseite ist nicht indexiert, in KI-Antworten fehlen Sie ganz. Hier sind drei Maßnahmen – sortiert nach Wirkung.“',
-            },
-          ],
-        },
-        {
-          name: 'engineering',
-          zeilen: [
-            { typ: 'frage', text: 'Vertrieb: „Jeden Montag führen wir fünf Excel-Listen zusammen.“' },
-            { typ: 'code', text: 'connect crm shop buchhaltung --to warehouse' },
-            { typ: 'code', text: 'schedule pipeline --taeglich 06:00' },
-            {
-              typ: 'antwort',
-              text: '„Ab sofort liegt alles jeden Morgen automatisch an einem Ort. Ihr Montag gehört wieder dem Verkaufen.“',
-            },
-          ],
-        },
-        {
-          name: 'analytics',
-          zeilen: [
-            { typ: 'frage', text: 'Geschäftsführung: „Welche Kunden verlieren wir gerade?“' },
-            { typ: 'code', text: 'SELECT kunde, umsatz_q3 - umsatz_q2 AS delta FROM umsatz ORDER BY delta;' },
-            {
-              typ: 'antwort',
-              text: '„12 Stammkunden kaufen 30 % weniger. Hier ist die Liste – und das Dashboard, das es künftig früher zeigt.“',
-            },
-          ],
-        },
-      ]}
-    />
-  </SplitRow>
+  <Section nummer="02" label="Warum ich">
+    <SplitRow erste>
+      <SectionHeader slot="titel">
+        Ich spreche <span class="sk-hl"><br />Nerd & Business.</span>
+      </SectionHeader>
+      <Terminal
+        szenen={[
+          {
+            name: 'seo',
+            zeilen: [
+              { typ: 'frage', text: 'Geschäftsführung: „Warum finden uns Kunden in Köln nicht?“' },
+              { typ: 'code', text: 'crawl ihre-website.de --check indexierung,ladezeit,local' },
+              { typ: 'code', text: 'serp "steuerberater köln" --google --ki-antworten' },
+              {
+                typ: 'antwort',
+                text: '„Ihre Standortseite ist nicht indexiert, in KI-Antworten fehlen Sie ganz. Hier sind drei Maßnahmen – sortiert nach Wirkung.“',
+              },
+            ],
+          },
+          {
+            name: 'engineering',
+            zeilen: [
+              { typ: 'frage', text: 'Vertrieb: „Jeden Montag führen wir fünf Excel-Listen zusammen.“' },
+              { typ: 'code', text: 'connect crm shop buchhaltung --to warehouse' },
+              { typ: 'code', text: 'schedule pipeline --taeglich 06:00' },
+              {
+                typ: 'antwort',
+                text: '„Ab sofort liegt alles jeden Morgen automatisch an einem Ort. Ihr Montag gehört wieder dem Verkaufen.“',
+              },
+            ],
+          },
+          {
+            name: 'analytics',
+            zeilen: [
+              { typ: 'frage', text: 'Geschäftsführung: „Welche Kunden verlieren wir gerade?“' },
+              { typ: 'code', text: 'SELECT kunde, umsatz_q3 - umsatz_q2 AS delta FROM umsatz ORDER BY delta;' },
+              {
+                typ: 'antwort',
+                text: '„12 Stammkunden kaufen 30 % weniger. Hier ist die Liste – und das Dashboard, das es künftig früher zeigt.“',
+              },
+            ],
+          },
+        ]}
+      />
+    </SplitRow>
 
-  <SplitRow>
-    <h3 slot="titel">Direkt,<br /> <span class="sk-hl">ohne Agentur.</span></h3>
-    <p>
-      Bei mir sprechen Sie vom <b>ersten Termin bis zum Ergebnis mit derselben Person</b>. Dazwischen sitzt Kein Key Account Manager, 
-      kein Projektleiter, kein Junior. 
-    </p>
-    <ul>
-      <li><b>Keine stille Post:</b> Was Sie mir erklären, muss niemand weitergeben.</li>
-      <li><b>Kurze Wege:</b> Entscheidungen in Stunden statt in Abstimmungsschleifen.</li>
-      <li><b>Sie bezahlen Arbeit an Ihrem Projekt:</b> keinen Agentur-Overhead.</li>
-      <li>Ich kenne Ihr Projekt auch in sechs Monaten noch im Detail.</li>
-    </ul>
-  </SplitRow>
+    <SplitRow>
+      <h3 slot="titel">Direkt,<br /> <span class="sk-hl">ohne Agentur.</span></h3>
+      <p>
+        Bei mir sprechen Sie vom <b>ersten Termin bis zum Ergebnis mit derselben Person</b>. Dazwischen sitzt Kein Key
+        Account Manager, kein Projektleiter, kein Junior.
+      </p>
+      <ul>
+        <li><b>Keine stille Post:</b> Was Sie mir erklären, muss niemand weitergeben.</li>
+        <li><b>Kurze Wege:</b> Entscheidungen in Stunden statt in Abstimmungsschleifen.</li>
+        <li><b>Sie bezahlen Arbeit an Ihrem Projekt:</b> keinen Agentur-Overhead.</li>
+        <li>Ich kenne Ihr Projekt auch in sechs Monaten noch im Detail.</li>
+      </ul>
+    </SplitRow>
 
-  <SplitRow>
-  <div slot="titel" class="sk-partner">
-    <h3>Starke <span class="sk-hl">Partner</span><br />an meiner Seite.</h3>
-    <a href="https://farbenkollektiv.de" class="sk-partner-logo" aria-label="farbenkollektiv – Kölner Kreativagentur">
-      <FkLogo height={64} aria-hidden="true" />
-    </a>
-  </div>
-  <NetzwerkAnimation />
-    <p>
-      Für <b>Design und Kreation</b> arbeite ich eng mit der <b>Kölner Kreativagentur{' '}
-      <a href="https://farbenkollektiv.de">farbenkollektiv</a></b> zusammen. Für zusätzliche Inhalte wie Texte, Bilder, 
-      Grafiken bis hin zu ganzen Kampagnen und Webseiten ist diese Partnerschaft direkt und unkompliziert. Sie briefen einmal 
-      und bekommen ein <b>Kreativkonzept was mit der Technik Hand in Hand geht</b>.
-    </p>
-  </SplitRow>
-</Section>
+    <SplitRow>
+      <div slot="titel" class="sk-partner">
+        <h3>Starke <span class="sk-hl">Partner</span><br />an meiner Seite.</h3>
+        <a
+          href="https://farbenkollektiv.de"
+          class="sk-partner-logo"
+          aria-label="farbenkollektiv – Kölner Kreativagentur"
+        >
+          <FkLogo height={64} aria-hidden="true" />
+        </a>
+      </div>
+      <NetzwerkAnimation />
+      <p>
+        Für <b>Design und Kreation</b> arbeite ich eng mit der <b
+          >Kölner Kreativagentur{' '}
+          <a href="https://farbenkollektiv.de">farbenkollektiv</a></b
+        > zusammen. Für zusätzliche Inhalte wie Texte, Bilder, Grafiken bis hin zu ganzen Kampagnen und Webseiten ist diese
+        Partnerschaft direkt und unkompliziert. Sie briefen einmal und bekommen ein <b
+          >Kreativkonzept was mit der Technik Hand in Hand geht</b
+        >.
+      </p>
+    </SplitRow>
+  </Section>
 
-<Section variant="kohle" nummer="03" label="Ablauf">
-  <SectionHeader zentriert>In drei Schritten zum Ergebnis.</SectionHeader>
+  <Section variant="kohle" nummer="03" label="Ablauf">
+    <SectionHeader zentriert>In drei Schritten zum Ergebnis.</SectionHeader>
     <Steps
       schritte={[
         {
@@ -196,25 +201,30 @@ const metadata = {
           antwort:
             'SEO (Search Engine Optimization) bringt Ihre Website mit gezielten Maßnahmen bei Google & Co. nach oben. GEO (Generative Engine Optimization) leistet das Gleiche für Chatbots wie ChatGPT, Perplexity oder die KI-Antworten bei Google: Ihr Unternehmen wird dort genannt und empfohlen, wenn jemand nach Ihren Leistungen fragt. Das Ergebnis heißt KI-Sichtbarkeit. Eine gute SEO-Basis ist die Voraussetzung, GEO macht Ihre Inhalte zusätzlich für KI-Systeme zitierfähig.',
         },
-        { 
+        {
           frage: 'Was passiert beim Data Engineering genau?',
-          antwort: 'Jedes Unternehmen nutzt heute viele verschiedene Programme, zum Beispiel E-Mail, Buchhaltungssoftware, ERP-System oder Website. Alle speichern Daten, sind aber selten miteinander verbunden. Die Daten liegen in getrennten Silos. Data Engineering führt diese Daten automatisiert an einem zentralen Ort zusammen, bereinigt sie und macht sie auswertbar. So erhalten Sie einen vollständigen Überblick über Ihr Unternehmen und eine verlässliche Grundlage für Analysen und Dashboards.'
+          antwort:
+            'Jedes Unternehmen nutzt heute viele verschiedene Programme, zum Beispiel E-Mail, Buchhaltungssoftware, ERP-System oder Website. Alle speichern Daten, sind aber selten miteinander verbunden. Die Daten liegen in getrennten Silos. Data Engineering führt diese Daten automatisiert an einem zentralen Ort zusammen, bereinigt sie und macht sie auswertbar. So erhalten Sie einen vollständigen Überblick über Ihr Unternehmen und eine verlässliche Grundlage für Analysen und Dashboards.',
         },
-        { 
+        {
           frage: 'Wofür brauche ich Data Analytics?',
-          antwort: 'Mit Data Analytics treffen Sie Entscheidungen auf Basis von Fakten statt Bauchgefühl. Die Daten aus Ihren Systemen werden so aufbereitet und ausgewertet, dass Sie wichtige Geschäftsfragen schnell beantworten können: Wo stehen wir bei unseren Umsatzzielen? Welche Posten haben diesen Monat die meisten Kosten verursacht? Über welche Kanäle kommen unsere Kunden? Die Ergebnisse sehen Sie übersichtlich in Dashboards, jederzeit aktuell.'
+          antwort:
+            'Mit Data Analytics treffen Sie Entscheidungen auf Basis von Fakten statt Bauchgefühl. Die Daten aus Ihren Systemen werden so aufbereitet und ausgewertet, dass Sie wichtige Geschäftsfragen schnell beantworten können: Wo stehen wir bei unseren Umsatzzielen? Welche Posten haben diesen Monat die meisten Kosten verursacht? Über welche Kanäle kommen unsere Kunden? Die Ergebnisse sehen Sie übersichtlich in Dashboards, jederzeit aktuell.',
         },
-        { 
-          frage: 'Für wen ist mein Angebot gedacht?', 
-          antwort: 'Für kleine und mittelständische Unternehmen, vor allem im Raum Köln, die online besser gefunden werden oder ihre Unternehmeszahlen endlich klar sehen wollen – ohne eigene Daten- oder SEO-Abteilung.'
+        {
+          frage: 'Für wen ist mein Angebot gedacht?',
+          antwort:
+            'Für kleine und mittelständische Unternehmen, vor allem im Raum Köln, die online besser gefunden werden oder ihre Unternehmeszahlen endlich klar sehen wollen – ohne eigene Daten- oder SEO-Abteilung.',
         },
-        { 
+        {
           frage: 'Warum ein Freelancer und keine Agentur?',
-          antwort: 'Kurze Wege ohne Abstimmungsverluste. Sie sprechen direkt mit dem Experten ohne eine Key Accounter dazwischen.'
+          antwort:
+            'Kurze Wege ohne Abstimmungsverluste. Sie sprechen direkt mit dem Experten ohne eine Key Accounter dazwischen.',
         },
-        { 
+        {
           frage: 'Wie schnell sehe ich Ergebnisse?',
-          antwort: 'Sie starten mit einem Einstiegsformat zum Festpreis. Danach erhalten Sie ein klares Angebot für die Umsetzung – Sie entscheiden, ob und wie es weitergeht.'
+          antwort:
+            'Sie starten mit einem Einstiegsformat zum Festpreis. Danach erhalten Sie ein klares Angebot für die Umsetzung – Sie entscheiden, ob und wie es weitergeht.',
         },
       ]}
     >

@@ -17,7 +17,15 @@ const { titel, karte, href, bild, bildAlt = '', einstieg } = Astro.props;
 <article class="sk-card" data-karte={karte}>
   <div class="sk-card__body">
     <h3 class="sk-card__title">
-      {href ? <a href={href} class="sk-card__link">{titel}</a> : titel}
+      {
+        href ? (
+          <a href={href} class="sk-card__link">
+            {titel}
+          </a>
+        ) : (
+          titel
+        )
+      }
     </h3>
     <div class="sk-card__text"><slot /></div>
   </div>
@@ -62,7 +70,6 @@ const { titel, karte, href, bild, bildAlt = '', einstieg } = Astro.props;
     transform: translateY(-6px);
     box-shadow: 0 16px 40px rgb(31 111 92 / 0.18);
   }
-
 
   /* ── Oben: Titel + Text ── */
   .sk-card__body {
@@ -114,7 +121,7 @@ const { titel, karte, href, bild, bildAlt = '', einstieg } = Astro.props;
     border-radius: var(--sk-radius-card) var(--sk-radius-card) calc(var(--sk-radius-card) - 1px)
       calc(var(--sk-radius-card) - 1px);
     -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 45%);
-    mask-image: linear-gradient(to bottom, transparent 0%, #000 45%)
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 45%);
   }
   .sk-card__platzhalter {
     background: var(--sk-flaeche);

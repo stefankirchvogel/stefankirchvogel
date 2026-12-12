@@ -6,19 +6,19 @@ import fkLogo from '~/assets/images/fk-logo.svg?url';
 <figure class="sk-netz">
   <svg viewBox="0 0 360 236" role="img" aria-labelledby="sk-netz-titel">
     <title id="sk-netz-titel">
-      Netzwerk: Ihr Unternehmen arbeitet mit Stefan Kirchvogel (Daten, SEO, KI) und farbenkollektiv (Design,
-      Branding) zusammen
+      Netzwerk: Ihr Unternehmen arbeitet mit Stefan Kirchvogel (Daten, SEO, KI) und farbenkollektiv (Design, Branding)
+      zusammen
     </title>
 
     <g class="sk-netz__linie">
-      <path d="M180 40 L84 170" />
-      <path d="M180 40 L276 170" />
-      <path d="M84 170 L276 170" />
+      <path d="M180 40 L84 170"></path>
+      <path d="M180 40 L276 170"></path>
+      <path d="M84 170 L276 170"></path>
     </g>
     <g class="sk-netz__fluss">
-      <path d="M180 40 L84 170" />
-      <path d="M180 40 L276 170" />
-      <path class="sk-netz__fluss--ocker" d="M84 170 L276 170" />
+      <path d="M180 40 L84 170"></path>
+      <path d="M180 40 L276 170"></path>
+      <path class="sk-netz__fluss--ocker" d="M84 170 L276 170"></path>
     </g>
 
     <!-- Ihr Unternehmen -->
@@ -29,13 +29,13 @@ import fkLogo from '~/assets/images/fk-logo.svg?url';
     <text class="sk-netz__rolle" x="212" y="53">Ziel & Entscheidung</text>
 
     <!-- Stefan Kirchvogel -->
-    <image href={skLogo} x="62" y="148" width="44" height="44"></image>
+    <image href={skLogo} x="62" y="148" width="44" height="44" />
     <text class="sk-netz__name" x="84" y="212" text-anchor="middle">stefan kirchvogel</text>
     <text class="sk-netz__rolle" x="84" y="227" text-anchor="middle">Daten · SEO · KI</text>
 
     <!-- farbenkollektiv -->
     <circle class="sk-netz__knoten--fk" cx="276" cy="170" r="22"></circle>
-    <image href={fkLogo} x="260" y="154" width="32" height="32" preserveAspectRatio="xMidYMid meet"></image>
+    <image href={fkLogo} x="260" y="154" width="32" height="32" preserveAspectRatio="xMidYMid meet" />
     <text class="sk-netz__name" x="276" y="212" text-anchor="middle">farbenkollektiv</text>
     <text class="sk-netz__rolle" x="276" y="227" text-anchor="middle">Design · Branding</text>
   </svg>
@@ -113,10 +113,10 @@ import fkLogo from '~/assets/images/fk-logo.svg?url';
     fill: var(--sk-schiefer);
   }
   .sk-netz__knoten--fk {
-  fill: var(--sk-weiss);
-  stroke: var(--sk-linie);
-  stroke-width: 1.6;
-    }
+    fill: var(--sk-weiss);
+    stroke: var(--sk-linie);
+    stroke-width: 1.6;
+  }
 
   @media (prefers-reduced-motion: reduce) {
     .sk-netz__fluss path,
