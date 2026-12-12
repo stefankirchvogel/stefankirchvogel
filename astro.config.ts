@@ -36,17 +36,24 @@ export default defineConfig({
   // Native Fonts API: self-hosts + subsets + preloads Inter and generates
   // metric-adjusted fallbacks. Injected via <Font /> in Layout.astro and
   // consumed through the `--font-inter` CSS variable in CustomStyles.astro.
-  fonts: [
-    {
-      provider: fontProviders.fontsource(),
-      name: 'Inter',
-      cssVariable: '--font-inter',
-      weights: ['100 900'],
-      styles: ['normal'],
-      subsets: ['latin'],
-      fallbacks: ['sans-serif'],
-    },
-  ],
+fonts: [
+  {
+    provider: fontProviders.google(),
+    name: 'IBM Plex Sans',
+    cssVariable: '--font-plex-sans',
+    weights: [400, 600],
+    styles: ['normal'],
+    subsets: ['latin'],
+  },
+  {
+    provider: fontProviders.google(),
+    name: 'IBM Plex Mono',
+    cssVariable: '--font-plex-mono',
+    weights: [400, 500, 600],
+    styles: ['normal'],
+    subsets: ['latin'],
+  },
+],
 
   integrations: [
     sitemap(),

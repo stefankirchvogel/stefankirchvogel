@@ -1,48 +1,56 @@
 ---
-// Font family is provided by Astro's native Fonts API (see `fonts` in
-// astro.config.ts and <Font /> in Layout.astro), exposed as `--font-inter`.
-// To switch typefaces, change the `fonts` entry and repoint `--aw-font-*` below.
+// Design-Tokens stefankirchvogel.de – „Kreide, Kohle & Tannengrün“
+// Schriften: Astro Fonts API (astro.config.ts + <Font /> in Layout.astro)
 ---
 
 <style is:inline>
   :root {
-    --aw-font-sans: var(--font-inter);
-    --aw-font-serif: var(--font-inter);
-    --aw-font-heading: var(--font-inter);
+    /* ── Farben ─────────────────────────────── */
+    --sk-kreide: #f6f4ef;
+    --sk-weiss: #ffffff;
+    --sk-linie: #e2ded5;
+    --sk-flaeche: #eeebe4;
+    --sk-rand: #bdb8ad;
+    --sk-schrift: #16181b;
+    --sk-schiefer: #5b5f66;
+    --sk-kohle: #1c1e21;
+    --sk-gruen: #1f6f5c;
+    --sk-gruen-hover: #174f42;
+    --sk-ocker: #9a5516;
+    --sk-auf-kohle-text: #a9adb2;
+    --sk-auf-kohle-akzent: #8fc7b3;
+    --sk-auf-gruen-text: #dcebe5;
 
-    --aw-color-primary: rgb(1 97 239);
-    --aw-color-secondary: rgb(1 84 207);
-    --aw-color-accent: rgb(109 40 217);
+    /* ── Schriften ──────────────────────────── */
+    --sk-font-head: var(--font-plex-mono);
+    --sk-font-body: var(--font-plex-sans);
 
-    --aw-color-text-heading: rgb(0 0 0);
-    --aw-color-text-default: rgb(16 16 16);
-    --aw-color-text-muted: rgb(16 16 16 / 66%);
-    --aw-color-bg-page: rgb(255 255 255);
+    /* ── Formen & Abstände ──────────────────── */
+    --sk-radius-card: 16px;
+    --sk-radius-cta: 24px;
+    --sk-radius-pill: 999px;
+    --sk-space: 8px;
+    --sk-section: 112px;
+    --sk-container: 1200px;
 
-    --aw-color-bg-page-dark: rgb(8 9 10);
+    /* ── Brücke zu AstroWind ────────────────────
+       Nur Verweise, keine eigenen Werte.
+       Entfällt, sobald keine AstroWind-Komponenten mehr genutzt werden. */
+    --aw-font-sans: var(--sk-font-body);
+    --aw-font-serif: var(--sk-font-body);
+    --aw-font-heading: var(--sk-font-head);
+    --aw-color-primary: var(--sk-gruen);
+    --aw-color-secondary: var(--sk-gruen-hover);
+    --aw-color-accent: var(--sk-ocker);
+    --aw-color-text-heading: var(--sk-schrift);
+    --aw-color-text-default: var(--sk-schrift);
+    --aw-color-text-muted: var(--sk-schiefer);
+    --aw-color-bg-page: var(--sk-kreide);
+    --aw-color-bg-page-dark: var(--sk-kohle);
 
     ::selection {
-      background-color: lavender;
-    }
-  }
-
-  .dark {
-    --aw-font-sans: var(--font-inter);
-    --aw-font-serif: var(--font-inter);
-    --aw-font-heading: var(--font-inter);
-
-    --aw-color-primary: rgb(1 97 239);
-    --aw-color-secondary: rgb(1 84 207);
-    --aw-color-accent: rgb(109 40 217);
-
-    --aw-color-text-heading: rgb(247, 248, 248);
-    --aw-color-text-default: rgb(229 236 246);
-    --aw-color-text-muted: rgb(229 236 246 / 66%);
-    --aw-color-bg-page: rgb(8 9 10);
-
-    ::selection {
-      background-color: black;
-      color: snow;
+      background-color: var(--sk-auf-gruen-text);
+      color: var(--sk-schrift);
     }
   }
 </style>
