@@ -1,111 +1,73 @@
 ---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
 interface Props {
-  icon: 'suche' | 'balken' | 'trend';
-  ton?: 'gruen' | 'ocker';
   titel: string;
-  punkte?: string[];
-  einstieg?: { titel: string; text: string };
+  karte?: string;
   href?: string;
+  bild?: ImageMetadata;
+  bildAlt?: string;
+  einstieg?: { titel: string; text: string; preis?: string };
 }
 
-const { icon, ton = 'gruen', titel, punkte = [], einstieg, href } = Astro.props;
+const { titel, karte, href, bild, bildAlt = '', einstieg } = Astro.props;
 ---
 
-<article class="sk-card">
-  <svg
-    class:list={['sk-card__icon', `sk-card__icon--${ton}`]}
-    width="40"
-    height="40"
-    viewBox="0 0 40 40"
-    fill="none"
-    stroke="currentColor"
-    stroke-width="1.6"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-    aria-hidden="true"
-  >
-    {
-      icon === 'suche' && (
-        <>
-          <circle cx="17" cy="17" r="9" />
-          <path d="M24 24 32 32" />
-        </>
-      )
-    }
-    {icon === 'balken' && <path d="M8 32h24M12 32V22M18 32V14M24 32V18M30 32V10" />}
-    {
-      icon === 'trend' && (
-        <>
-          <path d="M8 30l8-8 6 4 10-14" />
-          <path d="M26 12h6v6" />
-        </>
-      )
-    }
-  </svg>
-
+<article class="sk-card" data-karte={karte}>
   <div class="sk-card__body">
-    <h3 class="sk-card__title">{titel}</h3>
+    <h3 class="sk-card__title">
+      {href ? <a href={href} class="sk-card__link">{titel}</a> : titel}
+    </h3>
     <div class="sk-card__text"><slot /></div>
+  </div>
+
+  <div class="sk-card__media">
     {
-      punkte.length > 0 && (
-        <ul class="sk-card__list">
-          {punkte.map((punkt) => (
-            <li>{punkt}</li>
-          ))}
-        </ul>
+      bild ? (
+        <Image src={bild} alt={bildAlt} widths={[380, 760, 1140]} sizes="(max-width: 900px) 90vw, 380px" />
+      ) : (
+        <div class="sk-card__platzhalter" aria-hidden="true" />
+      )
+    }
+
+    {
+      einstieg && (
+        <div class="sk-card__einstieg">
+          <p class="sk-card__einstieg-label">Einstieg</p>
+          <p class="sk-card__einstieg-titel">{einstieg.titel}</p>
+          <p class="sk-card__einstieg-text">{einstieg.text}</p>
+          {einstieg.preis && <p class="sk-card__einstieg-preis">{einstieg.preis}</p>}
+        </div>
       )
     }
   </div>
-
-  {
-    einstieg && (
-      <div class="sk-card__einstieg">
-        <p class="sk-card__einstieg-label">Einstieg</p>
-        <p class="sk-card__einstieg-titel">{einstieg.titel}</p>
-        <p class="sk-card__einstieg-text">{einstieg.text}</p>
-      </div>
-    )
-  }
-
-  {
-    href && (
-      <a href={href} class="sk-card__more">
-        Mehr erfahren <span aria-hidden="true">→</span>
-      </a>
-    )
-  }
 </article>
 
 <style>
   .sk-card {
+    position: relative;
     display: flex;
     flex-direction: column;
     height: 100%;
-    padding: 32px;
     background: var(--sk-weiss);
     border: 1px solid var(--sk-linie);
     border-radius: var(--sk-radius-card);
     transition:
-      transform 0.2s,
-      box-shadow 0.2s;
+      transform 0.25s ease,
+      box-shadow 0.25s ease;
   }
-  .sk-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 30px rgb(22 24 27 / 0.06);
-  }
-  .sk-card__icon {
-    margin-bottom: 24px;
-  }
-  .sk-card__icon--gruen {
-    color: var(--sk-gruen);
-  }
-  .sk-card__icon--ocker {
-    color: var(--sk-ocker);
+  .sk-card:hover,
+  .sk-card.is-hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px rgb(31 111 92 / 0.18);
   }
 
+
+  /* ── Oben: Titel + Text ── */
   .sk-card__body {
-    flex: 1;
-    padding-bottom: 32px;
+    padding: 32px 32px 28px;
+    text-align: center;
   }
   .sk-card__title {
     margin: 0 0 16px;
@@ -113,34 +75,68 @@ const { icon, ton = 'gruen', titel, punkte = [], einstieg, href } = Astro.props;
     line-height: 1.25;
     color: var(--sk-schrift);
   }
+  .sk-card__link {
+    color: inherit;
+    text-decoration: none;
+  }
+  /* Ganze Karte klickbar */
+  .sk-card__link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: var(--sk-radius-card);
+  }
+  .sk-card__link:focus-visible {
+    outline: none;
+  }
+  .sk-card__link:focus-visible::after {
+    outline: 2px solid var(--sk-gruen);
+    outline-offset: 3px;
+  }
   .sk-card__text {
-    font-size: 16px;
+    font-size: var(--sk-fs-card, 17px);
     line-height: 1.65;
     color: var(--sk-schiefer);
   }
-  .sk-card__list {
-    margin: 20px 0 0;
-    padding-left: 18px;
-    font-family: var(--sk-font-head);
-    font-size: 13px;
-    line-height: 1.5;
-    color: var(--sk-schrift);
-    list-style: disc;
-  }
-  .sk-card__list li + li {
-    margin-top: 8px;
-  }
 
+  .sk-card__media {
+    position: relative;
+    margin-top: auto;
+  }
+  .sk-card__media :global(img),
+  .sk-card__platzhalter {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--sk-radius-card) var(--sk-radius-card) calc(var(--sk-radius-card) - 1px)
+      calc(var(--sk-radius-card) - 1px);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 45%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 45%)
+  }
+  .sk-card__platzhalter {
+    background: var(--sk-flaeche);
+  }
   .sk-card__einstieg {
-    padding: 16px 20px;
-    background: var(--sk-kreide);
-    border-radius: 10px;
+    position: absolute;
+    left: 50%;
+    bottom: -1px;
+    z-index: 3;
+    width: calc(100% - 64px);
+    padding: 14px 18px;
+    transform: translateX(-50%);
+    text-align: center;
+    background: var(--sk-weiss);
+    border: 1px solid var(--sk-linie);
+    border-radius: 12px 12px 0 0;
+    box-shadow: 0 -6px 20px rgb(22 24 27 / 0.06);
   }
   .sk-card__einstieg p {
     margin: 0;
   }
   .sk-card__einstieg-label {
-    margin-bottom: 6px !important;
     font-family: var(--sk-font-head);
     font-size: 11px;
     text-transform: uppercase;
@@ -148,27 +144,25 @@ const { icon, ton = 'gruen', titel, punkte = [], einstieg, href } = Astro.props;
     color: var(--sk-ocker);
   }
   .sk-card__einstieg-titel {
+    margin-top: 4px !important;
     font-family: var(--sk-font-head);
     font-weight: 600;
     font-size: 15px;
     color: var(--sk-schrift);
   }
   .sk-card__einstieg-text {
-    margin-top: 4px !important;
-    font-size: 13px;
-    line-height: 1.5;
+    margin-top: 2px !important;
+    font-size: var(--sk-fs-klein, 15px);
+    line-height: 1.45;
     color: var(--sk-schiefer);
   }
-
-  .sk-card__more {
-    margin-top: 20px;
+  .sk-card__einstieg-preis {
+    margin-top: 10px !important;
+    padding-top: 10px;
+    border-top: 1px solid var(--sk-linie);
+    font-family: var(--sk-font-head);
     font-weight: 600;
-    font-size: 15px;
+    font-size: 14px;
     color: var(--sk-gruen);
-    text-decoration: none;
-  }
-  .sk-card__more:hover {
-    color: var(--sk-gruen-hover);
-    text-decoration: underline;
   }
 </style>

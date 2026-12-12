@@ -1,23 +1,49 @@
 ---
 interface Props {
   ton?: 'gruen' | 'ocker' | 'neutral';
+  karte?: string;
 }
 
-const { ton = 'neutral' } = Astro.props;
+const { ton = 'neutral', karte } = Astro.props;
 ---
 
-<span class:list={['sk-tag', `sk-tag--${ton}`]}><slot /></span>
+<span class:list={['sk-tag', `sk-tag--${ton}`]} data-karte={karte}><slot /></span>
+
+<script>
+  function initTags() {
+    document.querySelectorAll<HTMLElement>('.sk-tag[data-karte]').forEach((tag) => {
+      if (tag.dataset.ready) return;
+      tag.dataset.ready = 'true';
+
+      const karten = () => document.querySelectorAll<HTMLElement>(`.sk-card[data-karte="${tag.dataset.karte}"]`);
+
+      tag.addEventListener('mouseenter', () => karten().forEach((k) => k.classList.add('is-hover')));
+      tag.addEventListener('mouseleave', () => karten().forEach((k) => k.classList.remove('is-hover')));
+    });
+  }
+
+  initTags();
+  document.addEventListener('astro:page-load', initTags);
+</script>
 
 <style>
   .sk-tag {
     display: inline-flex;
     align-items: center;
-    padding: 6px 12px;
+    padding: 8px 18px;
     border-radius: var(--sk-radius-pill);
     background: var(--sk-flaeche);
     font-family: var(--sk-font-head);
-    font-size: 13px;
+    font-size: 15px;
+    font-weight: 600;
     line-height: 1.2;
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+  .sk-tag:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgb(22 24 27 / 0.1);
   }
   .sk-tag--neutral {
     color: var(--sk-schrift);

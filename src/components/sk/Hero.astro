@@ -12,14 +12,16 @@ interface Props {
 }
 
 const { label, lead, bild, bildAlt = '', name, rolle } = Astro.props;
+const titel = (await Astro.slots.render('default')).trim();
 ---
 
 <section class="sk-hero">
   <div class="sk-container sk-hero__grid">
     <div>
       {label && <p class="sk-hero__label">{label}</p>}
-      <h1 class="sk-hero__title"><slot /></h1>
-      <span class="sk-cursor" aria-hidden="true"></span>
+      <h1 class="sk-hero__title">
+        <Fragment set:html={titel} /><span class="sk-cursor" aria-hidden="true">_</span>
+      </h1>
       {lead && <p class="sk-hero__lead">{lead}</p>}
       {
         Astro.slots.has('actions') && (
@@ -85,11 +87,7 @@ const { label, lead, bild, bildAlt = '', name, rolle } = Astro.props;
     color: var(--sk-schrift);
   }
   .sk-cursor {
-    display: block;
-    width: 24px;
-    height: 4px;
-    margin: 32px 0 24px;
-    background: var(--sk-ocker);
+    color: var(--sk-ocker);
     animation: sk-blink 1.1s steps(1) infinite;
   }
   @keyframes sk-blink {
@@ -104,9 +102,10 @@ const { label, lead, bild, bildAlt = '', name, rolle } = Astro.props;
   }
   .sk-hero__lead {
     max-width: 60ch;
-    margin: 0 0 32px;
-    font-size: 19px;
-    line-height: 1.65;
+    margin: 32px 0;
+    font-size: var(--sk-fs-lead);
+    font-weight: 400;
+    line-height: 1.6;
     color: var(--sk-schiefer);
   }
   .sk-hero__actions,
