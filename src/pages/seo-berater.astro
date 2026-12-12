@@ -1,5 +1,9 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
+import Section from '~/components/sk/Section.astro';
+import SectionHeader from '~/components/sk/SectionHeader.astro';
+import Button from '~/components/sk/Button.astro';
+import Tag from '~/components/sk/Tag.astro';
 
 const metadata = {
   title: 'SEO-Berater Köln – Sichtbar bei Google & in KI-Antworten',
@@ -7,8 +11,22 @@ const metadata = {
 ---
 
 <Layout metadata={metadata}>
-  <section class="sk-container" style="padding-block: 64px;">
-    <h1 class="text-4xl font-bold">SEO & GEO</h1>
-    <p class="mt-4">Inhalt folgt.</p>
-  </section>
+  <Section>
+    <SectionHeader label="SEO-Berater Köln" as="h1">
+      Sichtbar bei Google <span class="sk-hl">und in KI-Antworten.</span>
+    </SectionHeader>
+    <div style="display:flex; gap:12px; flex-wrap:wrap;">
+      <Button href="/#kontakt" arrow>Erstgespräch vereinbaren</Button>
+      <Button href="/ueber-mich" variant="secondary">Mehr über mich</Button>
+    </div>
+    <div style="display:flex; gap:8px; margin-top:24px;">
+      <Tag ton="gruen">SEO</Tag><Tag ton="ocker">GEO</Tag><Tag>KI Sichtbarkeit</Tag>
+    </div>
+  </Section>
+
+  <Section variant="kohle">
+    <SectionHeader nummer="04" label="Ablauf">
+      In drei Schritten <span class="sk-hl">zum Ergebnis.</span>
+    </SectionHeader>
+  </Section>
 </Layout>
