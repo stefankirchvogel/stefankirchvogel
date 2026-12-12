@@ -11,7 +11,7 @@ metadata:
   title:
     default: 'Stefan Kirchvogel | IT- und Unternehmensberater Köln'
     template: '%s | Stefan Kirchvogel'
-  description: "SEO & GEO, Data Engineering und Data Analytics für kleine und mittelständische Unternehmen in Köln"
+  description: 'SEO & GEO, Data Engineering und Data Analytics für kleine und mittelständische Unternehmen in Köln'
   robots:
     index: true
     follow: true
