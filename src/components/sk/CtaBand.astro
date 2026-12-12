@@ -1,0 +1,78 @@
+---
+import Button from './Button.astro';
+
+interface Props {
+  id?: string;
+  titel: string;
+  buttonText?: string;
+  buttonHref: string;
+  kontakt?: { text: string; href?: string }[];
+}
+
+const { id = 'kontakt', titel, buttonText = 'Erstgespräch vereinbaren', buttonHref, kontakt = [] } = Astro.props;
+---
+
+<section id={id} class="sk-cta-wrap">
+  <div class="sk-container">
+    <div class="sk-cta">
+      <div class="sk-cta__text">
+        <h2 class="sk-cta__title">{titel}</h2>
+        <div class="sk-cta__lead"><slot /></div>
+        {
+          kontakt.length > 0 && (
+            <p class="sk-cta__kontakt">
+              {kontakt.map((k, i) => (
+                <>
+                  {i > 0 && <span aria-hidden="true"> · </span>}
+                  {k.href ? <a href={k.href}>{k.text}</a> : <span>{k.text}</span>}
+                </>
+              ))}
+            </p>
+          )
+        }
+      </div>
+      <Button href={buttonHref} variant="invert" arrow>{buttonText}</Button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .sk-cta-wrap {
+    padding-block: calc(var(--sk-section) / 2);
+    scroll-margin-top: 24px;
+  }
+  .sk-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    padding: clamp(32px, 6vw, 64px);
+    background: var(--sk-gruen);
+    border-radius: var(--sk-radius-cta);
+  }
+  .sk-cta__text {
+    flex: 1 1 420px;
+  }
+  .sk-cta__title {
+    margin: 0 0 12px;
+    font-size: clamp(28px, 4vw, 40px);
+    line-height: 1.15;
+    color: var(--sk-kreide);
+  }
+  .sk-cta__lead {
+    max-width: 56ch;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--sk-auf-gruen-text);
+  }
+  .sk-cta__kontakt {
+    margin: 16px 0 0;
+    font-family: var(--sk-font-head);
+    font-size: 13px;
+    color: var(--sk-auf-gruen-text);
+  }
+  .sk-cta__kontakt a {
+    color: var(--sk-kreide);
+  }
+</style>

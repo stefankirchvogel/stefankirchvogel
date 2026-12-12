@@ -1,0 +1,72 @@
+---
+import SectionHeader from './SectionHeader.astro';
+
+interface Props {
+  nummer?: string;
+  label: string;
+  punkte: { titel: string; text: string }[];
+}
+
+const { nummer, label, punkte } = Astro.props;
+---
+
+<div class="sk-why">
+  <SectionHeader nummer={nummer} label={label}><slot /></SectionHeader>
+  <ol class="sk-why__list">
+    {
+      punkte.map((punkt, i) => (
+        <li>
+          <p class="sk-why__num">{String(i + 1).padStart(2, '0')}</p>
+          <h3 class="sk-why__title">{punkt.titel}</h3>
+          <p class="sk-why__text" set:html={punkt.text} />
+        </li>
+      ))
+    }
+  </ol>
+</div>
+
+<style>
+  .sk-why {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 48px;
+  }
+  .sk-why__list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .sk-why__num {
+    margin: 0;
+    font-family: var(--sk-font-head);
+    font-size: 12px;
+    color: var(--sk-label, var(--sk-gruen));
+  }
+  .sk-why__title {
+    margin: 8px 0 12px;
+    font-size: 17px;
+    color: var(--sk-head, var(--sk-schrift));
+  }
+  .sk-why__text {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--sk-text, var(--sk-schiefer));
+  }
+  .sk-why__text :global(a) {
+    color: var(--sk-gruen);
+  }
+
+  @media (max-width: 900px) {
+    .sk-why,
+    .sk-why__list {
+      grid-template-columns: 1fr;
+    }
+    .sk-why {
+      gap: 0;
+    }
+  }
+</style>

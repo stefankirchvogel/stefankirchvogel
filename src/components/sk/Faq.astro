@@ -1,0 +1,101 @@
+---
+import SectionHeader from './SectionHeader.astro';
+
+interface Props {
+  nummer?: string;
+  label?: string;
+  fragen: { frage: string; antwort: string }[];
+  offen?: number;
+}
+
+const { nummer, label = 'FAQ', fragen, offen = 0 } = Astro.props;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: fragen
+    .filter((f) => !f.antwort.startsWith('['))
+    .map((f) => ({
+      '@type': 'Question',
+      name: f.frage,
+      acceptedAnswer: { '@type': 'Answer', text: f.antwort },
+    })),
+};
+---
+
+<div class="sk-faq">
+  <SectionHeader nummer={nummer} label={label}><slot /></SectionHeader>
+  <div class="sk-faq__list">
+    {
+      fragen.map((f, i) => (
+        <details class="sk-faq__item" open={i === offen}>
+          <summary class="sk-faq__frage">
+            {f.frage}
+            <span class="sk-faq__icon" aria-hidden="true" />
+          </summary>
+          <p class="sk-faq__antwort">{f.antwort}</p>
+        </details>
+      ))
+    }
+  </div>
+</div>
+
+{schema.mainEntity.length > 0 && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />}
+
+<style>
+  .sk-faq {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 48px;
+  }
+  .sk-faq__list {
+    border-top: 1px solid var(--sk-linie);
+  }
+  .sk-faq__item {
+    border-bottom: 1px solid var(--sk-linie);
+  }
+  .sk-faq__frage {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 44px;
+    padding: 16px 0;
+    font-family: var(--sk-font-head);
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--sk-schrift);
+    cursor: pointer;
+    list-style: none;
+  }
+  .sk-faq__frage::-webkit-details-marker {
+    display: none;
+  }
+  .sk-faq__frage:focus-visible {
+    outline: 2px solid var(--sk-gruen);
+    outline-offset: 4px;
+  }
+  .sk-faq__icon::before {
+    content: '+';
+    font-family: var(--sk-font-head);
+    font-size: 18px;
+    color: var(--sk-gruen);
+  }
+  .sk-faq__item[open] .sk-faq__icon::before {
+    content: '−';
+  }
+  .sk-faq__antwort {
+    max-width: 70ch;
+    margin: 0 0 20px;
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--sk-schiefer);
+  }
+
+  @media (max-width: 900px) {
+    .sk-faq {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+  }
+</style>
