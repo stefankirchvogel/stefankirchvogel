@@ -58,31 +58,34 @@
     --aw-color-text-muted: var(--sk-schiefer);
     --aw-color-bg-page: var(--sk-kreide);
     --aw-color-bg-page-dark: var(--sk-kohle);
-
-    ::selection {
-      background-color: var(--sk-auf-gruen-text);
-      color: var(--sk-schrift);
-    }
   }
 
+  ::selection {
+    background-color: var(--sk-auf-gruen-text);
+    color: var(--sk-schrift);
+  }
+
+  /* ── Grundtypografie ──────────────────────── */
+  body {
+    font-size: var(--sk-fs-body);
+    line-height: 1.65;
+    letter-spacing: var(--sk-ls-body);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--sk-font-head);
+    font-weight: var(--sk-fw-head);
+    letter-spacing: var(--sk-ls-head);
+  }
+
+  /* ── Layout-Hilfen ────────────────────────── */
   .sk-container {
     width: 100%;
     max-width: var(--sk-container);
     margin-inline: auto;
     padding-inline: var(--sk-gutter);
-    body {
-      font-size: var(--sk-fs-body);
-      line-height: 1.65;
-      letter-spacing: var(--sk-ls-body);
-    }
-
-    h1,
-    h2,
-    h3 {
-      font-family: var(--sk-font-head);
-      font-weight: var(--sk-fw-head);
-      letter-spacing: var(--sk-ls-head);
-    }
   }
 
   .sk-grid-3 {
@@ -95,6 +98,7 @@
     color: var(--sk-hl, var(--sk-gruen));
   }
 
+  /* ── Responsiv ────────────────────────────── */
   @media (max-width: 900px) {
     .sk-grid-3 {
       grid-template-columns: 1fr;
@@ -103,6 +107,8 @@
 
   @media (max-width: 640px) {
     :root {
+      --sk-gutter: 20px;
+      --sk-section: 72px;
       --sk-fs-lead: 19px;
       --sk-fs-body: 17px;
     }
