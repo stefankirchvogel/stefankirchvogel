@@ -1,0 +1,84 @@
+---
+import Tag from '~/components/sk/Tag.astro';
+
+interface TagItem {
+  text: string;
+  ton?: 'gruen' | 'ocker' | 'neutral';
+}
+
+interface Props {
+  label?: string;
+  titel?: string;
+  akzent?: boolean;
+  tags?: (string | TagItem)[];
+}
+
+const { label, titel, akzent = false, tags = [] } = Astro.props;
+const tagListe: TagItem[] = tags.map((tag) => (typeof tag === 'string' ? { text: tag } : tag));
+---
+
+<div class:list={['sk-textspalte', { 'sk-textspalte--akzent': akzent }]}>
+  {label && <p class="sk-textspalte__label">{label}</p>}
+  {titel && <h3 class="sk-textspalte__titel">{titel}</h3>}
+  <div class="sk-textspalte__text"><slot /></div>
+  {
+    tagListe.length > 0 && (
+      <div class="sk-textspalte__tags">
+        {tagListe.map((tag) => (
+          <Tag ton={tag.ton}>{tag.text}</Tag>
+        ))}
+      </div>
+    )
+  }
+</div>
+
+<style>
+  .sk-textspalte {
+    --farbe: var(--sk-schrift);
+    padding-top: 24px;
+    border-top: 2px solid var(--farbe);
+  }
+  .sk-textspalte--akzent {
+    --farbe: var(--sk-gruen);
+  }
+  .sk-textspalte__label {
+    margin: 0 0 16px;
+    font-family: var(--sk-font-head);
+    font-size: 12px;
+    line-height: 1.3;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--sk-ocker);
+  }
+  .sk-textspalte__titel {
+    margin: 0 0 16px;
+    font-size: 24px;
+    line-height: 1.3;
+    color: var(--farbe);
+  }
+  .sk-textspalte__text {
+    font-size: var(--sk-fs-body);
+    line-height: 1.65;
+    color: var(--sk-schiefer);
+  }
+  .sk-textspalte__text :global(p) {
+    margin: 0 0 16px;
+  }
+  .sk-textspalte__text :global(p:last-child) {
+    margin-bottom: 0;
+  }
+  /* Erster Absatz ist die Kurzantwort */
+  .sk-textspalte__text :global(p:first-child),
+  .sk-textspalte__text :global(strong) {
+    color: var(--sk-schrift);
+  }
+  .sk-textspalte__text :global(strong) {
+    font-weight: 600;
+  }
+  .sk-textspalte__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 24px;
+  }
+</style>

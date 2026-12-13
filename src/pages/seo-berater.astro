@@ -6,6 +6,7 @@ import SectionHeader from '~/components/sk/SectionHeader.astro';
 import Button from '~/components/sk/Button.astro';
 import Hero from '~/components/sk/Hero.astro';
 import SearchAppsAnimation from '~/components/sk/SearchAppsAnimation.astro';
+import TextColumn from '~/components/sk/TextColumn.astro';
 import { getHomePermalink, getPermalink } from '~/utils/permalinks';
 
 const metadata = {
@@ -46,9 +47,63 @@ const breadcrumbs = [
     <SearchAppsAnimation slot="unten" />
   </Hero>
 
+  <Section id="grundlagen" nummer="01" label="Grundlagen">
+    <SectionHeader>
+      <span class="sk-hl">Mehr Webtraffic</span> und <span class="sk-hl">passende Anfragen</span> – über Google Treffer und über <span class="whitespace-nowrap"
+        >KI-Assistenten.</span
+      >
+    </SectionHeader>
+
+    <div class="textspalten">
+      <TextColumn titel="Was ist SEO?">
+        <p>
+          SEO (Suchmaschinenoptimierung) sorgt dafür, dass Ihre Website bei Google für die Begriffe erscheint, nach
+          denen Ihre Kunden suchen – möglichst weit oben und mit einem Eintrag, der zum Klicken einlädt.
+        </p>
+        <p>
+          Dazu gehören drei Ebenen: eine technisch saubere Website, die Google schnell lesen kann; Inhalte, die echte
+          Fragen Ihrer Kunden beantworten; und Vertrauen von außen, etwa durch Erwähnungen und Verlinkungen.
+        </p>
+        <p>
+          Für Betriebe vor Ort kommt <strong>Local SEO</strong> dazu: ein gepflegtes Google-Unternehmensprofil, Bewertungen
+          und eine starke Position in Google Maps und im Local Pack – den drei Einträgen mit Karte über den normalen Treffern.
+        </p>
+      </TextColumn>
+
+      <TextColumn titel="Was ist GEO?" akzent>
+        <p>
+          GEO (Generative Engine Optimization) sorgt dafür, dass KI-Assistenten wie ChatGPT, Claude oder die Google AI
+          Overviews Ihr Unternehmen kennen, empfehlen und als Quelle nennen. Eng verwandt ist AEO (Answer Engine
+          Optimization): die Optimierung auf direkte Antworten.
+        </p>
+        <p>
+          KI-Assistenten zeigen keine Liste mit zehn Links, sondern eine Antwort mit wenigen Empfehlungen. Wer dort
+          nicht genannt wird, kommt für viele Kunden gar nicht in Frage.
+        </p>
+        <p>
+          Was hilft: klare, zitierfähige Inhalte, strukturierte Daten, konsistente Angaben im Netz und gute Bewertungen.
+          Ich messe Ihre <strong>KI-Sichtbarkeit</strong> mit 20 typischen Kundenfragen – vorher und nachher.
+        </p>
+      </TextColumn>
+    </div>
+  </Section>
+
   <Section variant="kohle">
     <SectionHeader nummer="04" label="Ablauf">
       In drei Schritten <span class="sk-hl">zum Ergebnis.</span>
     </SectionHeader>
   </Section>
 </Layout>
+
+<style>
+  .textspalten {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 48px;
+  }
+  @media (max-width: 900px) {
+    .textspalten {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
