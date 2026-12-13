@@ -10,7 +10,13 @@ const { href, variant = 'primary', arrow = false, class: className = '' } = Astr
 ---
 
 <a href={href} class:list={['sk-btn', `sk-btn--${variant}`, className]}>
-  <slot />{arrow && <span aria-hidden="true"> →</span>}
+  <slot />{
+    arrow && (
+      <span class="sk-btn__pfeil" aria-hidden="true">
+        →
+      </span>
+    )
+  }
 </a>
 
 <style>
@@ -31,6 +37,9 @@ const { href, variant = 'primary', arrow = false, class: className = '' } = Astr
       background 0.15s,
       border-color 0.15s,
       color 0.15s;
+  }
+  .sk-btn__pfeil {
+    margin-left: 0.35em;
   }
   .sk-btn:focus-visible {
     outline: 2px solid var(--sk-gruen);

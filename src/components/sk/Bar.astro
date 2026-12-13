@@ -1,0 +1,19 @@
+---
+// Platzhalter für eine Textzeile in schematischen Darstellungen.
+interface Props {
+  breite: string;
+}
+
+const { breite } = Astro.props;
+---
+
+<span class="sk-bar" style={`width:${breite}`}></span>
+
+<style>
+  .sk-bar {
+    display: block;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--sk-bar, var(--sk-flaeche));
+  }
+</style>

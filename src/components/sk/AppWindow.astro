@@ -1,0 +1,124 @@
+---
+// Schematisches App-Fenster. Animationen im Inhalt mit `animation-play-state: var(--lauf, paused)`
+// starten, sobald das Fenster sichtbar ist, und wiederholen sich nach einer Pause.
+interface Props {
+  titel: string;
+  /** Beschreibt die Darstellung für Screenreader, der Inhalt selbst ist rein dekorativ. */
+  beschreibung: string;
+  /** Titel in einer Browser-Adressleiste statt frei stehend. */
+  adressleiste?: boolean;
+}
+
+const { titel, beschreibung, adressleiste = false } = Astro.props;
+---
+
+<figure class="sk-app-window">
+  <figcaption class="sr-only">{beschreibung}</figcaption>
+  <div class="sk-app-window__leiste" aria-hidden="true">
+    <span class="sk-app-window__punkte"><i></i><i></i><i></i></span>
+    <span class:list={['sk-app-window__titel', adressleiste && 'sk-app-window__titel--adresse']}>{titel}</span>
+  </div>
+  <div class="sk-app-window__inhalt" aria-hidden="true">
+    <slot />
+  </div>
+</figure>
+
+<script>
+  const PAUSE = 2000;
+
+  async function wiederhole(appWindow: HTMLElement) {
+    // Blinkende Cursor laufen endlos und zählen nicht zum Durchlauf
+    const ablauf = appWindow
+      .getAnimations({ subtree: true })
+      .filter((animation) => animation.effect?.getComputedTiming().iterations !== Infinity);
+    if (ablauf.length === 0) return;
+
+    try {
+      while (appWindow.isConnected) {
+        await Promise.all(ablauf.map((animation) => animation.finished));
+        await new Promise((resolve) => setTimeout(resolve, PAUSE));
+        ablauf.forEach((animation) => {
+          animation.currentTime = 0;
+          animation.play();
+        });
+      }
+    } catch {
+      // Animation abgebrochen, z. B. beim Seitenwechsel: Endzustand bleibt stehen
+    }
+  }
+
+  function initAppWindows() {
+    document.querySelectorAll<HTMLElement>('.sk-app-window').forEach((appWindow) => {
+      if (appWindow.dataset.ready) return;
+      appWindow.dataset.ready = 'true';
+
+      const beobachter = new IntersectionObserver(
+        (eintraege) => {
+          if (!eintraege.some((e) => e.isIntersecting)) return;
+          beobachter.disconnect();
+          appWindow.classList.add('is-aktiv');
+          wiederhole(appWindow);
+        },
+        { threshold: 0.35 }
+      );
+      beobachter.observe(appWindow);
+    });
+  }
+
+  initAppWindows();
+  document.addEventListener('astro:page-load', initAppWindows);
+</script>
+
+<style>
+  .sk-app-window {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    background: var(--sk-weiss);
+    border: 1px solid var(--sk-linie);
+    border-radius: 20px;
+    letter-spacing: 0;
+  }
+  .sk-app-window.is-aktiv {
+    --lauf: running;
+  }
+  .sk-app-window__leiste {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 18px;
+    background: var(--sk-flaeche);
+  }
+  .sk-app-window__punkte {
+    display: flex;
+    gap: 6px;
+  }
+  .sk-app-window__punkte i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--sk-rand);
+  }
+  .sk-app-window__titel {
+    flex: 1;
+    padding-block: 4px;
+    font-family: var(--sk-font-head);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 18px;
+    color: var(--sk-schrift);
+  }
+  .sk-app-window__titel--adresse {
+    padding-inline: 12px;
+    border-radius: var(--sk-radius-pill);
+    background: var(--sk-kreide);
+  }
+  .sk-app-window__inhalt {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+</style>

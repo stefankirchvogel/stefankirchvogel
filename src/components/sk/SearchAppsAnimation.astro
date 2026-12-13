@@ -1,0 +1,427 @@
+---
+// Zwei animierte, schematische App-Fenster: Websuche und KI-Assistent.
+// Das HTML zeigt den Endzustand, Start und Wiederholung der Animation steuert AppWindow.astro.
+import Bar from './Bar.astro';
+import AppWindow from './AppWindow.astro';
+import SearchHit from './SearchHit.astro';
+
+const suche = 'schreinerei köln einbauschrank';
+
+const wettbewerber = [
+  { name: 'Wettbewerber A', breite: '78%' },
+  { name: 'Branchenportal', breite: '64%' },
+  { name: 'Wettbewerber B', breite: '84%' },
+  { name: 'Wettbewerber C', breite: '58%' },
+];
+
+const frage = 'Ich suche eine Schreinerei in Köln, die mir maßgeschneiderte Einbauschränke herstellt.';
+
+const antworten = [
+  { name: 'Ihr Unternehmen', text: 'Maßgefertigte Einbauschränke aus Köln', eigen: true },
+  { name: 'Wettbewerber A', breite: '72%' },
+  { name: 'Wettbewerber B', breite: '56%' },
+];
+
+// Zeitplan in Sekunden. Beide Fenster enden nach 5,7 s und bleiben so beim Wiederholen im Takt.
+const ab = (sekunden: number) => `--ab:${sekunden.toFixed(1)}s`;
+
+// Websuche: Die Anfrage ist nach 2,1 s getippt, erst dann erscheinen die Ergebnisse.
+// Ab 3,7 s steigt das eigene Unternehmen auf (--search-hit-ab), zuletzt kommt die Quelle in der KI-Antwort.
+const ERGEBNISSE = 2.2;
+const ergebnis = (i: number) => ab(ERGEBNISSE + i * 0.1);
+const QUELLE = 5.2;
+
+// KI-Assistent: tippen, abschicken, danach baut sich die Antwort auf.
+const TIPPEN_AB = 0.3;
+const TIPPEN_DAUER = 2.2;
+const SENDEN = 2.8;
+const SCHRITT = 0.6;
+
+const zeichen = [...frage].map((z, i) => {
+  const start = TIPPEN_AB + (i / frage.length) * TIPPEN_DAUER;
+  return { z, stil: `--ab:${start.toFixed(3)}s; --dauer:${(SENDEN - start).toFixed(3)}s` };
+});
+const aufbau = (schritt: number) => ab(SENDEN + schritt * SCHRITT);
+---
+
+<div class="sk-search-apps-animation">
+  <AppWindow
+    titel="Websuche"
+    adressleiste
+    beschreibung="Schematische Suchergebnisse: Ihr Unternehmen steigt von Platz 14 auf Platz 1, vor Wettbewerber und Branchenportale, und wird in der KI-Antwort der Suche als Quelle genannt."
+  >
+    <div class="sk-suche">
+      <div class="sk-suche__feld">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4">
+          <circle cx="7" cy="7" r="5.2"></circle><path d="m11 11 3.2 3.2"></path>
+        </svg>
+        <span class="sk-suche__text" style={`--zeichen:${suche.length}`}>{suche}</span><span class="sk-blink">_</span>
+      </div>
+
+      <div class="sk-ki sk-aufbau" style={ergebnis(0)}>
+        <p class="sk-ki__titel">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor">
+            <path d="M7 0c.6 4.2 2.8 6.4 7 7-4.2.6-6.4 2.8-7 7-.6-4.2-2.8-6.4-7-7 4.2-.6 6.4-2.8 7-7Z"></path>
+          </svg>
+          KI-Antwort
+        </p>
+        <Bar breite="92%" />
+        <Bar breite="74%" />
+        <span class="sk-ki__quelle sk-aufbau" style={ab(QUELLE)}>ihre-website.de</span>
+      </div>
+
+      <div class="sk-suche__liste">
+        <div class="sk-suche__eigen">
+          <div class="sk-aufbau" style={ergebnis(wettbewerber.length + 2)}>
+            <SearchHit platz={1} platzStart={14} name="Ihr Unternehmen" eigen />
+          </div>
+        </div>
+        <div class="sk-suche__andere">
+          {
+            wettbewerber.map(({ name, breite }, i) => (
+              <div class="sk-aufbau" style={ergebnis(i + 1)}>
+                <SearchHit platz={i + 2} platzStart={i + 1} name={name} breite={breite} />
+              </div>
+            ))
+          }
+          <p class="sk-suche__seite sk-aufbau" style={ergebnis(wettbewerber.length + 1)}>· · · Seite 2 · · ·</p>
+        </div>
+      </div>
+    </div>
+  </AppWindow>
+
+  <AppWindow
+    titel="KI-Assistent"
+    beschreibung="Schematische KI-Antwort: Auf die Frage nach einer Schreinerei in Köln nennt der KI-Assistent Ihr Unternehmen an erster Stelle."
+  >
+    <div class="sk-chat">
+      <p class="sk-chat__frage sk-aufbau" style={aufbau(0)}>{frage}</p>
+      <p class="sk-chat__antwort sk-aufbau" style={aufbau(1)}>
+        Ich habe drei Schreinereien in Köln gefunden, die gut zu maßgefertigten Einbauschränken passen:
+      </p>
+      {
+        antworten.map((antwort, i) => (
+          <div class="sk-aufbau" style={aufbau(i + 2)}>
+            <SearchHit platz={i + 1} {...antwort} />
+          </div>
+        ))
+      }
+    </div>
+    <div class="sk-chat__fuss">
+      <div class="sk-chat__eingabe">
+        <span class="sk-chat__feld">
+          <span class="sk-chat__zeile">
+            <span class="sk-chat__platzhalter" style={`--ab:${TIPPEN_AB}s; --dauer:${(SENDEN - TIPPEN_AB).toFixed(3)}s`}
+              >Antworten …</span
+            >{zeichen.map(({ z, stil }) => <span class="sk-chat__zeichen" style={stil} set:text={z} />)}<span
+              class="sk-chat__cursor sk-blink"></span>
+          </span>
+        </span>
+        <span class="sk-chat__senden">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M7 12V2M3 6l4-4 4 4"></path>
+          </svg>
+        </span>
+      </div>
+    </div>
+  </AppWindow>
+</div>
+<p class="sk-search-apps-animation__hinweis">Beispielhafte Darstellung</p>
+
+<style>
+  .sk-search-apps-animation {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+  .sk-search-apps-animation__hinweis {
+    margin: 12px 0 0;
+    font-family: var(--sk-font-head);
+    font-size: 12px;
+    line-height: 1.4;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--sk-schiefer);
+  }
+
+  /* ── Websuche ── */
+  .sk-suche {
+    --zeile: 60px;
+    --abstand: 4px;
+    --seite: 44px;
+    --schritt: calc(var(--zeile) + var(--abstand));
+    padding: 20px 22px;
+  }
+  .sk-suche__feld {
+    display: flex;
+    align-items: center;
+    height: 44px;
+    margin-bottom: 16px;
+    padding-inline: 18px;
+    overflow: hidden;
+    border: 1px solid var(--sk-linie);
+    border-radius: var(--sk-radius-pill);
+    font-family: var(--sk-font-head);
+    font-size: 15px;
+    white-space: nowrap;
+    color: var(--sk-schrift);
+  }
+  .sk-suche__feld svg {
+    flex-shrink: 0;
+    margin-right: 12px;
+    color: var(--sk-schiefer);
+  }
+  .sk-suche__text {
+    overflow: hidden;
+  }
+  /* KI-Antwort über den Treffern */
+  .sk-ki {
+    --sk-bar: var(--sk-auf-gruen-text);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 12px;
+    padding: 14px;
+    background: color-mix(in srgb, var(--sk-auf-gruen-text) 40%, var(--sk-weiss));
+    border: 1px solid var(--sk-auf-kohle-akzent);
+    border-radius: 12px;
+  }
+  .sk-ki__titel {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-family: var(--sk-font-head);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--sk-gruen);
+  }
+  .sk-ki__quelle {
+    align-self: flex-start;
+    padding: 3px 12px;
+    border-radius: var(--sk-radius-pill);
+    background: var(--sk-gruen);
+    font-family: var(--sk-font-head);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 18px;
+    color: var(--sk-kreide);
+  }
+
+  .sk-suche__liste {
+    --search-hit-ab: 3.7s;
+    --search-hit-dauer: 2s;
+  }
+  .sk-suche__eigen {
+    position: relative;
+    z-index: 1;
+  }
+  .sk-suche__andere {
+    display: grid;
+    gap: var(--abstand);
+    padding-top: var(--abstand);
+  }
+  .sk-suche__seite {
+    height: calc(var(--seite) - var(--abstand));
+    margin: 0;
+    font-family: var(--sk-font-head);
+    font-size: 12px;
+    line-height: 32px;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--sk-rand);
+  }
+
+  /* ── KI-Assistent ── */
+  .sk-chat {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 18px 20px 20px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--sk-schrift);
+  }
+  .sk-chat p {
+    margin: 0;
+  }
+  .sk-chat__frage {
+    align-self: flex-end;
+    max-width: 88%;
+    padding: 10px 14px;
+    background: var(--sk-flaeche);
+    border-radius: 16px 16px 2px 16px;
+  }
+  .sk-chat .sk-chat__antwort {
+    margin-block: 4px;
+  }
+  .sk-chat__fuss {
+    padding: 14px 18px;
+    border-top: 1px solid var(--sk-linie);
+  }
+  .sk-chat__eingabe {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    height: 48px;
+    padding-inline: 14px;
+    border: 1px solid var(--sk-linie);
+    border-radius: 14px;
+    font-size: 14px;
+    color: var(--sk-rand);
+  }
+  /* Langer Text läuft wie in einem echten Eingabefeld nach links aus dem Bild */
+  .sk-chat__feld {
+    display: flex;
+    justify-content: flex-end;
+    min-width: 0;
+    overflow: hidden;
+  }
+  .sk-chat__zeile {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  /* Nur während des Tippens sichtbar */
+  .sk-chat__zeichen {
+    font-size: 0;
+    white-space: pre;
+    color: var(--sk-schrift);
+  }
+  .sk-chat__cursor {
+    display: inline-block;
+    width: 1px;
+    height: 14px;
+    margin-left: 2px;
+    vertical-align: -2px;
+    background: var(--sk-ocker);
+  }
+  .sk-chat__senden {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--sk-gruen);
+    color: var(--sk-kreide);
+  }
+
+  /* ── Ablauf: pausiert im Startzustand, bis das Fenster sichtbar ist ── */
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .sk-suche__text,
+    .sk-suche__eigen,
+    .sk-suche__andere,
+    .sk-aufbau {
+      animation-fill-mode: both;
+      animation-play-state: var(--lauf, paused);
+    }
+    .sk-suche__text {
+      animation-name: sk-tippen;
+      animation-duration: 1.8s;
+      animation-delay: 0.3s;
+      animation-timing-function: steps(var(--zeichen));
+    }
+    .sk-suche__eigen,
+    .sk-suche__andere {
+      animation-duration: var(--search-hit-dauer);
+      animation-delay: var(--search-hit-ab);
+      animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+    }
+    .sk-suche__eigen {
+      animation-name: sk-aufstieg;
+    }
+    .sk-suche__andere {
+      animation-name: sk-nachruecken;
+    }
+    .sk-aufbau {
+      animation-name: sk-einblenden;
+      animation-duration: 0.5s;
+      animation-delay: var(--ab);
+      animation-timing-function: ease-out;
+    }
+    /* Ohne fill-mode: vor dem Tippen und nach dem Abschicken gilt wieder der Grundzustand */
+    .sk-chat__zeichen,
+    .sk-chat__platzhalter {
+      animation-duration: var(--dauer);
+      animation-delay: var(--ab);
+      animation-play-state: var(--lauf, paused);
+    }
+    .sk-chat__zeichen {
+      animation-name: sk-zeichen;
+    }
+    .sk-chat__platzhalter {
+      animation-name: sk-platzhalter;
+    }
+    .sk-blink {
+      animation: sk-search-apps-animation-blink 1.1s steps(1) infinite;
+    }
+  }
+
+  @keyframes sk-tippen {
+    from {
+      width: 0;
+    }
+    to {
+      width: calc(var(--zeichen) * 1ch);
+    }
+  }
+  /* Start: Wettbewerber auf 1–4, „Seite 2“, darunter das eigene Unternehmen */
+  @keyframes sk-nachruecken {
+    from {
+      transform: translateY(calc(var(--schritt) * -1));
+    }
+  }
+  @keyframes sk-aufstieg {
+    from {
+      transform: translateY(calc(var(--schritt) * 4 + var(--seite)));
+    }
+  }
+  @keyframes sk-einblenden {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+  @keyframes sk-zeichen {
+    from,
+    to {
+      font-size: 14px;
+    }
+  }
+  @keyframes sk-platzhalter {
+    from,
+    to {
+      font-size: 0;
+    }
+  }
+  @keyframes sk-search-apps-animation-blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .sk-search-apps-animation {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+  }
+  @media (max-width: 640px) {
+    .sk-suche {
+      padding-inline: 14px;
+    }
+    .sk-suche__feld {
+      padding-inline: 14px;
+      font-size: 13px;
+    }
+    .sk-chat,
+    .sk-chat__fuss {
+      padding-inline: 14px;
+    }
+  }
+</style>

@@ -1,0 +1,110 @@
+---
+// Eine Zeile mit Platzierung, Name und Text (oder Platzhalter-Balken).
+import Bar from './Bar.astro';
+
+interface Props {
+  platz: number;
+  /** Zählt beim Abspielen von diesem Platz zur endgültigen Platzierung. Takt: --search-hit-ab, --search-hit-dauer. */
+  platzStart?: number;
+  name: string;
+  text?: string;
+  breite?: string;
+  /** Hebt das eigene Unternehmen hervor. */
+  eigen?: boolean;
+}
+
+const { platz, platzStart, name, text, breite = '70%', eigen = false } = Astro.props;
+const stil = `--platz:${platz}` + (platzStart ? `; --platz-start:${platzStart}` : '');
+---
+
+<div
+  class:list={['sk-search-hit', eigen && 'sk-search-hit--eigen', platzStart && 'sk-search-hit--zaehlt']}
+  style={stil}
+>
+  <span class="sk-search-hit__platz"></span>
+  <span class="sk-search-hit__name">{name}</span>
+  {text ? <span class="sk-search-hit__text">{text}</span> : <Bar breite={breite} />}
+</div>
+
+<style>
+  /* Registriert, damit die Platzierung beim Animieren hoch- und runterzählt */
+  @property --platz {
+    syntax: '<integer>';
+    inherits: true;
+    initial-value: 1;
+  }
+
+  .sk-search-hit {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    align-content: center;
+    align-items: center;
+    row-gap: 6px;
+    min-height: 60px;
+    padding: 6px 14px;
+    background: var(--sk-weiss);
+    border: 1px solid var(--sk-linie);
+    border-radius: 12px;
+  }
+  .sk-search-hit__platz {
+    grid-row: span 2;
+    font-family: var(--sk-font-head);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--sk-schiefer);
+  }
+  .sk-search-hit__platz::before {
+    counter-reset: platz var(--platz);
+    content: '#' counter(platz);
+  }
+  .sk-search-hit__name {
+    font-family: var(--sk-font-head);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--sk-schiefer);
+  }
+  .sk-search-hit__text {
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--sk-schiefer);
+  }
+  .sk-search-hit--eigen {
+    border-color: var(--sk-gruen);
+  }
+  .sk-search-hit--eigen .sk-search-hit__platz {
+    color: var(--sk-gruen);
+  }
+  .sk-search-hit--eigen .sk-search-hit__name {
+    color: var(--sk-schrift);
+  }
+
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .sk-search-hit--zaehlt,
+    .sk-search-hit--zaehlt.sk-search-hit--eigen .sk-search-hit__platz {
+      animation: sk-platz var(--search-hit-dauer, 2s) cubic-bezier(0.65, 0, 0.35, 1) var(--search-hit-ab, 0s) both;
+      animation-play-state: var(--lauf, paused);
+    }
+    .sk-search-hit--zaehlt.sk-search-hit--eigen {
+      animation-name: sk-platz, sk-rahmenfarbe;
+    }
+    .sk-search-hit--zaehlt.sk-search-hit--eigen .sk-search-hit__platz {
+      animation-name: sk-platzfarbe;
+    }
+  }
+  @keyframes sk-platz {
+    from {
+      --platz: var(--platz-start);
+    }
+  }
+  @keyframes sk-rahmenfarbe {
+    from {
+      border-color: var(--sk-ocker);
+    }
+  }
+  @keyframes sk-platzfarbe {
+    from {
+      color: var(--sk-ocker);
+    }
+  }
+</style>
