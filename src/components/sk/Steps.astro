@@ -1,54 +1,282 @@
 ---
 interface Props {
-  schritte: { titel: string; text: string }[];
+  schritte: {
+    titel: string;
+    text: string;
+    cta?: { text: string; href: string };
+  }[];
 }
 
 const { schritte } = Astro.props;
 ---
 
-<ol class="sk-steps">
-  {
-    schritte.map((schritt, i) => (
-      <li class="sk-step">
-        <p class="sk-step__num">{String(i + 1).padStart(2, '0')}</p>
-        <h3 class="sk-step__title">{schritt.titel}</h3>
-        <p class="sk-step__text">{schritt.text}</p>
-      </li>
-    ))
+<div class="sk-ablauf" style={`--n: ${schritte.length}`}>
+  <div class="sk-ablauf__spur" aria-hidden="true">
+    <svg class="sk-ablauf__prompt" width="12" height="16" viewBox="0 0 12 16">
+      <path d="M1 1 L11 8 L1 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+    </svg>
+    <div class="sk-ablauf__bahn">
+      <span class="sk-ablauf__fuellung"></span>
+      <span class="sk-ablauf__cursor"></span>
+    </div>
+  </div>
+
+  <ol class="sk-ablauf__liste">
+    {
+      schritte.map((schritt, i) => (
+        <li class="sk-ablauf__schritt">
+          <p class="sk-ablauf__num">{String(i + 1).padStart(2, '0')}</p>
+          <h3 class="sk-ablauf__titel">{schritt.titel}</h3>
+          <p class="sk-ablauf__text">{schritt.text}</p>
+          {
+            schritt.cta && (
+              <a href={schritt.cta.href} class="sk-ablauf__cta">
+                {schritt.cta.text} <span aria-hidden="true">→</span>
+              </a>
+            )
+          }
+        </li>
+      ))
+    }
+  </ol>
+</div>
+
+<script>
+  function initAblauf() {
+    document.querySelectorAll<HTMLElement>('.sk-ablauf').forEach((ablauf) => {
+      if (ablauf.dataset.ready) return;
+      ablauf.dataset.ready = 'true';
+
+      const schritte = Array.from(ablauf.querySelectorAll<HTMLElement>('.sk-ablauf__schritt'));
+      const n = schritte.length;
+      const mobil = window.matchMedia('(max-width: 900px)');
+      const ruhig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const setze = (p: number) => {
+        ablauf.style.setProperty('--p', p.toFixed(4));
+        schritte.forEach((schritt, i) => {
+          schritt.classList.toggle('is-aktiv', p > 0.01 && p >= i / n);
+        });
+      };
+
+      if (ruhig) {
+        setze(1);
+        return;
+      }
+
+      let geplant = false;
+      const berechne = () => {
+        geplant = false;
+        const rect = ablauf.getBoundingClientRect();
+        const vh = window.innerHeight;
+        const start = vh * 0.7;
+        const strecke = mobil.matches ? rect.height : vh * 0.45;
+        setze(Math.min(1, Math.max(0, (start - rect.top) / strecke)));
+      };
+
+      const anstoss = () => {
+        if (!geplant) {
+          geplant = true;
+          requestAnimationFrame(berechne);
+        }
+      };
+
+      window.addEventListener('scroll', anstoss, { passive: true });
+      window.addEventListener('resize', anstoss);
+      berechne();
+    });
   }
-</ol>
+
+  initAblauf();
+  document.addEventListener('astro:page-load', initAblauf);
+</script>
 
 <style>
-  .sk-steps {
+  .sk-ablauf {
+    --p: 0;
+    --cursor-b: 10px;
+    --cursor-h: 22px;
+    position: relative;
+    padding-top: 64px;
+  }
+
+  /* ── Desktop: Spur waagerecht über den Schritten ── */
+  .sk-ablauf__spur {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--cursor-h);
+    color: var(--sk-auf-kohle-akzent);
+  }
+  .sk-ablauf__prompt {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    display: block;
+  }
+  .sk-ablauf__bahn {
+    position: absolute;
+    left: 24px;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: rgb(255 255 255 / 0.12);
+  }
+  .sk-ablauf__fuellung {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: calc(var(--p) * (100% - var(--cursor-b)));
+    height: 100%;
+    background: currentColor;
+  }
+  .sk-ablauf__cursor {
+    position: absolute;
+    bottom: 0;
+    left: calc(var(--p) * (100% - var(--cursor-b)));
+    width: var(--cursor-b);
+    height: var(--cursor-h);
+    border-radius: 1px;
+    background: currentColor;
+    animation: sk-ablauf-blink 1s steps(1) infinite;
+  }
+  @keyframes sk-ablauf-blink {
+    50% {
+      opacity: 0.2;
+    }
+  }
+
+  /* ── Schritte ── */
+  .sk-ablauf__liste {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 24px;
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    gap: 32px;
     margin: 0;
     padding: 0;
     list-style: none;
   }
-  .sk-step {
-    padding-top: 24px;
-    border-top: 2px solid var(--sk-text, var(--sk-linie));
+  .sk-ablauf__schritt {
+    opacity: 0.35;
+    transform: translateY(8px);
+    transition:
+      opacity 0.4s ease,
+      transform 0.4s ease;
   }
-  .sk-step:last-child {
-    border-top-color: var(--sk-label, var(--sk-gruen));
+  .sk-ablauf__schritt.is-aktiv {
+    opacity: 1;
+    transform: none;
   }
-  .sk-step__num {
+  .sk-ablauf__num {
     margin: 0;
     font-family: var(--sk-font-head);
-    font-size: 12px;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1;
     color: var(--sk-text, var(--sk-schiefer));
+    transition: color 0.4s ease;
   }
-  .sk-step__title {
-    margin: 8px 0 12px;
-    font-size: 17px;
+  .sk-ablauf__schritt.is-aktiv .sk-ablauf__num {
+    color: var(--sk-label, var(--sk-gruen));
+  }
+  .sk-ablauf__titel {
+    margin: 0;
+    font-size: 20px;
     color: var(--sk-head, var(--sk-schrift));
   }
-  .sk-step__text {
+  .sk-ablauf__text {
     margin: 0;
-    font-size: 15px;
+    font-size: var(--sk-fs-klein, 15px);
     line-height: 1.6;
     color: var(--sk-text, var(--sk-schiefer));
+  }
+  
+  .sk-ablauf__kopf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin: 12px 0;
+}
+
+  .sk-ablauf__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 10px;
+    height: 32px;
+    padding: 0 14px;
+    border: 1px solid var(--sk-label, var(--sk-gruen));
+    border-radius: var(--sk-radius-pill);
+    font-family: var(--sk-font-body);
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--sk-label, var(--sk-gruen));
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      background 0.2s,
+      color 0.2s;
+  }
+  .sk-ablauf__cta:hover {
+    background: var(--sk-label, var(--sk-gruen));
+    color: var(--sk-kohle);
+  }
+  .sk-ablauf__cta:focus-visible {
+    outline: 2px solid var(--sk-label, var(--sk-gruen));
+    outline-offset: 3px;
+  }
+
+  /* ── Smartphone: Spur senkrecht links ── */
+@media (max-width: 900px) {
+  .sk-ablauf {
+    padding-top: 0;
+    padding-left: 44px;
+  }
+  .sk-ablauf__spur {
+    right: auto;
+    bottom: 0;
+    width: 16px;
+    height: auto;
+  }
+  .sk-ablauf__prompt {
+    top: 0;
+    bottom: auto;
+    left: 2px;
+    transform: rotate(90deg);
+  }
+  .sk-ablauf__bahn {
+    top: 22px;
+    bottom: 0;
+    left: 7px;
+    right: auto;
+    width: 2px;
+    height: auto;
+  }
+  .sk-ablauf__fuellung {
+    width: 100%;
+    height: calc(var(--p) * (100% - var(--cursor-b)));
+  }
+  .sk-ablauf__cursor {
+    top: calc(var(--p) * (100% - var(--cursor-b)));
+    bottom: auto;
+    left: 50%;
+    transform: translateX(-50%);
+    width: var(--cursor-h);
+    height: var(--cursor-b);
+  }
+  .sk-ablauf__liste {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+}
+
+  @media (prefers-reduced-motion: reduce) {
+    .sk-ablauf__cursor {
+      animation: none;
+    }
+    .sk-ablauf__schritt {
+      transition: none;
+    }
   }
 </style>
