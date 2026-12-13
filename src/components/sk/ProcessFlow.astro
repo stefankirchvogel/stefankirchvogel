@@ -1,4 +1,6 @@
 ---
+import ScrollArea from '~/components/sk/ScrollArea.astro';
+
 interface Phase {
   label: string;
   schritte: string[];
@@ -13,7 +15,20 @@ interface Props {
   nachverfolgung: Phase;
 }
 
-const { grundlage, massnahmen, nachverfolgung } = Astro.props;
+// „&“ bleibt beim Umbruch am Wort davor hängen
+const mitUmbruch = (phase: Phase): Phase => ({
+  ...phase,
+  schritte: phase.schritte.map((schritt) => schritt.replaceAll(' &', '\u00a0&')),
+});
+
+const grundlage = mitUmbruch(Astro.props.grundlage);
+const massnahmen = mitUmbruch(Astro.props.massnahmen);
+const nachverfolgung = mitUmbruch(Astro.props.nachverfolgung);
+
+// Längstes Wort der Grundlage in Zeichen, gibt in der schmalen Ansicht allen Knoten dort die gleiche Breite
+const laengstesWort = Math.max(
+  ...grundlage.schritte.flatMap((schritt) => schritt.split(' ')).map((wort) => wort.length)
+);
 
 // Maße des Diagramms in px, die Verbindungslinien werden daraus berechnet
 const KNOTEN = 56;
@@ -32,11 +47,6 @@ const linieZurueck = (y: number) => `C28 ${y} 28 ${mitte} 55 ${mitte}`;
 const TIEFE = 10;
 const wegHin = (y: number) => `path('M${-TIEFE} ${mitte} H4 ${linieHin(y)} H${BREITE + TIEFE}')`;
 const wegZurueck = (y: number) => `path('M${-TIEFE} ${y} H2 ${linieZurueck(y)} H${BREITE + TIEFE}')`;
-
-const MOBIL_RAND = 12;
-const MOBIL_PFEIL = 32;
-const MOBIL_LABEL = 42;
-const wegMobil = `path('M1 ${-MOBIL_RAND - TIEFE} V${MOBIL_PFEIL + MOBIL_RAND + MOBIL_LABEL + TIEFE}')`;
 
 // Zeitachse der Animation in ms: Knoten füllt sich, schickt voll den Punkt los und wird inaktiv,
 // kurz nachdem der (letzte) Punkt ihn sichtbar verlassen hat. Der nächste Knoten füllt sich,
@@ -66,113 +76,125 @@ const nachverfolgungAus = nachverfolgungAn + FUELLEN + PAUSE;
 const zyklus = nachverfolgungAus + AUSBLENDEN;
 ---
 
-<div
-  class="sk-fluss"
-  style={`--knoten: ${KNOTEN}px; --abstand: ${ABSTAND}px; --hoehe: ${hoehe}px; --weg-mobil: ${wegMobil}`}
-  data-zyklus={zyklus}
-  data-lauf={LAUF}
-  data-fuellen={FUELLEN}
-  data-ausblenden={AUSBLENDEN}
->
-  <div class="sk-fluss__phase sk-fluss__phase--grundlage">
-    <p class="sk-fluss__label">{grundlage.label}</p>
-    <ol class="sk-fluss__knotenliste">
-      {
-        grundlage.schritte.map((schritt, i) => (
-          <li class="sk-fluss__schritt">
-            {i > 0 && (
-              <span class="sk-fluss__pfeil" aria-hidden="true">
-                <svg width="48" height="10" viewBox="0 0 48 10">
-                  <path class="sk-fluss__linie" d="M4 5 H39" />
-                  <path class="sk-fluss__spitze" d={pfeil(46, 5)} />
-                </svg>
+<div class="sk-fluss-rahmen">
+  <ScrollArea label="Ablauf">
+    <div
+      class="sk-fluss"
+      style={`--knoten: ${KNOTEN}px; --abstand: ${ABSTAND}px; --hoehe: ${hoehe}px; --zeichen: ${laengstesWort}`}
+      data-zyklus={zyklus}
+      data-lauf={LAUF}
+      data-fuellen={FUELLEN}
+      data-ausblenden={AUSBLENDEN}
+    >
+      <div class="sk-fluss__phase sk-fluss__phase--grundlage">
+        <p class="sk-fluss__label">{grundlage.label}</p>
+        <ol class="sk-fluss__knotenliste">
+          {
+            grundlage.schritte.map((schritt, i) => (
+              <li class="sk-fluss__schritt">
+                {i > 0 && (
+                  <span class="sk-fluss__pfeil" aria-hidden="true">
+                    <svg width="48" height="10" viewBox="0 0 48 10">
+                      <path class="sk-fluss__linie" d="M4 5 H39" />
+                      <path class="sk-fluss__spitze" d={pfeil(46, 5)} />
+                    </svg>
+                    <span
+                      class="sk-fluss__punkt"
+                      style={`--weg: path('M${-TIEFE} 5 H${48 + TIEFE}')`}
+                      data-start={grundlageAn[i - 1] + FUELLEN}
+                    />
+                  </span>
+                )}
+                <span class="sk-fluss__knoten" data-text={schritt} data-an={grundlageAn[i]} data-aus={grundlageAus[i]}>
+                  {schritt}
+                </span>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+
+      <div class="sk-fluss__verbindung" aria-hidden="true">
+        <svg class="sk-fluss__faecher" width={BREITE} height={hoehe} viewBox={`0 0 ${BREITE} ${hoehe}`}>
+          {
+            zeilen.map((y) => (
+              <>
+                <path class="sk-fluss__linie" d={`M4 ${mitte} ${linieHin(y)}`} />
+                <path class="sk-fluss__spitze" d={pfeil(62, y)} />
+              </>
+            ))
+          }
+        </svg>
+        {zeilen.map((y, i) => <span class="sk-fluss__punkt" style={`--weg: ${wegHin(y)}`} data-start={hinStart[i]} />)}
+      </div>
+
+      <div class="sk-fluss__phase sk-fluss__phase--massnahmen">
+        <p class="sk-fluss__label">{massnahmen.label}</p>
+        <ul class="sk-fluss__knotenliste">
+          {
+            massnahmen.schritte.map((schritt, i) => (
+              <li class="sk-fluss__schritt">
                 <span
-                  class="sk-fluss__punkt"
-                  style={`--weg: path('M${-TIEFE} 5 H${48 + TIEFE}')`}
-                  data-start={grundlageAn[i - 1] + FUELLEN}
-                />
-              </span>
-            )}
-            <span class="sk-fluss__knoten" data-text={schritt} data-an={grundlageAn[i]} data-aus={grundlageAus[i]}>
-              {schritt}
-            </span>
-          </li>
-        ))
-      }
-    </ol>
-  </div>
+                  class="sk-fluss__knoten"
+                  data-text={schritt}
+                  data-an={massnahmeAn[i]}
+                  data-aus={inaktivNach(zurueckStart[i], AUSTRITT_FAECHER)}
+                >
+                  {schritt}
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
 
-  <div class="sk-fluss__verbindung" aria-hidden="true">
-    <svg class="sk-fluss__faecher" width={BREITE} height={hoehe} viewBox={`0 0 ${BREITE} ${hoehe}`}>
-      {
-        zeilen.map((y) => (
-          <>
-            <path class="sk-fluss__linie" d={`M4 ${mitte} ${linieHin(y)}`} />
-            <path class="sk-fluss__spitze" d={pfeil(62, y)} />
-          </>
-        ))
-      }
-    </svg>
-    {zeilen.map((y, i) => <span class="sk-fluss__punkt" style={`--weg: ${wegHin(y)}`} data-start={hinStart[i]} />)}
-  </div>
+      <div class="sk-fluss__verbindung" aria-hidden="true">
+        <svg class="sk-fluss__faecher" width={BREITE} height={hoehe} viewBox={`0 0 ${BREITE} ${hoehe}`}>
+          {zeilen.map((y) => <path class="sk-fluss__linie" d={`M2 ${y} ${linieZurueck(y)}`} />)}
+          <path class="sk-fluss__spitze" d={pfeil(62, mitte)}></path>
+        </svg>
+        {
+          zeilen.map((y, i) => (
+            <span class="sk-fluss__punkt" style={`--weg: ${wegZurueck(y)}`} data-start={zurueckStart[i]} />
+          ))
+        }
+      </div>
 
-  <div class="sk-fluss__phase sk-fluss__phase--massnahmen">
-    <p class="sk-fluss__label">{massnahmen.label}</p>
-    <ul class="sk-fluss__knotenliste">
-      {
-        massnahmen.schritte.map((schritt, i) => (
-          <li class="sk-fluss__schritt">
-            <span
-              class="sk-fluss__knoten"
-              data-text={schritt}
-              data-an={massnahmeAn[i]}
-              data-aus={inaktivNach(zurueckStart[i], AUSTRITT_FAECHER)}
-            >
-              {schritt}
-            </span>
-          </li>
-        ))
-      }
-    </ul>
-  </div>
-
-  <div class="sk-fluss__verbindung" aria-hidden="true">
-    <svg class="sk-fluss__faecher" width={BREITE} height={hoehe} viewBox={`0 0 ${BREITE} ${hoehe}`}>
-      {zeilen.map((y) => <path class="sk-fluss__linie" d={`M2 ${y} ${linieZurueck(y)}`} />)}
-      <path class="sk-fluss__spitze" d={pfeil(62, mitte)}></path>
-    </svg>
-    {
-      zeilen.map((y, i) => (
-        <span class="sk-fluss__punkt" style={`--weg: ${wegZurueck(y)}`} data-start={zurueckStart[i]} />
-      ))
-    }
-  </div>
-
-  <div class="sk-fluss__phase sk-fluss__phase--nachverfolgung">
-    <p class="sk-fluss__label">{nachverfolgung.label}</p>
-    <ul class="sk-fluss__knotenliste">
-      {
-        nachverfolgung.schritte.map((schritt) => (
-          <li class="sk-fluss__schritt">
-            <span class="sk-fluss__knoten" data-text={schritt} data-an={nachverfolgungAn} data-aus={nachverfolgungAus}>
-              {schritt}
-            </span>
-          </li>
-        ))
-      }
-    </ul>
-  </div>
+      <div class="sk-fluss__phase sk-fluss__phase--nachverfolgung">
+        <p class="sk-fluss__label">{nachverfolgung.label}</p>
+        <ul class="sk-fluss__knotenliste">
+          {
+            nachverfolgung.schritte.map((schritt) => (
+              <li class="sk-fluss__schritt">
+                <span
+                  class="sk-fluss__knoten"
+                  data-text={schritt}
+                  data-an={nachverfolgungAn}
+                  data-aus={nachverfolgungAus}
+                >
+                  {schritt}
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </ScrollArea>
 </div>
 
 <script>
   const KURVE = 'cubic-bezier(0.65, 0, 0.35, 1)';
   // Grüne Ebene des Knotens: die Maske mit weicher Kante schiebt sich darüber,
-  // am Desktop von links nach rechts, in der schmalen Ansicht von oben nach unten (--maske-leer im CSS)
-  const LEER = { maskPosition: 'var(--maske-leer)' };
+  // von links nach rechts
+  const LEER = { maskPosition: '100% 0%' };
   const VOLL = { maskPosition: '0% 0%' };
 
   function initFluss() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    // In der schmalen Ansicht steht das Diagramm still
+    const schmal = window.matchMedia('(max-width: 900px)');
 
     document.querySelectorAll<HTMLElement>('.sk-fluss').forEach((fluss) => {
       if (fluss.dataset.ready) return;
@@ -222,12 +244,22 @@ const zyklus = nachverfolgungAus + AUSBLENDEN;
         );
       });
 
-      animationen.forEach((animation) => animation.pause());
+      let sichtbar = false;
+      const steuere = () => {
+        animationen.forEach((animation) => {
+          if (schmal.matches) animation.cancel();
+          else if (sichtbar) animation.play();
+          else animation.pause();
+        });
+      };
+      steuere();
+      schmal.addEventListener('change', steuere);
 
       // Startet erst, wenn das Diagramm zu sehen ist, und pausiert außerhalb des Bildschirms
       new IntersectionObserver(
         ([eintrag]) => {
-          animationen.forEach((animation) => (eintrag.isIntersecting ? animation.play() : animation.pause()));
+          sichtbar = eintrag.isIntersecting;
+          steuere();
         },
         { threshold: 0.3 }
       ).observe(fluss);
@@ -239,11 +271,13 @@ const zyklus = nachverfolgungAus + AUSBLENDEN;
 </script>
 
 <style>
+  .sk-fluss-rahmen {
+    margin-bottom: 48px;
+  }
   .sk-fluss {
     display: grid;
     grid-template-columns: minmax(0, 524fr) 64px minmax(0, 310fr) 64px minmax(0, 238fr);
     align-items: end;
-    margin-bottom: 48px;
     isolation: isolate;
   }
 
@@ -322,16 +356,9 @@ const zyklus = nachverfolgungAus + AUSBLENDEN;
     color: var(--sk-weiss);
     /* Maske: erst deckend, dann leer, dazwischen die weiche Kante */
     --kante: 40px;
-    --maske-richtung: 90deg;
-    --maske-groesse: calc(200% + var(--kante)) 100%;
-    --maske-leer: 100% 0%;
-    mask-image: linear-gradient(
-      var(--maske-richtung),
-      #000 calc(50% - var(--kante) / 2),
-      transparent calc(50% + var(--kante) / 2)
-    );
-    mask-size: var(--maske-groesse);
-    mask-position: var(--maske-leer);
+    mask-image: linear-gradient(90deg, #000 calc(50% - var(--kante) / 2), transparent calc(50% + var(--kante) / 2));
+    mask-size: calc(200% + var(--kante)) 100%;
+    mask-position: 100% 0%;
     mask-repeat: no-repeat;
     opacity: 0;
   }
@@ -379,58 +406,28 @@ const zyklus = nachverfolgungAus + AUSBLENDEN;
     fill: var(--sk-rand);
   }
 
-  /* ── Schmal: Phasen untereinander, Pfeile nach unten ── */
+  /* ── Schmal: verkleinert, ohne Animation, seitlich zu wischen ──
+     Die Breite kommt aus den Texten: Grundlage und Nachverfolgung brechen um und werden so schmal wie
+     die längste Zeile, Maßnahmen bleiben einzeilig. Innerhalb einer Phase sind alle Knoten gleich breit. */
   @media (max-width: 900px) {
     .sk-fluss {
-      grid-template-columns: minmax(0, 1fr);
-      max-width: 520px;
+      grid-template-columns: min-content 64px max-content 64px min-content;
+      width: max-content;
       margin-inline: auto;
-    }
-    .sk-fluss__label {
-      margin-bottom: 16px;
-    }
-    .sk-fluss__knotenliste {
-      min-height: 0;
-    }
-    .sk-fluss__phase--massnahmen .sk-fluss__knotenliste {
-      gap: 8px;
+      zoom: 0.8;
     }
     .sk-fluss__phase--grundlage .sk-fluss__knotenliste {
-      grid-auto-flow: row;
+      grid-auto-columns: auto;
     }
-    .sk-fluss__pfeil {
-      top: -24px;
-      right: auto;
-      left: 50%;
-      transform: translate(-50%, -50%) rotate(90deg);
+    /* Nichtproportionale Schrift: 1ch je Zeichen, dazu Innenabstand und Rahmen */
+    .sk-fluss__phase--grundlage .sk-fluss__knoten {
+      min-width: calc(var(--zeichen) * 1ch + 28px);
     }
-    .sk-fluss__knoten::after {
-      --kante: 24px;
-      --maske-richtung: 180deg;
-      --maske-groesse: 100% calc(200% + var(--kante));
-      --maske-leer: 0% 100%;
+    .sk-fluss__phase--massnahmen .sk-fluss__knoten {
+      white-space: nowrap;
     }
-    .sk-fluss__faecher {
+    .sk-fluss__punkt {
       display: none;
-    }
-    .sk-fluss__verbindung {
-      width: 2px;
-      height: 32px;
-      margin: 12px auto;
-      background: var(--sk-rand);
-    }
-    .sk-fluss__verbindung::after {
-      content: '';
-      position: absolute;
-      bottom: -2px;
-      left: 50%;
-      border: 5px solid transparent;
-      border-top: 8px solid var(--sk-rand);
-      border-bottom: 0;
-      transform: translateX(-50%);
-    }
-    .sk-fluss__verbindung .sk-fluss__punkt {
-      offset-path: var(--weg-mobil);
     }
   }
 </style>

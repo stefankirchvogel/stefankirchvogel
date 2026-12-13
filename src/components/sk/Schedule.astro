@@ -1,5 +1,5 @@
 ---
-import { Icon } from 'astro-icon/components';
+import ScrollArea from '~/components/sk/ScrollArea.astro';
 
 interface Zeile {
   titel: string;
@@ -29,7 +29,7 @@ const zeitraum = ({ von, bis }: Zeile) => (von === bis ? `Woche ${von}` : `Woche
 ---
 
 <div class="sk-zeitplan" style={`--spalten: ${wochen + 1}`}>
-  <div class="sk-zeitplan__ausschnitt">
+  <ScrollArea label="Zeitplan">
     <div class="sk-zeitplan__diagramm">
       <div class="sk-zeitplan__zeile sk-zeitplan__zeile--kopf" aria-hidden="true">
         <div class="sk-zeitplan__spur">
@@ -74,80 +74,8 @@ const zeitraum = ({ von, bis }: Zeile) => (von === bis ? `Woche ${von}` : `Woche
         }
       </ul>
     </div>
-  </div>
-
-  <div class="sk-zeitplan__leiste" hidden>
-    <div class="sk-zeitplan__bahn">
-      <input
-        class="sk-zeitplan__regler"
-        type="range"
-        min="0"
-        max="1000"
-        value="0"
-        aria-label="Zeitplan seitlich verschieben"
-      />
-    </div>
-    <Icon name="tabler:arrows-horizontal" class="sk-zeitplan__icon" aria-hidden="true" />
-  </div>
+  </ScrollArea>
 </div>
-
-<script>
-  // Eigene Scrollleiste: Smartphones blenden die des Browsers aus, sobald nicht gewischt wird
-  function initZeitplan() {
-    document.querySelectorAll<HTMLElement>('.sk-zeitplan').forEach((zeitplan) => {
-      if (zeitplan.dataset.ready) return;
-
-      const ausschnitt = zeitplan.querySelector<HTMLElement>('.sk-zeitplan__ausschnitt');
-      const leiste = zeitplan.querySelector<HTMLElement>('.sk-zeitplan__leiste');
-      const bahn = zeitplan.querySelector<HTMLElement>('.sk-zeitplan__bahn');
-      const regler = zeitplan.querySelector<HTMLInputElement>('.sk-zeitplan__regler');
-      if (!ausschnitt || !leiste || !bahn || !regler) return;
-      zeitplan.dataset.ready = 'true';
-
-      const ende = Number(regler.max);
-      let griff = 0;
-      const weg = () => ausschnitt.scrollWidth - ausschnitt.clientWidth;
-
-      const zeigeStand = () => {
-        regler.value = String(weg() > 0 ? (ausschnitt.scrollLeft / weg()) * ende : 0);
-      };
-      const messe = () => {
-        leiste.hidden = weg() <= 1;
-        griff = Math.round((bahn.clientWidth * ausschnitt.clientWidth) / ausschnitt.scrollWidth);
-        regler.style.setProperty('--griff', `${griff}px`);
-        zeigeStand();
-      };
-
-      ausschnitt.addEventListener('scroll', zeigeStand, { passive: true });
-      regler.addEventListener('input', () => {
-        ausschnitt.scrollLeft = (Number(regler.value) / ende) * weg();
-      });
-
-      // Ziehen läuft nicht über den Regler: der Browser würde den breiten Griff unter dem Zeiger zentrieren
-      let zug: { x: number; scroll: number } | undefined;
-      bahn.addEventListener('pointerdown', (event) => {
-        if (event.button !== 0) return;
-        const spiel = bahn.clientWidth - griff;
-        const x = event.clientX - bahn.getBoundingClientRect().left;
-        const links = (ausschnitt.scrollLeft / weg()) * spiel;
-        // Neben den Griff getippt: er springt dorthin
-        if (x < links || x > links + griff) ausschnitt.scrollLeft = ((x - griff / 2) / spiel) * weg();
-        zug = { x: event.clientX, scroll: ausschnitt.scrollLeft };
-        bahn.setPointerCapture(event.pointerId);
-      });
-      bahn.addEventListener('pointermove', (event) => {
-        if (!zug) return;
-        ausschnitt.scrollLeft = zug.scroll + ((event.clientX - zug.x) / (bahn.clientWidth - griff)) * weg();
-      });
-      bahn.addEventListener('lostpointercapture', () => (zug = undefined));
-
-      new ResizeObserver(messe).observe(ausschnitt);
-    });
-  }
-
-  initZeitplan();
-  document.addEventListener('astro:page-load', initZeitplan);
-</script>
 
 <style>
   /* Unter 720px Breite schrumpft das ganze Diagramm im gleichen Seitenverhältnis, bei 600px ist Schluss:
@@ -159,16 +87,6 @@ const zeitraum = ({ von, bis }: Zeile) => (von === bis ? `Woche ${von}` : `Woche
     --balken: calc(34 * var(--e));
     font-family: var(--sk-font-head);
     letter-spacing: 0;
-  }
-  .sk-zeitplan__ausschnitt {
-    overflow: auto hidden;
-    overscroll-behavior-x: contain;
-  }
-  .sk-zeitplan[data-ready] .sk-zeitplan__ausschnitt {
-    scrollbar-width: none;
-  }
-  .sk-zeitplan[data-ready] .sk-zeitplan__ausschnitt::-webkit-scrollbar {
-    display: none;
   }
   .sk-zeitplan__diagramm {
     min-width: 600px;
@@ -265,66 +183,5 @@ const zeitraum = ({ von, bis }: Zeile) => (von === bis ? `Woche ${von}` : `Woche
   .sk-zeitplan__zeile--akzent .sk-zeitplan__balken {
     background: var(--sk-label, var(--sk-gruen));
     font-weight: 600;
-  }
-
-  /* ── Scrollleiste, nur sichtbar, wenn das Diagramm breiter als der Platz ist ── */
-  .sk-zeitplan__leiste {
-    display: grid;
-    justify-items: center;
-    margin-top: 16px;
-    color: var(--sk-text, var(--sk-schiefer));
-  }
-  .sk-zeitplan__leiste[hidden] {
-    display: none;
-  }
-  .sk-zeitplan__bahn {
-    width: 100%;
-    height: 24px;
-    cursor: grab;
-    touch-action: pan-y;
-    user-select: none;
-  }
-  .sk-zeitplan__bahn:active {
-    cursor: grabbing;
-  }
-  .sk-zeitplan__regler {
-    display: block;
-    appearance: none;
-    pointer-events: none;
-    width: 100%;
-    height: 24px;
-    margin: 0;
-    border-radius: 4px;
-    color: inherit;
-    background: linear-gradient(var(--sk-trennlinie, var(--sk-linie)) 0 0) center / 100% 4px no-repeat;
-  }
-  .sk-zeitplan__regler:focus-visible {
-    outline: 2px solid var(--sk-label, var(--sk-gruen));
-    outline-offset: 2px;
-  }
-  .sk-zeitplan__regler::-webkit-slider-thumb {
-    appearance: none;
-    width: var(--griff);
-    height: 24px;
-    background: linear-gradient(currentColor 0 0) center / 100% 4px no-repeat;
-  }
-  .sk-zeitplan__regler::-moz-range-thumb {
-    width: var(--griff);
-    height: 24px;
-    border: 0;
-    border-radius: 0;
-    background: linear-gradient(currentColor 0 0) center / 100% 4px no-repeat;
-  }
-  .sk-zeitplan__icon {
-    width: 24px;
-    height: 24px;
-  }
-
-  /* Läuft beidseitig bis an den Bildschirmrand, so ist zu sehen, dass es seitlich weitergeht */
-  @media (max-width: 640px) {
-    .sk-zeitplan__ausschnitt {
-      margin-inline: calc(-1 * var(--sk-gutter));
-      padding-inline: var(--sk-gutter);
-    }
   }
 </style>
