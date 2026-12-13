@@ -1,0 +1,95 @@
+---
+import StructuredData from '~/components/common/StructuredData.astro';
+import { getCanonical } from '~/utils/permalinks';
+
+interface Props {
+  /** Pfad von der Startseite bis zur aktuellen Seite. Der letzte Eintrag wird nie verlinkt. */
+  items: Array<{ text: string; href?: string }>;
+}
+
+const { items } = Astro.props;
+const letzter = items.length - 1;
+
+// Sprungmarken (z. B. /#leistungen) sind keine eigenen Seiten und fehlen deshalb in den strukturierten Daten.
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: items
+    .filter(({ href }, index) => index === letzter || (href && !href.includes('#')))
+    .map(({ text, href }, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: text,
+      ...(href ? { item: String(getCanonical(href)) } : {}),
+    })),
+};
+---
+
+<nav class="sk-breadcrumbs" aria-label="Brotkrumen">
+  <ol class="sk-container sk-breadcrumbs__list">
+    {
+      items.map(({ text, href }, index) => (
+        <li class="sk-breadcrumbs__item">
+          {index > 0 && <span aria-hidden="true">/</span>}
+          {index === letzter ? (
+            <span class="sk-breadcrumbs__current" aria-current="page">
+              {text}
+            </span>
+          ) : href ? (
+            <a href={href} class="sk-breadcrumbs__link">
+              {text}
+            </a>
+          ) : (
+            <span>{text}</span>
+          )}
+        </li>
+      ))
+    }
+  </ol>
+</nav>
+
+<StructuredData schema={schema} />
+
+<style>
+  .sk-breadcrumbs {
+    padding-top: 16px;
+  }
+  .sk-breadcrumbs__list {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 8px;
+    margin-block: 0;
+    list-style: none;
+    font-family: var(--sk-font-head);
+    font-size: 13px;
+    line-height: 1.4;
+    letter-spacing: 0;
+    text-transform: lowercase;
+    color: var(--sk-schiefer);
+  }
+  .sk-breadcrumbs__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .sk-breadcrumbs__link {
+    padding-block: 4px;
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+  .sk-breadcrumbs__link:hover {
+    color: var(--sk-gruen);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .sk-breadcrumbs__link:focus-visible {
+    outline: 2px solid var(--sk-gruen);
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+  .sk-breadcrumbs__current {
+    padding-block: 4px;
+    color: var(--sk-schrift);
+  }
+</style>

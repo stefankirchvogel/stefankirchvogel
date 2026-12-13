@@ -1,16 +1,26 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
+import Breadcrumbs from '~/components/sk/Breadcrumbs.astro';
 import Section from '~/components/sk/Section.astro';
 import SectionHeader from '~/components/sk/SectionHeader.astro';
 import Button from '~/components/sk/Button.astro';
 import Tag from '~/components/sk/Tag.astro';
+import { getHomePermalink, getPermalink } from '~/utils/permalinks';
 
 const metadata = {
   title: 'SEO-Berater Köln – Sichtbar bei Google & in KI-Antworten',
 };
+
+const breadcrumbs = [
+  { text: 'Start', href: getHomePermalink() },
+  { text: 'Leistungen', href: getPermalink('/#leistungen') },
+  { text: 'SEO-Berater', href: getPermalink('/seo-berater') },
+];
 ---
 
 <Layout metadata={metadata}>
+  <Breadcrumbs items={breadcrumbs} />
+
   <Section>
     <SectionHeader label="SEO-Berater Köln" as="h1">
       Sichtbar bei Google <span class="sk-hl">und in KI-Antworten.</span>
