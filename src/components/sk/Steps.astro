@@ -28,13 +28,11 @@ const { schritte } = Astro.props;
           <p class="sk-ablauf__num">{String(i + 1).padStart(2, '0')}</p>
           <h3 class="sk-ablauf__titel">{schritt.titel}</h3>
           <p class="sk-ablauf__text">{schritt.text}</p>
-          {
-            schritt.cta && (
-              <a href={schritt.cta.href} class="sk-ablauf__cta">
-                {schritt.cta.text} <span aria-hidden="true">→</span>
-              </a>
-            )
-          }
+          {schritt.cta && (
+            <a href={schritt.cta.href} class="sk-ablauf__cta">
+              {schritt.cta.text} <span aria-hidden="true">→</span>
+            </a>
+          )}
         </li>
       ))
     }
@@ -190,14 +188,14 @@ const { schritte } = Astro.props;
     line-height: 1.6;
     color: var(--sk-text, var(--sk-schiefer));
   }
-  
+
   .sk-ablauf__kopf {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 16px;
-  margin: 12px 0;
-}
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    margin: 12px 0;
+  }
 
   .sk-ablauf__cta {
     display: inline-flex;
@@ -228,48 +226,48 @@ const { schritte } = Astro.props;
   }
 
   /* ── Smartphone: Spur senkrecht links ── */
-@media (max-width: 900px) {
-  .sk-ablauf {
-    padding-top: 0;
-    padding-left: 44px;
+  @media (max-width: 900px) {
+    .sk-ablauf {
+      padding-top: 0;
+      padding-left: 44px;
+    }
+    .sk-ablauf__spur {
+      right: auto;
+      bottom: 0;
+      width: 16px;
+      height: auto;
+    }
+    .sk-ablauf__prompt {
+      top: 0;
+      bottom: auto;
+      left: 2px;
+      transform: rotate(90deg);
+    }
+    .sk-ablauf__bahn {
+      top: 22px;
+      bottom: 0;
+      left: 7px;
+      right: auto;
+      width: 2px;
+      height: auto;
+    }
+    .sk-ablauf__fuellung {
+      width: 100%;
+      height: calc(var(--p) * (100% - var(--cursor-b)));
+    }
+    .sk-ablauf__cursor {
+      top: calc(var(--p) * (100% - var(--cursor-b)));
+      bottom: auto;
+      left: 50%;
+      transform: translateX(-50%);
+      width: var(--cursor-h);
+      height: var(--cursor-b);
+    }
+    .sk-ablauf__liste {
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
   }
-  .sk-ablauf__spur {
-    right: auto;
-    bottom: 0;
-    width: 16px;
-    height: auto;
-  }
-  .sk-ablauf__prompt {
-    top: 0;
-    bottom: auto;
-    left: 2px;
-    transform: rotate(90deg);
-  }
-  .sk-ablauf__bahn {
-    top: 22px;
-    bottom: 0;
-    left: 7px;
-    right: auto;
-    width: 2px;
-    height: auto;
-  }
-  .sk-ablauf__fuellung {
-    width: 100%;
-    height: calc(var(--p) * (100% - var(--cursor-b)));
-  }
-  .sk-ablauf__cursor {
-    top: calc(var(--p) * (100% - var(--cursor-b)));
-    bottom: auto;
-    left: 50%;
-    transform: translateX(-50%);
-    width: var(--cursor-h);
-    height: var(--cursor-b);
-  }
-  .sk-ablauf__liste {
-    grid-template-columns: 1fr;
-    gap: 48px;
-  }
-}
 
   @media (prefers-reduced-motion: reduce) {
     .sk-ablauf__cursor {
