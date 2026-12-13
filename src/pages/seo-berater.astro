@@ -7,6 +7,8 @@ import Button from '~/components/sk/Button.astro';
 import Hero from '~/components/sk/Hero.astro';
 import SearchAppsAnimation from '~/components/sk/SearchAppsAnimation.astro';
 import TextColumn from '~/components/sk/TextColumn.astro';
+import ProcessFlow from '~/components/sk/ProcessFlow.astro';
+import DetailList from '~/components/sk/DetailList.astro';
 import { getHomePermalink, getPermalink } from '~/utils/permalinks';
 
 const metadata = {
@@ -18,6 +20,42 @@ const breadcrumbs = [
   { text: 'Leistungen', href: getPermalink('/#leistungen') },
   { text: 'SEO-Berater', href: getPermalink('/seo-berater') },
 ];
+
+const grundlage = [
+  {
+    titel: 'Sichtbarkeits-Check',
+    text: 'Bestandsaufnahme: Wie sichtbar sind Sie bei Google, in Google Maps und in KI-Antworten – und wo hakt es?',
+  },
+  {
+    titel: 'Keyword-Recherche',
+    text: 'Welche Begriffe und Fragen nutzen Ihre Kunden wirklich? Daraus entsteht die Liste, auf die wir hinarbeiten.',
+  },
+];
+const massnahmen = [
+  {
+    titel: 'Technische Optimierung',
+    text: 'Ladezeit, Mobilansicht, Indexierung, strukturierte Daten – damit Google und KI-Systeme Ihre Seite lesen können.',
+  },
+  {
+    titel: 'OnPage-Verbesserung',
+    text: 'Titel, Beschreibungen, Überschriften, interne Links und Texte bestehender Seiten gezielt auf die Suchbegriffe ausrichten.',
+  },
+  {
+    titel: 'Content-Erstellung',
+    text: 'Neue Inhalte, die Kundenfragen beantworten: Leistungsseiten, Landingpages, Ratgeber und FAQ – zitierfähig für KI.',
+  },
+  {
+    titel: 'Off-Page',
+    text: 'Vertrauen von außen: Google-Unternehmensprofil, Bewertungen, Branchenverzeichnisse, Erwähnungen und Verlinkungen.',
+  },
+];
+const nachverfolgung = [
+  {
+    titel: 'Monitoring & Anpassungen',
+    text: 'Rankings, Klicks, Anfragen und KI-Nennungen regelmäßig messen – und nachsteuern, wo es nicht wirkt.',
+  },
+];
+const titelVon = (schritte: { titel: string }[]) => schritte.map((schritt) => schritt.titel);
 ---
 
 <Layout metadata={metadata}>
@@ -86,6 +124,25 @@ const breadcrumbs = [
         </p>
       </TextColumn>
     </div>
+  </Section>
+
+  <Section id="ansatz" nummer="02" label="Mein Ansatz">
+    <SectionHeader zentriert>
+      Erst verstehen, dann handeln, dann <span class="sk-hl">dranbleiben</span>.
+    </SectionHeader>
+
+    <ProcessFlow
+      grundlage={{ label: 'Grundlage', schritte: titelVon(grundlage) }}
+      massnahmen={{ label: 'Maßnahmen', schritte: titelVon(massnahmen) }}
+      nachverfolgung={{ label: 'Nachverfolgung', schritte: titelVon(nachverfolgung) }}
+    />
+    <DetailList
+      eintraege={[
+        ...grundlage.map((schritt) => ({ ...schritt, ton: 'ocker' as const })),
+        ...massnahmen.map((schritt) => ({ ...schritt, ton: 'gruen' as const })),
+        ...nachverfolgung,
+      ]}
+    />
   </Section>
 
   <Section variant="kohle">
