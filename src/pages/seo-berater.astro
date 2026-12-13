@@ -4,7 +4,8 @@ import Breadcrumbs from '~/components/sk/Breadcrumbs.astro';
 import Section from '~/components/sk/Section.astro';
 import SectionHeader from '~/components/sk/SectionHeader.astro';
 import Button from '~/components/sk/Button.astro';
-import Tag from '~/components/sk/Tag.astro';
+import Hero from '~/components/sk/Hero.astro';
+import SearchAppsAnimation from '~/components/sk/SearchAppsAnimation.astro';
 import { getHomePermalink, getPermalink } from '~/utils/permalinks';
 
 const metadata = {
@@ -21,18 +22,29 @@ const breadcrumbs = [
 <Layout metadata={metadata}>
   <Breadcrumbs items={breadcrumbs} />
 
-  <Section>
-    <SectionHeader label="SEO-Berater Köln" as="h1">
-      Sichtbar bei Google <span class="sk-hl">und in KI-Antworten.</span>
-    </SectionHeader>
-    <div style="display:flex; gap:12px; flex-wrap:wrap;">
+  <Hero
+    label="SEO · GEO · KI-Sichtbarkeit · Köln"
+    lead="Ich finde heraus, wo Sie bei Google und in KI-Antworten stehen, setze die wichtigsten Hebel um – selbst oder mit Ihrem Team – und messe, ob es wirkt."
+    faktenTitel="Spielfelder"
+    fakten={[
+      { label: 'SEO', wert: 'Websuche & lokal', text: 'Google, Google Maps, Local Pack' },
+      { label: 'GEO/AEO', wert: 'KI-Sichtbarkeit', text: 'Google AI Overviews, ChatGPT, Claude', akzent: true },
+      {
+        label: 'Zeitschiene',
+        wert: 'Erster Effekt <strong>nach 8 Wochen</strong>, volle Entfaltung <strong>nach 6 Monaten</strong>',
+        breit: true,
+      },
+    ]}
+  >
+    <span class="sk-hl">SEO- und GEO-Beratung</span> – weil Ihr Unternehmen es verdient, gesehen zu werden.
+
+    <Fragment slot="actions">
       <Button href="/#kontakt" arrow>Erstgespräch vereinbaren</Button>
-      <Button href="/ueber-mich" variant="secondary">Mehr über mich</Button>
-    </div>
-    <div style="display:flex; gap:8px; margin-top:24px;">
-      <Tag ton="gruen">SEO</Tag><Tag ton="ocker">GEO</Tag><Tag>KI Sichtbarkeit</Tag>
-    </div>
-  </Section>
+      <Button href="#pakete" variant="secondary">Pakete ansehen</Button>
+    </Fragment>
+
+    <SearchAppsAnimation slot="unten" />
+  </Hero>
 
   <Section variant="kohle">
     <SectionHeader nummer="04" label="Ablauf">
