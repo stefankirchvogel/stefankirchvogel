@@ -11,13 +11,13 @@ import Faq from '~/components/sk/Faq.astro';
 import CtaBand from '~/components/sk/CtaBand.astro';
 import SplitRow from '~/components/sk/SplitRows.astro';
 import Terminal from '~/components/sk/Terminal.astro';
-import NetzwerkAnimation from '~/components/sk/NetworkAnimation.astro';
+import PartnerAnimation from '~/components/sk/PartnerAnimation.astro';
 import portrait from '~/assets/images/sk_home.webp';
 import bildSeo from '~/assets/images/seo_sichtbarkeit_baum.png';
 import FkLogo from '~/assets/images/fk-logo.svg';
 
 const metadata = {
-  title: 'Stefan Kirchvogel | IT- und Unternehmensberater Köln',
+  title: 'Stefan Kirchvogel | SEO und IT-Berater aus Köln',
   ignoreTitleTemplate: true,
 };
 ---
@@ -61,7 +61,7 @@ const metadata = {
         href="/seo-berater"
         bild={bildSeo}
         bildAlt="Stilistiche Darstellung von Suchergebnissen bei Google und in einer KI-Antwort mit einem Baum der die Anderen überragt"
-        einstieg={{ titel: 'Sichtbarkeits-Audit', text: 'Was sieht man heute?', preis: 'ab 800 €' }}
+        einstieg={{ titel: 'Sichtbarkeits-Audit', text: 'Was sieht man heute?', preis: 'free' }}
       >
         Google, ChatGPT und Co.: Wollen Sie aus dem Wald herausstechen, müssen Sie die Maschinen hegen und pflegen, auf
         dass Ihr Unternehmen alle überragt.
@@ -135,7 +135,7 @@ const metadata = {
     </SplitRow>
 
     <SplitRow>
-      <h3 slot="titel">Direkt,<br /> <span class="sk-hl">ohne Agentur.</span></h3>
+      <h3 slot="titel">Direkt mit dem Experten,<br /> <span class="sk-hl">ohne Umwege.</span></h3>
       <p>
         Bei mir sprechen Sie vom <b>ersten Termin bis zum Ergebnis mit derselben Person</b>. Dazwischen sitzt Kein Key
         Account Manager, kein Projektleiter, kein Junior.
@@ -159,7 +159,7 @@ const metadata = {
           <FkLogo height={64} aria-hidden="true" />
         </a>
       </div>
-      <NetzwerkAnimation />
+      <PartnerAnimation />
       <p>
         Für <b>Design und Kreation</b> arbeite ich eng mit der <b
           >Kölner Kreativagentur{' '}

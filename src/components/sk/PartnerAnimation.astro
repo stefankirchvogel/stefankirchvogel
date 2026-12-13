@@ -1,0 +1,202 @@
+---
+import skLogo from '~/assets/images/sk-logo.svg?url';
+import fkLogo from '~/assets/images/fk-logo.svg?url';
+---
+
+<figure class="sk-netz">
+  <figcaption class="sk-netz__sr">
+    Ihr Unternehmen arbeitet direkt mit Stefan Kirchvogel. Bei Bedarf kommt farbenkollektiv für Design und
+    Branding dazu.
+  </figcaption>
+
+  <div class="sk-netz__buehne" aria-hidden="true">
+    <span class="sk-netz__linie"></span>
+    <span class="sk-netz__punkt"></span>
+
+    <span class="sk-netz__knoten sk-netz__knoten--kunde">Sie</span>
+    <span class="sk-netz__knoten sk-netz__knoten--fk">
+      <img src={fkLogo} alt="" width="32" height="32" />
+    </span>
+    <span class="sk-netz__knoten sk-netz__knoten--sk">
+      <img src={skLogo} alt="" width="56" height="56" />
+    </span>
+  </div>
+
+  <div class="sk-netz__labels" aria-hidden="true">
+    <div>
+      <span class="sk-netz__label">Ziel & Entscheidung</span>
+    </div>
+    <div>
+      <span class="sk-netz__label">Daten · SEO · KI</span>
+    </div>
+    <div>
+      <span class="sk-netz__label">Design · Branding</span>
+    </div>
+  </div>
+</figure>
+
+<style>
+  .sk-netz {
+    --k: 56px;
+    --dauer: 7s;
+    --kurve: cubic-bezier(0.65, 0, 0.35, 1);
+    --x-sie: calc(100% / 6);
+    --x-sk: 50%;
+    --x-fk: calc(100% * 5 / 6);
+    --punkt-start: calc(var(--x-sie) + var(--k) / 2);
+    --punkt-ziel: calc(var(--x-sk) - var(--k) / 2 - 18px);
+    --fk-ziel: calc(var(--x-sk) + var(--k) * 0.85);
+    margin: 0 0 32px;
+  }
+
+  .sk-netz__sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  /* ── Bühne ── */
+  .sk-netz__buehne {
+    position: relative;
+    height: calc(var(--k) + 8px);
+  }
+  .sk-netz__linie {
+    position: absolute;
+    top: 50%;
+    left: var(--punkt-start);
+    right: calc(100% - var(--x-sk) + var(--k) / 2);
+    height: 2px;
+    margin-top: -1px;
+    background: var(--sk-linie);
+  }
+  .sk-netz__punkt {
+    position: absolute;
+    top: 50%;
+    left: var(--punkt-start);
+    width: 18px;
+    height: 18px;
+    margin-top: -9px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--sk-gruen) 0 45%, rgb(31 111 92 / 0) 70%);
+    animation: sk-netz-punkt var(--dauer) var(--kurve) infinite;
+  }
+
+  .sk-netz__knoten {
+    position: absolute;
+    top: 50%;
+    display: grid;
+    place-items: center;
+    width: var(--k);
+    height: var(--k);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .sk-netz__knoten--kunde {
+    left: var(--x-sie);
+    background: var(--sk-gruen);
+    font-family: var(--sk-font-head);
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--sk-kreide);
+  }
+  .sk-netz__knoten--fk {
+    left: var(--x-fk);
+    background: var(--sk-weiss);
+    border: 1.6px solid var(--sk-linie);
+    animation: sk-netz-fk var(--dauer) var(--kurve) infinite;
+  }
+  .sk-netz__knoten--fk img {
+    width: 60%;
+    height: auto;
+  }
+  .sk-netz__knoten--sk {
+    left: var(--x-sk);
+  }
+  .sk-netz__knoten--sk img {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* ── Labels: stehen fest in drei Spalten ── */
+  .sk-netz__labels {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: 12px;
+    text-align: center;
+  }
+  .sk-netz__label {
+    display: block;
+    font-family: var(--sk-font-head);
+    font-weight: 500;
+    font-size: 13px;
+    color: var(--sk-schrift);
+  }
+
+  /* ── Animation ── */
+  @keyframes sk-netz-punkt {
+    0% {
+      left: var(--punkt-start);
+      opacity: 0;
+    }
+    5% {
+      left: var(--punkt-start);
+      opacity: 1;
+    }
+    25%,
+    51% {
+      left: var(--punkt-ziel);
+    }
+    71% {
+      left: var(--punkt-start);
+      opacity: 1;
+    }
+    76%,
+    100% {
+      left: var(--punkt-start);
+      opacity: 0;
+    }
+  }
+  @keyframes sk-netz-fk {
+    0%,
+    25% {
+      left: var(--x-fk);
+    }
+    37%,
+    76% {
+      left: var(--fk-ziel);
+    }
+    88%,
+    100% {
+      left: var(--x-fk);
+    }
+  }
+
+  /* ── Smartphone ── */
+  @media (max-width: 640px) {
+    .sk-netz {
+      --k: 44px;
+    }
+    .sk-netz__label {
+      max-width: 12ch;
+      margin-inline: auto;
+      text-wrap: balance;
+    }
+  }
+
+  /* ── Bewegung reduziert: Endzustand ── */
+  @media (prefers-reduced-motion: reduce) {
+    .sk-netz__punkt,
+    .sk-netz__knoten--fk {
+      animation: none;
+    }
+    .sk-netz__punkt {
+      left: var(--punkt-ziel);
+    }
+    .sk-netz__knoten--fk {
+      left: var(--fk-ziel);
+    }
+  }
+</style>
