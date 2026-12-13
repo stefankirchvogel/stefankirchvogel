@@ -1,0 +1,168 @@
+---
+import Button from './Button.astro';
+
+interface Props {
+  label: string;
+  titel: string;
+  preis: string;
+  /** Kleingedrucktes unter dem Preis, z. B. Abrechnung und Dauer */
+  hinweis: string;
+  leistungen: string[];
+  /** Was gegenüber dem vorigen Paket dazukommt, mit Plus hervorgehoben */
+  zusatz?: string[];
+  buttonText: string;
+  buttonHref?: string;
+  empfohlen?: boolean;
+  dunkel?: boolean;
+}
+
+const {
+  label,
+  titel,
+  preis,
+  hinweis,
+  leistungen,
+  zusatz = [],
+  buttonText,
+  buttonHref = '/#kontakt',
+  empfohlen = false,
+  dunkel = false,
+} = Astro.props;
+---
+
+<article class:list={['sk-preis', { 'sk-preis--empfohlen': empfohlen, 'sk-preis--dunkel': dunkel }]}>
+  {empfohlen && <p class="sk-preis__badge">Empfohlen</p>}
+  <p class="sk-preis__label">{label}</p>
+  <h3 class="sk-preis__titel">{titel}</h3>
+  <p class="sk-preis__betrag">{preis}</p>
+  <p class="sk-preis__hinweis">{hinweis}</p>
+
+  <ul class="sk-preis__liste">
+    {leistungen.map((leistung) => <li>{leistung}</li>)}
+    {zusatz.map((leistung) => <li class="sk-preis__zusatz">{leistung}</li>)}
+  </ul>
+
+  <div class="sk-preis__aktion">
+    <Button href={buttonHref} variant={empfohlen ? 'primary' : 'secondary'} arrow={empfohlen}>{buttonText}</Button>
+  </div>
+</article>
+
+<style>
+  .sk-preis {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 28px;
+    background: var(--sk-weiss);
+    border: 1px solid var(--sk-linie);
+    border-radius: var(--sk-radius-card);
+  }
+  .sk-preis--empfohlen {
+    border-color: var(--sk-gruen);
+    /* Zweiter Pixel Rand, ohne den Inhalt zu verschieben */
+    box-shadow:
+      inset 0 0 0 1px var(--sk-gruen),
+      0 16px 40px rgb(31 111 92 / 0.18);
+  }
+  /* Farben umdeuten, damit auch der Button auf Kohle lesbar ist */
+  .sk-preis--dunkel {
+    --sk-schrift: var(--sk-kreide);
+    --sk-schiefer: var(--sk-auf-kohle-text);
+    --sk-gruen: var(--sk-auf-kohle-akzent);
+    --sk-ocker: var(--sk-auf-kohle-akzent);
+    --sk-linie: rgb(255 255 255 / 0.12);
+    --sk-rand: rgb(255 255 255 / 0.45);
+    background: var(--sk-kohle);
+    border-color: var(--sk-kohle);
+  }
+
+  .sk-preis p,
+  .sk-preis__titel {
+    margin: 0;
+  }
+  .sk-preis .sk-preis__badge {
+    position: absolute;
+    top: 28px;
+    right: 28px;
+    padding: 5px 10px;
+    border-radius: var(--sk-radius-pill);
+    background: var(--sk-gruen);
+    font-family: var(--sk-font-head);
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.3;
+    text-transform: uppercase;
+    color: var(--sk-kreide);
+  }
+  .sk-preis__label {
+    font-family: var(--sk-font-head);
+    font-size: 12px;
+    line-height: 1.4;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--sk-ocker);
+  }
+  .sk-preis .sk-preis__titel {
+    margin-top: 6px;
+    font-size: 22px;
+    line-height: 1.3;
+    color: var(--sk-schrift);
+  }
+  .sk-preis .sk-preis__betrag {
+    margin-top: 16px;
+    font-family: var(--sk-font-head);
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: var(--sk-ls-head);
+    color: var(--sk-gruen);
+  }
+  .sk-preis .sk-preis__hinweis {
+    margin-top: 4px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--sk-schiefer);
+  }
+
+  .sk-preis__liste {
+    display: grid;
+    gap: 10px;
+    margin: 16px 0 24px;
+    padding: 20px 0 0;
+    border-top: 1px solid var(--sk-linie);
+    list-style: none;
+    font-size: var(--sk-fs-klein);
+    line-height: 1.5;
+    color: var(--sk-schrift);
+  }
+  .sk-preis__liste li {
+    position: relative;
+    padding-left: 22px;
+  }
+  .sk-preis__liste li::before {
+    content: '✓' / '';
+    position: absolute;
+    left: 0;
+    color: var(--sk-gruen);
+  }
+  .sk-preis__liste .sk-preis__zusatz {
+    font-weight: 600;
+  }
+  .sk-preis__liste .sk-preis__zusatz::before {
+    content: '+' / '';
+  }
+
+  .sk-preis__aktion {
+    display: grid;
+    margin-top: auto;
+  }
+
+  /* Vier schmale Karten nebeneinander: Titel belegt immer zwei Zeilen,
+     damit Preis, Linie und Liste überall auf gleicher Höhe beginnen */
+  @media (min-width: 1181px) {
+    .sk-preis .sk-preis__titel {
+      min-height: 2lh;
+    }
+  }
+</style>

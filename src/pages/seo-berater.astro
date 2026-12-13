@@ -10,6 +10,8 @@ import TextColumn from '~/components/sk/TextColumn.astro';
 import ProcessFlow from '~/components/sk/ProcessFlow.astro';
 import DetailList from '~/components/sk/DetailList.astro';
 import Schedule from '~/components/sk/Schedule.astro';
+import PriceCard from '~/components/sk/PriceCard.astro';
+import RateCard from '~/components/sk/RateCard.astro';
 import { getHomePermalink, getPermalink } from '~/utils/permalinks';
 
 const metadata = {
@@ -164,6 +166,76 @@ const titelVon = (schritte: { titel: string }[]) => schritte.map((schritt) => sc
 
     <p class="zeitplan-hinweis">Beispiel für das Paket „Grower“. Danach geht es mit „Oben bleiben“ weiter.</p>
   </Section>
+
+  <Section id="pakete" nummer="04" label="Pakete">
+    <SectionHeader
+      zentriert
+      lead="Jedes Paket baut auf dem vorigen auf. Welches passt, klären wir im kostenlosen Erstgespräch."
+    >
+      Klein anfangen. <span class="sk-hl">Gezielt wachsen.</span>
+    </SectionHeader>
+
+    <div class="pakete">
+      <PriceCard
+        label="Einstieg"
+        titel="Sichtbarkeits Audit"
+        preis="ab 800 €"
+        hinweis="einmalig · 1–2 Wochen"
+        leistungen={[
+          'Wie sichtbar bin ich?',
+          'Wo hakt es?',
+          'Wer sind meine Wettbewerber?',
+          'Keyword-Recherche',
+          'KI-Sichtbarkeit (20 Kundenfragen)',
+        ]}
+        buttonText="Audit anfragen"
+      />
+      <PriceCard
+        label="Paket"
+        titel="Starter"
+        preis="ab [PREIS] €"
+        hinweis="einmalig · Projekt"
+        leistungen={['Sichtbarkeits-Audit', 'Maßnahmen-Empfehlung & Priorisierung', 'OnPage-Umsetzung']}
+        buttonText="Starter anfragen"
+        empfohlen
+      />
+      <PriceCard
+        label="Paket"
+        titel="Grower"
+        preis="ab [PREIS] €"
+        hinweis="einmalig · Projekt"
+        leistungen={['Sichtbarkeits-Audit', 'Maßnahmen-Empfehlung & Priorisierung', 'OnPage-Umsetzung']}
+        zusatz={['Content-Erstellung']}
+        buttonText="Grower anfragen"
+      />
+      <PriceCard
+        label="Retainer"
+        titel="Oben bleiben"
+        preis="ab [PREIS] €"
+        hinweis="pro Monat"
+        leistungen={['Laufende Betreuung', 'Monatlicher Check-in-Call', 'Monitoring & Anpassungen', 'Flexibel kündbar']}
+        buttonText="Betreuung anfragen"
+        dunkel
+      />
+    </div>
+
+    <h3 class="zeitsaetze-titel">Lieber flexibel? Nach Zeit.</h3>
+    <div class="zeitsaetze">
+      <RateCard
+        label="Stundensatz"
+        titel="Abkürzung"
+        text="Für kleine Aufgaben, einzelne Termine und Beratungen."
+        preis="[PREIS] € / Std."
+      />
+      <RateCard
+        label="Tagessatz"
+        titel="Tagwerk"
+        text="Für einzelne Inhaltspakete: Landingpages, SEO-Texte, Blogartikel."
+        preis="[PREIS] € / Tag"
+      />
+    </div>
+    <p class="preis-hinweis">Alle Preise zzgl. 19 % USt.</p>
+  </Section>
 </Layout>
 
 <style>
@@ -182,8 +254,43 @@ const titelVon = (schritte: { titel: string }[]) => schritte.map((schritt) => sc
     color: var(--sk-text);
   }
 
+  .pakete {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .zeitsaetze-titel {
+    margin: 40px 0 16px;
+    font-size: 22px;
+    line-height: 1.3;
+    color: var(--sk-schrift);
+  }
+  .zeitsaetze {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .preis-hinweis {
+    margin: 16px 0 0;
+    font-size: 14px;
+    color: var(--sk-schiefer);
+  }
+
+  @media (max-width: 1180px) {
+    .pakete {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
   @media (max-width: 900px) {
-    .textspalten {
+    .textspalten,
+    .zeitsaetze {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .pakete {
       grid-template-columns: 1fr;
     }
   }

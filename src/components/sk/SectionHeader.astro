@@ -4,14 +4,17 @@ interface Props {
   label?: string;
   as?: 'h1' | 'h2';
   zentriert?: boolean;
+  /** Einleitender Satz unter der Überschrift */
+  lead?: string;
 }
 
-const { nummer, label, as: Tag = 'h2', zentriert = false } = Astro.props;
+const { nummer, label, as: Tag = 'h2', zentriert = false, lead } = Astro.props;
 ---
 
 <header class:list={['sk-sh', { 'sk-sh--zentriert': zentriert }]}>
   {label && <p class="sk-sh__label">{nummer ? `${nummer} / ${label}` : label}</p>}
   <Tag class="sk-sh__title"><slot /></Tag>
+  {lead && <p class="sk-sh__lead">{lead}</p>}
 </header>
 
 <style>
@@ -35,5 +38,15 @@ const { nummer, label, as: Tag = 'h2', zentriert = false } = Astro.props;
     font-size: var(--sk-fs-h2);
     line-height: 1.15;
     color: var(--sk-head, var(--sk-schrift));
+  }
+  .sk-sh__lead {
+    max-width: 56ch;
+    margin: 12px 0 0;
+    font-size: var(--sk-fs-body);
+    line-height: 1.6;
+    color: var(--sk-text, var(--sk-schiefer));
+  }
+  .sk-sh--zentriert .sk-sh__lead {
+    margin-inline: auto;
   }
 </style>

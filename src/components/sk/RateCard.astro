@@ -1,0 +1,72 @@
+---
+interface Props {
+  label: string;
+  titel: string;
+  text: string;
+  preis: string;
+}
+
+const { label, titel, text, preis } = Astro.props;
+---
+
+<article class="sk-satz">
+  <div class="sk-satz__text">
+    <p class="sk-satz__label">{label}</p>
+    <h4 class="sk-satz__titel">{titel}</h4>
+    <p class="sk-satz__beschreibung">{text}</p>
+  </div>
+  <p class="sk-satz__preis">{preis}</p>
+</article>
+
+<style>
+  .sk-satz {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 32px;
+    height: 100%;
+    padding: 24px 28px;
+    background: var(--sk-flaeche);
+    border-radius: var(--sk-radius-card);
+  }
+  .sk-satz p,
+  .sk-satz__titel {
+    margin: 0;
+  }
+  .sk-satz__text {
+    flex: 1 1 240px;
+  }
+  .sk-satz__label {
+    font-family: var(--sk-font-head);
+    font-size: 12px;
+    line-height: 1.4;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--sk-ocker);
+  }
+  .sk-satz .sk-satz__titel {
+    margin-top: 4px;
+    font-family: var(--sk-font-head);
+    font-size: 20px;
+    font-weight: var(--sk-fw-head);
+    line-height: 1.4;
+    letter-spacing: var(--sk-ls-head);
+    color: var(--sk-schrift);
+  }
+  .sk-satz .sk-satz__beschreibung {
+    margin-top: 4px;
+    font-size: var(--sk-fs-klein);
+    line-height: 1.5;
+    color: var(--sk-schiefer);
+  }
+  .sk-satz__preis {
+    font-family: var(--sk-font-head);
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: var(--sk-ls-head);
+    white-space: nowrap;
+    color: var(--sk-gruen);
+  }
+</style>
