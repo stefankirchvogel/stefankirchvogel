@@ -9,6 +9,7 @@ import SearchAppsAnimation from '~/components/sk/SearchAppsAnimation.astro';
 import TextColumn from '~/components/sk/TextColumn.astro';
 import ProcessFlow from '~/components/sk/ProcessFlow.astro';
 import DetailList from '~/components/sk/DetailList.astro';
+import Schedule from '~/components/sk/Schedule.astro';
 import { getHomePermalink, getPermalink } from '~/utils/permalinks';
 
 const metadata = {
@@ -144,10 +145,25 @@ const titelVon = (schritte: { titel: string }[]) => schritte.map((schritt) => sc
     />
   </Section>
 
-  <Section variant="kohle">
-    <SectionHeader nummer="04" label="Ablauf">
-      In drei Schritten <span class="sk-hl">zum Ergebnis.</span>
-    </SectionHeader>
+  <Section id="zeitplan" variant="kohle" nummer="03" label="Zeitplan">
+    <SectionHeader>Die ersten 12 Wochen. Woche für Woche.</SectionHeader>
+
+    <Schedule
+      wochen={12}
+      markiert={8}
+      zeilen={[
+        { titel: 'Erstgespräch', von: 0, bis: 0, pille: 'Quick Check', art: 'grau' },
+        { titel: 'Sichtbarkeits Audit', von: 1, bis: 1 },
+        { titel: 'Keyword Recherche', von: 2, bis: 3 },
+        { titel: 'Technik & OnPage', von: 3, bis: 6 },
+        { titel: 'Content Erstellung', von: 5, bis: 11 },
+        { titel: 'Off Page', von: 7, bis: 11, art: 'gestrichelt' },
+        { titel: 'Monitoring', von: 4, bis: 11, art: 'linie' },
+        { titel: 'Wirkung', von: 8, bis: 11, text: 'erste Effekte', pfeil: true, art: 'akzent' },
+      ]}
+    />
+
+    <p class="zeitplan-hinweis">Beispiel für das Paket „Grower“. Danach geht es mit „Oben bleiben“ weiter.</p>
   </Section>
 </Layout>
 
@@ -157,6 +173,16 @@ const titelVon = (schritte: { titel: string }[]) => schritte.map((schritt) => sc
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 48px;
   }
+
+  .zeitplan-hinweis {
+    margin: 48px 0 0;
+    padding-top: 24px;
+    border-top: 1px solid var(--sk-trennlinie);
+    font-size: var(--sk-fs-card);
+    line-height: 1.6;
+    color: var(--sk-text);
+  }
+
   @media (max-width: 900px) {
     .textspalten {
       grid-template-columns: 1fr;

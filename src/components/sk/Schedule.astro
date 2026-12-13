@@ -1,0 +1,200 @@
+---
+interface Zeile {
+  titel: string;
+  /** Kurzer Zusatz als Pille neben dem Titel */
+  pille?: string;
+  /** Erste und letzte Woche, beide eingeschlossen. Woche 0 liegt vor dem Projektstart */
+  von: number;
+  bis: number;
+  /** Kurzer Text im Balken */
+  text?: string;
+  /** Zeigt mit einem Pfeil hinter dem Text, dass es danach weitergeht */
+  pfeil?: boolean;
+  art?: 'voll' | 'grau' | 'gestrichelt' | 'linie' | 'akzent';
+}
+
+interface Props {
+  /** Letzte Woche, die Zeitachse beginnt bei Woche 0 */
+  wochen: number;
+  zeilen: Zeile[];
+  /** Woche, die in der Kopfzeile hervorgehoben wird */
+  markiert?: number;
+}
+
+const { wochen, zeilen, markiert } = Astro.props;
+
+const zeitraum = ({ von, bis }: Zeile) => (von === bis ? `Woche ${von}` : `Woche ${von} bis ${bis}`);
+---
+
+<div class="sk-zeitplan" style={`--spalten: ${wochen + 1}`}>
+  <div class="sk-zeitplan__zeile sk-zeitplan__zeile--kopf" aria-hidden="true">
+    <div class="sk-zeitplan__spur">
+      {
+        Array.from({ length: wochen + 1 }, (_, i) => i).map((woche) => (
+          <span class:list={['sk-zeitplan__woche', { 'sk-zeitplan__woche--markiert': woche === markiert }]}>
+            W{woche}
+          </span>
+        ))
+      }
+    </div>
+  </div>
+
+  <ul class="sk-zeitplan__liste">
+    {
+      zeilen.map((zeile) => {
+        const art = zeile.art ?? 'voll';
+        return (
+          <li class:list={['sk-zeitplan__zeile', `sk-zeitplan__zeile--${art}`]}>
+            <p class="sk-zeitplan__titel">
+              {zeile.titel}
+              {zeile.pille && <span class="sk-zeitplan__pille">{zeile.pille}</span>}
+              <span class="sr-only">: {zeitraum(zeile)}</span>
+            </p>
+            <div class="sk-zeitplan__spur">
+              <div class="sk-zeitplan__balken" style={`grid-column: ${zeile.von + 1} / ${zeile.bis + 2}`}>
+                {zeile.text && (
+                  <span>
+                    {zeile.text}
+                    {zeile.pfeil && (
+                      <span class="sk-zeitplan__pfeil" aria-hidden="true">
+                        →
+                      </span>
+                    )}
+                  </span>
+                )}
+              </div>
+            </div>
+          </li>
+        );
+      })
+    }
+  </ul>
+</div>
+
+<style>
+  .sk-zeitplan {
+    --balken: 34px;
+    font-family: var(--sk-font-head);
+    letter-spacing: 0;
+  }
+  .sk-zeitplan__liste {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .sk-zeitplan__zeile {
+    display: grid;
+    grid-template-columns: 224px minmax(0, 1fr);
+    column-gap: 16px;
+    align-items: center;
+  }
+  .sk-zeitplan__spur {
+    display: grid;
+    grid-column: 2;
+    grid-template-columns: repeat(var(--spalten), minmax(0, 1fr));
+    column-gap: 4px;
+    align-items: center;
+  }
+
+  /* ── Kopfzeile ── */
+  .sk-zeitplan__zeile--kopf {
+    margin-bottom: 12px;
+  }
+  .sk-zeitplan__woche {
+    font-size: 13px;
+    line-height: 1.3;
+    color: var(--sk-text, var(--sk-schiefer));
+  }
+  .sk-zeitplan__woche--markiert {
+    font-weight: 600;
+    color: var(--sk-label, var(--sk-gruen));
+  }
+
+  /* ── Zeilen ── */
+  .sk-zeitplan__titel {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--sk-head, var(--sk-schrift));
+  }
+  .sk-zeitplan__pille {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 4px 10px;
+    border: 1px solid var(--sk-label, var(--sk-gruen));
+    border-radius: var(--sk-radius-pill);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.5;
+    white-space: nowrap;
+    color: var(--sk-label, var(--sk-gruen));
+  }
+  .sk-zeitplan__balken {
+    display: flex;
+    align-items: center;
+    height: var(--balken);
+    padding-inline: 12px;
+    border-radius: 8px;
+    background: var(--sk-head, var(--sk-schrift));
+    font-size: 13px;
+    white-space: nowrap;
+    color: var(--sk-kohle);
+  }
+  .sk-zeitplan__pfeil {
+    margin-left: 0.6ch;
+  }
+
+  .sk-zeitplan__zeile--grau .sk-zeitplan__balken {
+    background: var(--sk-text, var(--sk-schiefer));
+  }
+  .sk-zeitplan__zeile--gestrichelt .sk-zeitplan__balken {
+    border: 1px dashed var(--sk-text, var(--sk-schiefer));
+    background: none;
+    color: var(--sk-text, var(--sk-schiefer));
+  }
+  .sk-zeitplan__zeile--linie .sk-zeitplan__balken {
+    height: 2px;
+    border-radius: 0;
+    background: var(--sk-label, var(--sk-gruen));
+  }
+  .sk-zeitplan__zeile--akzent .sk-zeitplan__titel {
+    color: var(--sk-label, var(--sk-gruen));
+  }
+  .sk-zeitplan__zeile--akzent .sk-zeitplan__balken {
+    background: var(--sk-label, var(--sk-gruen));
+    font-weight: 600;
+  }
+
+  /* ── Schmal: Titel über dem Balken, Wochen über die volle Breite ── */
+  @media (max-width: 900px) {
+    .sk-zeitplan {
+      --balken: 28px;
+    }
+    .sk-zeitplan__zeile {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 6px;
+    }
+    .sk-zeitplan__spur {
+      grid-column: 1;
+    }
+  }
+  @media (max-width: 640px) {
+    .sk-zeitplan__spur {
+      column-gap: 2px;
+    }
+    .sk-zeitplan__woche {
+      font-size: 11px;
+    }
+    .sk-zeitplan__balken {
+      padding-inline: 5px;
+      border-radius: 6px;
+      font-size: min(11px, 3vw);
+    }
+    .sk-zeitplan__pfeil {
+      display: none;
+    }
+  }
+</style>
