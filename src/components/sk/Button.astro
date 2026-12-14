@@ -1,7 +1,8 @@
 ---
 interface Props {
   href: string;
-  variant?: 'primary' | 'secondary' | 'invert';
+  /** Jede Variante bringt Default, Hover, Active und Focus mit */
+  variant?: 'primary' | 'accent' | 'white' | 'secondary' | 'invert';
   arrow?: boolean;
   class?: string;
 }
@@ -26,8 +27,10 @@ const { href, variant = 'primary', arrow = false, class: className = '' } = Astr
     justify-content: center;
     height: 52px;
     padding: 0 28px;
-    border: 1px solid transparent;
+    border: 1px solid var(--btn-rand, transparent);
     border-radius: var(--sk-radius-pill);
+    background: var(--btn-bg);
+    color: var(--btn-text);
     font-family: var(--sk-font-body);
     font-weight: 600;
     font-size: 16px;
@@ -41,35 +44,56 @@ const { href, variant = 'primary', arrow = false, class: className = '' } = Astr
   .sk-btn__pfeil {
     margin-left: 0.35em;
   }
+
+  /* ── Zustände: gelten für alle Varianten ── */
+  .sk-btn:hover {
+    background: var(--btn-bg-hover);
+    border-color: var(--btn-rand-hover, transparent);
+  }
+  .sk-btn:active {
+    background: var(--btn-bg-active);
+  }
   .sk-btn:focus-visible {
-    outline: 2px solid var(--sk-gruen);
+    outline: 2px solid var(--btn-fokus, var(--sk-gruen));
     outline-offset: 3px;
   }
 
+  /* ── Varianten: setzen nur die Farben je Zustand ── */
   .sk-btn--primary {
-    background: var(--sk-gruen);
-    color: var(--sk-kreide);
+    --btn-text: var(--sk-kreide);
+    --btn-bg: var(--sk-gruen);
+    --btn-bg-hover: var(--sk-gruen-hover);
+    --btn-bg-active: color-mix(in srgb, var(--sk-gruen-hover) 85%, black);
   }
-  .sk-btn--primary:hover {
-    background: var(--sk-gruen-hover);
+  .sk-btn--accent {
+    --btn-text: var(--sk-kreide);
+    --btn-bg: var(--sk-ocker);
+    --btn-bg-hover: var(--sk-ocker-hover);
+    --btn-bg-active: color-mix(in srgb, var(--sk-ocker-hover) 85%, black);
+    --btn-fokus: var(--sk-ocker);
   }
-
+  /* Für dunkle Flächen */
+  .sk-btn--white {
+    --btn-text: var(--sk-kohle);
+    --btn-bg: var(--sk-weiss);
+    --btn-bg-hover: color-mix(in srgb, var(--sk-weiss) 86%, black);
+    --btn-bg-active: color-mix(in srgb, var(--sk-weiss) 76%, black);
+    --btn-fokus: var(--sk-weiss);
+  }
   .sk-btn--secondary {
-    border-color: var(--sk-rand);
-    color: var(--sk-schrift);
+    --btn-text: var(--sk-schrift);
+    --btn-bg: transparent;
+    --btn-bg-hover: transparent;
+    --btn-bg-active: var(--sk-flaeche);
+    --btn-rand: var(--sk-rand);
+    --btn-rand-hover: var(--sk-schrift);
   }
-  .sk-btn--secondary:hover {
-    border-color: var(--sk-schrift);
-  }
-
+  /* Für grüne Flächen */
   .sk-btn--invert {
-    background: var(--sk-kreide);
-    color: var(--sk-schrift);
-  }
-  .sk-btn--invert:hover {
-    background: var(--sk-weiss);
-  }
-  .sk-btn--invert:focus-visible {
-    outline-color: var(--sk-kreide);
+    --btn-text: var(--sk-schrift);
+    --btn-bg: var(--sk-kreide);
+    --btn-bg-hover: var(--sk-weiss);
+    --btn-bg-active: var(--sk-flaeche);
+    --btn-fokus: var(--sk-kreide);
   }
 </style>

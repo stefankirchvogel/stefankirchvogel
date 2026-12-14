@@ -28,6 +28,8 @@ const {
   empfohlen = false,
   dunkel = false,
 } = Astro.props;
+
+const buttonVariant = empfohlen ? 'primary' : dunkel ? 'white' : 'accent';
 ---
 
 <article class:list={['sk-preis', { 'sk-preis--empfohlen': empfohlen, 'sk-preis--dunkel': dunkel }]}>
@@ -43,7 +45,7 @@ const {
   </ul>
 
   <div class="sk-preis__aktion">
-    <Button href={buttonHref} variant={empfohlen ? 'primary' : 'secondary'} arrow={empfohlen}>{buttonText}</Button>
+    <Button href={buttonHref} variant={buttonVariant} arrow={empfohlen}>{buttonText}</Button>
   </div>
 </article>
 
@@ -57,6 +59,17 @@ const {
     background: var(--sk-weiss);
     border: 1px solid var(--sk-linie);
     border-radius: var(--sk-radius-card);
+    transition:
+      transform 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+  /* Gleiche Bewegung wie bei ServiceCard */
+  .sk-preis:hover {
+    transform: translateY(-6px);
+  }
+  /* Die empfohlene Karte hat ihren Schatten schon im Ruhezustand */
+  .sk-preis:not(.sk-preis--empfohlen):hover {
+    box-shadow: 0 16px 40px rgb(31 111 92 / 0.18);
   }
   .sk-preis--empfohlen {
     border-color: var(--sk-gruen);
@@ -65,14 +78,19 @@ const {
       inset 0 0 0 1px var(--sk-gruen),
       0 16px 40px rgb(31 111 92 / 0.18);
   }
-  /* Farben umdeuten, damit auch der Button auf Kohle lesbar ist */
+  /* Liegt der Hover auf einer Nachbarkarte, gibt die empfohlene ihren Schatten ab */
+  :global(:has(> .sk-preis:hover)) > .sk-preis--empfohlen:not(:hover) {
+    box-shadow:
+      inset 0 0 0 1px var(--sk-gruen),
+      0 16px 40px rgb(31 111 92 / 0);
+  }
+  /* Farben umdeuten, damit der Inhalt auf Kohle lesbar ist */
   .sk-preis--dunkel {
     --sk-schrift: var(--sk-kreide);
     --sk-schiefer: var(--sk-auf-kohle-text);
     --sk-gruen: var(--sk-auf-kohle-akzent);
     --sk-ocker: var(--sk-auf-kohle-akzent);
     --sk-linie: rgb(255 255 255 / 0.12);
-    --sk-rand: rgb(255 255 255 / 0.45);
     background: var(--sk-kohle);
     border-color: var(--sk-kohle);
   }
