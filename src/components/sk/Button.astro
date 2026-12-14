@@ -1,6 +1,7 @@
 ---
 interface Props {
-  href: string;
+  /** Ohne href wird ein Submit-Button gerendert */
+  href?: string;
   /** Jede Variante bringt Default, Hover, Active und Focus mit */
   variant?: 'primary' | 'accent' | 'white' | 'secondary' | 'invert';
   arrow?: boolean;
@@ -8,9 +9,10 @@ interface Props {
 }
 
 const { href, variant = 'primary', arrow = false, class: className = '' } = Astro.props;
+const Tag = href ? 'a' : 'button';
 ---
 
-<a href={href} class:list={['sk-btn', `sk-btn--${variant}`, className]}>
+<Tag href={href} type={href ? undefined : 'submit'} class:list={['sk-btn', `sk-btn--${variant}`, className]}>
   <slot />{
     arrow && (
       <span class="sk-btn__pfeil" aria-hidden="true">
@@ -18,7 +20,7 @@ const { href, variant = 'primary', arrow = false, class: className = '' } = Astr
       </span>
     )
   }
-</a>
+</Tag>
 
 <style>
   .sk-btn {
@@ -36,6 +38,7 @@ const { href, variant = 'primary', arrow = false, class: className = '' } = Astr
     font-size: 16px;
     text-decoration: none;
     white-space: nowrap;
+    cursor: pointer;
     transition:
       background 0.15s,
       border-color 0.15s,

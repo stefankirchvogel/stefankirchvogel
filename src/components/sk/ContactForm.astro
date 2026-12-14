@@ -1,0 +1,370 @@
+---
+import Button from './Button.astro';
+
+interface Props {
+  /** Ziel für den Versand (POST). Ohne action wird nur geprüft und nichts gesendet. */
+  action?: string;
+  email: string;
+}
+
+const { action, email } = Astro.props;
+
+// Ergänzt die Browser-Prüfung von type="email": Diese lässt "name@firma" ohne
+// Endung sowie doppelte Punkte vor dem @ durch.
+const emailPattern = '[^@.]+(\\.[^@.]+)*@([^@.]+\\.)+[A-Za-z][A-Za-z0-9\\-]+';
+
+const auswahl = [
+  { name: 'wie', label: 'Wie', optionen: ['Egal', 'Video-Call', 'Telefon', 'Vor Ort in Köln'] },
+  { name: 'wann', label: 'Wann', optionen: ['Jederzeit', 'Vormittags', 'Nachmittags'] },
+];
+---
+
+<div>
+  <form class="sk-form" method="post" action={action} data-aktiv={action ? 'true' : undefined}>
+    <div class="sk-form__grid">
+      <div class="sk-feld">
+        <label for="kontakt-name">Name *</label>
+        <input
+          id="kontakt-name"
+          name="name"
+          type="text"
+          autocomplete="name"
+          required
+          pattern=".*\S.*"
+          aria-describedby="kontakt-name-fehler"
+          data-fehlt="Bitte geben Sie Ihren Namen ein."
+        />
+        <p id="kontakt-name-fehler" class="sk-feld__fehler" hidden></p>
+      </div>
+
+      <div class="sk-feld">
+        <label for="kontakt-email">E-Mail *</label>
+        <input
+          id="kontakt-email"
+          name="email"
+          type="email"
+          autocomplete="email"
+          required
+          maxlength="254"
+          pattern={emailPattern}
+          title="Beispiel: name@firma.de"
+          aria-describedby="kontakt-email-fehler"
+          data-fehlt="Bitte geben Sie Ihre E-Mail-Adresse ein."
+          data-ungueltig="Bitte prüfen Sie die E-Mail-Adresse, z. B. name@firma.de."
+        />
+        <p id="kontakt-email-fehler" class="sk-feld__fehler" hidden></p>
+      </div>
+
+      <div class="sk-feld">
+        <label for="kontakt-unternehmen">Unternehmen</label>
+        <input
+          id="kontakt-unternehmen"
+          name="unternehmen"
+          type="text"
+          autocomplete="organization"
+          placeholder="optional"
+        />
+      </div>
+
+      <div class="sk-feld">
+        <label for="kontakt-website">Website</label>
+        <input
+          id="kontakt-website"
+          name="website"
+          type="text"
+          inputmode="url"
+          autocomplete="url"
+          autocapitalize="none"
+          spellcheck="false"
+          placeholder="optional · https://"
+        />
+      </div>
+    </div>
+
+    <fieldset class="sk-termin">
+      <legend>Wie und wann passt es Ihnen?</legend>
+      {
+        auswahl.map(({ name, label, optionen }) => (
+          <div class="sk-termin__zeile" role="radiogroup" aria-labelledby={`kontakt-${name}`}>
+            <span id={`kontakt-${name}`} class="sk-termin__label">
+              {label}
+            </span>
+            <div class="sk-termin__optionen">
+              {optionen.map((option, i) => (
+                <label class="sk-chip">
+                  <input type="radio" name={name} value={option} checked={i === 0} />
+                  <span>{option}</span>
+                </label>
+              ))}
+            </div>
+          </div>
+        ))
+      }
+    </fieldset>
+
+    <div class="sk-feld">
+      <label for="kontakt-anliegen">Ihr Anliegen</label>
+      <textarea
+        id="kontakt-anliegen"
+        name="anliegen"
+        rows="7"
+        placeholder="Was möchten Sie erreichen? Erzählen Sie ein bisschen :)"
+        aria-describedby="kontakt-anliegen-fehler"
+        data-max="2000"
+        data-ungueltig="Bitte kürzen Sie Ihren Text auf höchstens 2.000 Zeichen."></textarea>
+      <p id="kontakt-anliegen-fehler" class="sk-feld__fehler" hidden></p>
+    </div>
+
+    <div class="sk-form__fuss">
+      <Button arrow>Anfrage senden</Button>
+    </div>
+
+    <div class="sk-form__status" role="status">
+      <p hidden>
+        Das Formular ist noch nicht aktiv, Ihre Anfrage wurde nicht gesendet. Bitte schreiben Sie mir an{' '}
+        <a href={`mailto:${email}`}>{email}</a>.
+      </p>
+    </div>
+  </form>
+  <p class="sk-form__hinweis">
+    Ich verwende Ihre Angaben nur, um Ihre Anfrage zu beantworten. Mehr in der{' '}
+    <a href="/datenschutz">Datenschutzerklärung</a>.
+  </p>
+</div>
+
+<script>
+  function initContactForm() {
+    const form = document.querySelector<HTMLFormElement>('.sk-form');
+    if (!form || form.dataset.ready) return;
+    form.dataset.ready = 'true';
+    // Eigene Meldungen statt Browser-Popups; ohne JavaScript prüft der Browser selbst.
+    form.noValidate = true;
+
+    const felder = Array.from(
+      form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input[required], textarea[data-max]')
+    );
+    const status = form.querySelector<HTMLElement>('.sk-form__status p');
+
+    const pruefe = (feld: HTMLInputElement | HTMLTextAreaElement) => {
+      // Kein maxlength: Das würde überzählige Zeichen stillschweigend abschneiden.
+      const { max } = feld.dataset;
+      if (max) feld.setCustomValidity(feld.value.length > Number(max) ? 'zu lang' : '');
+
+      const gueltig = feld.validity.valid;
+      const fehler = document.getElementById(`${feld.id}-fehler`);
+      const { fehlt = '', ungueltig = fehlt } = feld.dataset;
+
+      if (gueltig) feld.removeAttribute('aria-invalid');
+      else feld.setAttribute('aria-invalid', 'true');
+
+      if (fehler) {
+        fehler.textContent = gueltig ? '' : feld.validity.valueMissing ? fehlt : ungueltig;
+        fehler.hidden = gueltig;
+      }
+      return gueltig;
+    };
+
+    felder.forEach((feld) => {
+      // Erst beim Verlassen prüfen, danach die Meldung beim Tippen aktualisieren.
+      feld.addEventListener('blur', () => {
+        if (feld.value || feld.validity.badInput) pruefe(feld);
+      });
+      feld.addEventListener('input', () => {
+        if (feld.hasAttribute('aria-invalid')) pruefe(feld);
+      });
+    });
+
+    form.addEventListener('submit', (event) => {
+      if (status) status.hidden = true;
+
+      const ersterFehler = felder.filter((feld) => !pruefe(feld))[0];
+      if (ersterFehler) {
+        event.preventDefault();
+        ersterFehler.focus();
+        return;
+      }
+
+      if (!form.dataset.aktiv) {
+        event.preventDefault();
+        if (status) status.hidden = false;
+      }
+    });
+  }
+
+  initContactForm();
+  document.addEventListener('astro:page-load', initContactForm);
+</script>
+
+<style>
+  .sk-form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 32px;
+    background: var(--sk-weiss);
+    border: 1px solid var(--sk-linie);
+    border-radius: var(--sk-radius-card);
+  }
+  .sk-form__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .sk-feld label,
+  .sk-termin legend {
+    display: block;
+    margin-bottom: 6px;
+    padding: 0;
+    font-size: var(--sk-fs-klein);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .sk-feld input,
+  .sk-feld textarea {
+    display: block;
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid var(--sk-linie);
+    border-radius: 12px;
+    background: var(--sk-weiss);
+    font-family: var(--sk-font-body);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--sk-schrift);
+  }
+  .sk-feld textarea {
+    min-height: 96px;
+    resize: vertical;
+  }
+  .sk-feld ::placeholder {
+    color: var(--sk-schiefer);
+    opacity: 1;
+  }
+  .sk-feld input:hover,
+  .sk-feld textarea:hover {
+    border-color: var(--sk-rand);
+  }
+  .sk-feld input:focus-visible,
+  .sk-feld textarea:focus-visible {
+    outline: 2px solid var(--sk-gruen);
+    outline-offset: 1px;
+  }
+  .sk-feld input[aria-invalid='true'],
+  .sk-feld textarea[aria-invalid='true'] {
+    border-color: var(--sk-ocker);
+  }
+  .sk-feld__fehler {
+    margin: 6px 0 0;
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--sk-ocker);
+  }
+
+  .sk-termin {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .sk-termin__zeile {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 8px;
+    align-items: center;
+  }
+  .sk-termin__zeile + .sk-termin__zeile {
+    margin-top: 10px;
+  }
+  .sk-termin__label {
+    font-family: var(--sk-font-head);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--sk-schiefer);
+  }
+  .sk-termin__optionen {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .sk-chip {
+    position: relative;
+    cursor: pointer;
+  }
+  .sk-chip input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .sk-chip span {
+    display: inline-flex;
+    align-items: center;
+    height: 40px;
+    padding: 0 14px;
+    border: 1px solid var(--sk-rand);
+    border-radius: var(--sk-radius-pill);
+    font-size: var(--sk-fs-klein);
+    font-weight: 500;
+    transition:
+      background 0.15s,
+      border-color 0.15s,
+      color 0.15s;
+  }
+  .sk-chip:hover span {
+    border-color: var(--sk-gruen);
+  }
+  .sk-chip input:checked + span {
+    background: var(--sk-gruen);
+    border-color: var(--sk-gruen);
+    color: var(--sk-kreide);
+  }
+  .sk-chip input:focus-visible + span {
+    outline: 2px solid var(--sk-gruen);
+    outline-offset: 2px;
+  }
+
+  .sk-form__hinweis {
+    margin: 12px 0 0;
+    padding-inline: 32px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--sk-schiefer);
+  }
+  .sk-form__hinweis a,
+  .sk-form__status a {
+    color: var(--sk-gruen);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .sk-form__status {
+    /* Live-Region bleibt im DOM, nimmt leer aber keinen Platz ein */
+    margin-top: -24px;
+  }
+  .sk-form__status p {
+    margin: 24px 0 0;
+    font-size: var(--sk-fs-klein);
+    line-height: 1.5;
+  }
+
+  @media (max-width: 640px) {
+    .sk-form {
+      padding: 20px;
+    }
+    .sk-form__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .sk-termin__zeile {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .sk-form__fuss {
+      display: grid;
+    }
+    .sk-form__hinweis {
+      padding-inline: 20px;
+    }
+  }
+</style>
