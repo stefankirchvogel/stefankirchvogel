@@ -1,0 +1,51 @@
+---
+import { Icon } from 'astro-icon/components';
+
+interface Props {
+  /** Name aus dem Tabler-Set, z. B. "tabler:user" */
+  icon: string;
+  titel: string;
+  text: string;
+  /** Icon in Ocker statt Grün */
+  akzent?: boolean;
+}
+
+const { icon, titel, text, akzent = false } = Astro.props;
+---
+
+<article class:list={['sk-zielgruppe', { 'sk-zielgruppe--akzent': akzent }]}>
+  <Icon name={icon} class="sk-zielgruppe__icon" aria-hidden="true" />
+  <h3 class="sk-zielgruppe__titel">{titel}</h3>
+  <p class="sk-zielgruppe__text">{text}</p>
+</article>
+
+<style>
+  .sk-zielgruppe {
+    height: 100%;
+    padding: 28px;
+    background: var(--sk-weiss);
+    border: 1px solid var(--sk-linie);
+    border-radius: var(--sk-radius-card);
+  }
+  .sk-zielgruppe :global(.sk-zielgruppe__icon) {
+    display: block;
+    width: 40px;
+    height: 40px;
+    color: var(--sk-gruen);
+  }
+  .sk-zielgruppe--akzent :global(.sk-zielgruppe__icon) {
+    color: var(--sk-ocker);
+  }
+  .sk-zielgruppe__titel {
+    margin: 12px 0 0;
+    font-size: 20px;
+    line-height: 1.3;
+    color: var(--sk-schrift);
+  }
+  .sk-zielgruppe__text {
+    margin: 8px 0 0;
+    font-size: var(--sk-fs-card);
+    line-height: 1.55;
+    color: var(--sk-schiefer);
+  }
+</style>

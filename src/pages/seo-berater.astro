@@ -12,6 +12,7 @@ import DetailList from '~/components/sk/DetailList.astro';
 import Schedule from '~/components/sk/Schedule.astro';
 import PriceCard from '~/components/sk/PriceCard.astro';
 import RateCard from '~/components/sk/RateCard.astro';
+import AudienceCard from '~/components/sk/AudienceCard.astro';
 import { getHomePermalink, getPermalink } from '~/utils/permalinks';
 
 const metadata = {
@@ -236,6 +237,34 @@ const titelVon = (schritte: { titel: string }[]) => schritte.map((schritt) => sc
     </div>
     <p class="preis-hinweis">Alle Preise zzgl. 19 % USt.</p>
   </Section>
+
+  <Section id="fuer-wen" nummer="05" label="Für wen">
+    <SectionHeader zentriert>Für alle, die gefunden werden wollen.</SectionHeader>
+
+    <div class="zielgruppen">
+      <AudienceCard
+        icon="tabler:user"
+        titel="Selbstständige"
+        text="Berater, Handwerker, Praxen: wenig Zeit, aber jeder neue Kunde zählt."
+      />
+      <AudienceCard
+        icon="tabler:building-community"
+        titel="Kleine & mittlere Unternehmen"
+        text="Ohne eigene Marketing-Abteilung, aber mit klaren Zielen für den Vertrieb."
+      />
+      <AudienceCard
+        icon="tabler:users"
+        titel="Agenturen"
+        text="SEO und GEO als Baustein für Ihre Kundenprojekte – oder als Zweitmeinung."
+      />
+      <AudienceCard
+        icon="tabler:map-pin"
+        titel="Lokale Unternehmen"
+        text="Wer Kunden aus Köln und Umgebung will, muss in Maps und im Local Pack stehen."
+        akzent
+      />
+    </div>
+  </Section>
 </Layout>
 
 <style>
@@ -254,7 +283,8 @@ const titelVon = (schritte: { titel: string }[]) => schritte.map((schritt) => sc
     color: var(--sk-text);
   }
 
-  .pakete {
+  .pakete,
+  .zielgruppen {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 20px;
@@ -277,7 +307,8 @@ const titelVon = (schritte: { titel: string }[]) => schritte.map((schritt) => sc
   }
 
   @media (max-width: 1180px) {
-    .pakete {
+    .pakete,
+    .zielgruppen {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
@@ -290,7 +321,8 @@ const titelVon = (schritte: { titel: string }[]) => schritte.map((schritt) => sc
   }
 
   @media (max-width: 640px) {
-    .pakete {
+    .pakete,
+    .zielgruppen {
       grid-template-columns: 1fr;
     }
   }
