@@ -13,6 +13,8 @@ import Schedule from '~/components/sk/Schedule.astro';
 import PriceCard from '~/components/sk/PriceCard.astro';
 import RateCard from '~/components/sk/RateCard.astro';
 import AudienceCard from '~/components/sk/AudienceCard.astro';
+import Faq from '~/components/sk/Faq.astro';
+import CtaBand from '~/components/sk/CtaBand.astro';
 import { getHomePermalink, getPermalink } from '~/utils/permalinks';
 
 const metadata = {
@@ -265,6 +267,64 @@ const titelVon = (schritte: { titel: string }[]) => schritte.map((schritt) => sc
       />
     </div>
   </Section>
+
+  <Section id="faq" nummer="06" label="FAQ">
+    <h2 class="sr-only">Häufige Fragen zur SEO- und GEO-Beratung</h2>
+
+    <Faq
+      zweispaltig
+      fragen={[
+        {
+          frage: 'Was kostet SEO bei Ihnen?',
+          antwort:
+            'Das Sichtbarkeits Audit startet ab 800 €. Starter und Grower ab [PREIS] €, die laufende Betreuung ab [PREIS] € im Monat. Kleinere Aufgaben rechne ich nach Stunden- oder Tagessatz ab. Alle Preise zzgl. USt.',
+        },
+        {
+          frage: 'Setzen Sie die Maßnahmen selbst um?',
+          antwort:
+            'Ja, auf Wunsch übernehme ich die Umsetzung selbst: von der Technik über OnPage bis zum Content. Haben Sie eigene Leute für Website oder Texte, arbeite ich mit Ihrem Team zusammen und liefere priorisierte Empfehlungen.',
+        },
+        {
+          frage: 'Was ist der Unterschied zwischen SEO und GEO?',
+          antwort:
+            'SEO bringt Ihre Website in den Suchergebnissen von Google nach oben. GEO sorgt dafür, dass KI-Assistenten wie ChatGPT, Claude oder die Google AI Overviews Ihr Unternehmen nennen und empfehlen. Beides greift ineinander: Eine technisch saubere Website mit klaren Inhalten ist die Grundlage für beide.',
+        },
+        {
+          frage: 'Wie schnell sehe ich Ergebnisse?',
+          antwort:
+            'Erste Effekte zeigen sich meist nach etwa 8 Wochen, die volle Wirkung nach rund 6 Monaten. Wie schnell es geht, hängt von Ihrer Ausgangslage und vom Wettbewerb ab.',
+        },
+        {
+          frage: 'Können Sie Platz 1 garantieren?',
+          antwort:
+            'Nein, und das kann niemand seriös versprechen. Über die Platzierungen entscheiden Google und die KI-Systeme. Ich setze die wichtigsten Hebel zuerst um und messe Rankings, Klicks, Anfragen und KI-Nennungen, damit Sie sehen, was wirkt.',
+        },
+        {
+          frage: 'Arbeiten Sie auch für Agenturen?',
+          antwort:
+            'Ja. Agenturen buchen SEO und GEO als Baustein für ihre Kundenprojekte oder holen sich bei mir eine Zweitmeinung.',
+        },
+        {
+          frage: 'Geht das auch remote?',
+          antwort:
+            'Ja. Audit, Umsetzung und Abstimmung funktionieren vollständig remote, Termine finden dann per Videocall statt. Im Raum Köln können wir uns auch persönlich treffen.',
+        },
+        {
+          frage: 'Was passiert im Erstgespräch?',
+          antwort:
+            'Wir schauen uns an, wo Sie stehen, welche Herausforderungen Sie haben und was Ihr Ziel ist. Danach wissen Sie, welches Paket zu Ihnen passt. Das Gespräch dauert rund 60 Minuten, ist kostenlos und unverbindlich.',
+        },
+      ]}
+    />
+  </Section>
+
+  <CtaBand
+    titel="Lassen Sie uns sprechen."
+    buttonHref="mailto:ich@stefankirchvogel.de"
+    kontakt={[{ text: 'ich@stefankirchvogel.de', href: 'mailto:ich@stefankirchvogel.de' }, { text: '[TELEFON]' }]}
+  >
+    Das Erstgespräch ist kostenlos und unverbindlich. Sie hören in der Regel innerhalb von 24 Stunden von mir.
+  </CtaBand>
 </Layout>
 
 <style>

@@ -6,15 +6,22 @@ interface Props {
   label?: string;
   fragen: { frage: string; antwort: string }[];
   offen?: number;
+  /** Fragen auf zwei Spalten verteilen, Überschrift (falls vorhanden) steht darüber */
+  zweispaltig?: boolean;
 }
 
-const { nummer, label, fragen, offen = 0 } = Astro.props;
+const { nummer, label, fragen, offen = 0, zweispaltig = false } = Astro.props;
+
+const eintraege = fragen.map((f, i) => ({ ...f, open: i === offen }));
+const mitte = Math.ceil(eintraege.length / 2);
+const spalten = zweispaltig ? [eintraege.slice(0, mitte), eintraege.slice(mitte)] : [eintraege];
 
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
+  // Antworten mit offenen Platzhaltern wie [PREIS] nicht an Suchmaschinen ausspielen
   mainEntity: fragen
-    .filter((f) => !f.antwort.startsWith('['))
+    .filter((f) => !f.antwort.includes('['))
     .map((f) => ({
       '@type': 'Question',
       name: f.frage,
@@ -23,18 +30,28 @@ const schema = {
 };
 ---
 
-<div class="sk-faq">
-  <SectionHeader nummer={nummer} label={label}><slot /></SectionHeader>
-  <div class="sk-faq__list">
+<div class:list={['sk-faq', { 'sk-faq--zweispaltig': zweispaltig }]}>
+  {
+    Astro.slots.has('default') && (
+      <SectionHeader nummer={nummer} label={label}>
+        <slot />
+      </SectionHeader>
+    )
+  }
+  <div class="sk-faq__spalten">
     {
-      fragen.map((f, i) => (
-        <details class="sk-faq__item" open={i === offen}>
-          <summary class="sk-faq__frage">
-            {f.frage}
-            <span class="sk-faq__icon" aria-hidden="true" />
-          </summary>
-          <p class="sk-faq__antwort">{f.antwort}</p>
-        </details>
+      spalten.map((spalte) => (
+        <div class="sk-faq__list">
+          {spalte.map((f) => (
+            <details class="sk-faq__item" open={f.open}>
+              <summary class="sk-faq__frage">
+                {f.frage}
+                <span class="sk-faq__icon" aria-hidden="true" />
+              </summary>
+              <p class="sk-faq__antwort">{f.antwort}</p>
+            </details>
+          ))}
+        </div>
       ))
     }
   </div>
@@ -46,6 +63,16 @@ const schema = {
   .sk-faq {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 48px;
+  }
+  .sk-faq--zweispaltig {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .sk-faq--zweispaltig .sk-faq__spalten {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
     gap: 48px;
   }
   .sk-faq__list {
@@ -96,6 +123,14 @@ const schema = {
     .sk-faq {
       grid-template-columns: 1fr;
       gap: 0;
+    }
+    .sk-faq--zweispaltig .sk-faq__spalten {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+    }
+    /* Gestapelt: die Unterkante der ersten Liste reicht als Trennlinie */
+    .sk-faq__list + .sk-faq__list {
+      border-top: 0;
     }
   }
 </style>
