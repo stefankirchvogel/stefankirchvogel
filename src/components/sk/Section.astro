@@ -33,6 +33,24 @@ const labelText = label ? (nummer ? `${nummer} / ${label}` : label) : undefined;
   </div>
 </section>
 
+<script>
+  function passeLabelsAn() {
+    document.querySelectorAll<HTMLElement>('.sk-section__label').forEach((label) => {
+      label.style.width = '';
+      const bereich = document.createRange();
+      bereich.selectNodeContents(label);
+      const zeilen = Array.from(bereich.getClientRects());
+      if (zeilen.length < 2) return;
+      label.style.width = `${Math.ceil(Math.max(...zeilen.map((zeile) => zeile.width))) + 1}px`;
+    });
+  }
+
+  passeLabelsAn();
+  document.fonts?.ready.then(passeLabelsAn);
+  document.addEventListener('astro:page-load', passeLabelsAn);
+  window.addEventListener('resize', passeLabelsAn, { passive: true });
+</script>
+
 <style>
   .sk-section {
     padding-block: calc(var(--sk-section) / 2);
@@ -69,5 +87,22 @@ const labelText = label ? (nummer ? `${nummer} / ${label}` : label) : undefined;
     letter-spacing: 0.08em;
     white-space: nowrap;
     color: var(--sk-label, var(--sk-gruen));
+  }
+
+  @media (max-width: 640px) {
+    .sk-section__divider {
+      gap: 16px;
+    }
+    .sk-section__linie {
+      flex: 1 0 24px;
+    }
+    .sk-section__label {
+      min-width: 0;
+      font-size: 16px;
+      line-height: 1.35;
+      text-align: center;
+      white-space: normal;
+      text-wrap: balance;
+    }
   }
 </style>
