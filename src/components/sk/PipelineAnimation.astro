@@ -1,6 +1,7 @@
 ---
 // Schematischer nächtlicher Pipeline-Lauf: Quellen → Verarbeitung → Data Warehouse → Dashboard, Berichte, KI.
 // Das HTML zeigt den Endzustand. Das Script spielt den Ablauf aus pipelineAblauf.ts ab, solange die Grafik sichtbar ist.
+import ScrollArea from './ScrollArea.astro';
 import {
   ENDZUSTAND,
   LAGER_ZEILEN,
@@ -33,21 +34,22 @@ const paketStil = ({ links, sichtbar }: { links: number; sichtbar: boolean }) =>
 <figure class="sk-pipeline">
   <figcaption class="sk-pipeline__kopf">
     <span>Ein nächtlicher Pipeline-Lauf</span><span>Schematisch · Beispielzahlen</span>
+    <span class="sr-only">
+      Animation: Um 6 Uhr ruft die Pipeline Daten aus ERP, CRM, Online-Shop, Excel-Listen und Werbekonten ab,
+      bereinigt und verknüpft sie, meldet eine fehlende Spalte, prüft die Kernzahlen, füllt das Data Warehouse und
+      aktualisiert Dashboard, Berichte und KI-Anwendung.
+    </span>
   </figcaption>
 
-  <div
-    class="sk-pipeline__karte"
-    role="img"
-    aria-label="Animation eines Pipeline-Laufs: Um 6 Uhr ruft die Pipeline Daten aus ERP, CRM, Online-Shop, Excel-Listen und Werbekonten ab, bereinigt und verknüpft sie, meldet eine fehlende Spalte, prüft die Kernzahlen, füllt das Data Warehouse und aktualisiert Dashboard, Berichte und KI-Anwendung."
-  >
+  <div class="sk-pipeline__karte">
     <div class="sk-pipeline__leiste" aria-hidden="true">
       <span class="sk-pipeline__name">pipeline <strong>tagesbericht</strong> · täglich 06:00</span>
       <span class="sk-pipeline__status" data-status={z.status}>{STATUS[z.status]}</span>
     </div>
 
-    <div class="sk-pipeline__ausschnitt" aria-hidden="true">
-      <!-- Raster und Stufen scrollen auf schmalen Bildschirmen gemeinsam -->
-      <div class="sk-pipeline__inhalt">
+    <!-- Raster und Stufen scrollen auf schmalen Bildschirmen gemeinsam, mit derselben Scrollleiste wie der Zeitplan -->
+    <ScrollArea label="Pipeline-Lauf">
+      <div class="sk-pipeline__inhalt" aria-hidden="true">
         <div class="sk-pipeline__raster">
           {
             QUELLEN.map((quelle, i) => (
@@ -145,7 +147,7 @@ const paketStil = ({ links, sichtbar }: { links: number; sichtbar: boolean }) =>
           {STUFEN.map((stufe, i) => <li data-stand={z.stufen[i]}>{stufe.label}</li>)}
         </ol>
       </div>
-    </div>
+    </ScrollArea>
   </div>
 </figure>
 
@@ -292,10 +294,19 @@ const paketStil = ({ links, sichtbar }: { links: number; sichtbar: boolean }) =>
   }
 
   /* ── Raster: Quellen | Zulauf | Verarbeitung | Mitte | Warehouse | Ausgang | Ziele ── */
-  .sk-pipeline__ausschnitt {
-    padding: 28px 24px 22px;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
+  /* ScrollArea in der Karte: scrollt bis an den Kartenrand statt bis an den Bildschirmrand */
+  .sk-pipeline__karte {
+    --rand: 24px;
+  }
+  .sk-pipeline__karte :global(.sk-scroll) {
+    padding-block: 28px 22px;
+  }
+  .sk-pipeline__karte :global(.sk-scroll__ausschnitt) {
+    margin-inline: 0;
+    padding-inline: var(--rand);
+  }
+  .sk-pipeline__karte :global(.sk-scroll__leiste) {
+    margin-inline: var(--rand);
   }
   .sk-pipeline__inhalt {
     min-width: 1040px;
@@ -577,8 +588,19 @@ const paketStil = ({ links, sichtbar }: { links: number; sichtbar: boolean }) =>
 
   @media (max-width: 640px) {
     .sk-pipeline__leiste,
-    .sk-pipeline__ausschnitt {
+    .sk-pipeline__leiste {
       padding-inline: 16px;
+    }
+    .sk-pipeline__karte {
+      --rand: 16px;
+    }
+    .sk-pipeline__karte :global(.sk-scroll) {
+      padding-block: 16px;
+    }
+    /* Halbe Größe: die ganze Grafik nimmt etwa ein Drittel der Bildschirmhöhe ein.
+       zoom verkleinert anders als transform auch den Platzbedarf und die Scrollbreite. */
+    .sk-pipeline__inhalt {
+      zoom: 0.7;
     }
   }
 </style>
