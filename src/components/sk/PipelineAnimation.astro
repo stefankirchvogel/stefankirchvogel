@@ -1,0 +1,584 @@
+---
+// Schematischer nächtlicher Pipeline-Lauf: Quellen → Verarbeitung → Data Warehouse → Dashboard, Berichte, KI.
+// Das HTML zeigt den Endzustand. Das Script spielt den Ablauf aus pipelineAblauf.ts ab, solange die Grafik sichtbar ist.
+import {
+  ENDZUSTAND,
+  LAGER_ZEILEN,
+  LOG,
+  PAKETE_JE_AUSGANG,
+  PAKETE_JE_ZULAUF,
+  PAKETE_MITTE,
+  QUELLEN,
+  STATUS,
+  STUFEN,
+  ZIEL_WARTET,
+  ZIELE,
+  pipelineZustand,
+  zahl,
+} from './pipelineAblauf';
+
+const z = pipelineZustand(ENDZUSTAND);
+
+// Pakete liegen in derselben Reihenfolge im DOM wie in z.pakete
+let naechstesPaket = 0;
+const pakete = (anzahl: number) => Array.from({ length: anzahl }, () => z.pakete[naechstesPaket++]);
+const zulaeufe = QUELLEN.map(() => pakete(PAKETE_JE_ZULAUF));
+const mitte = pakete(PAKETE_MITTE);
+const ausgaenge = ZIELE.map(() => pakete(PAKETE_JE_AUSGANG));
+
+const paketStil = ({ links, sichtbar }: { links: number; sichtbar: boolean }) =>
+  `left:${links}%;opacity:${sichtbar ? 1 : 0}`;
+---
+
+<figure class="sk-pipeline">
+  <figcaption class="sk-pipeline__kopf">
+    <span>Ein nächtlicher Pipeline-Lauf</span><span>Schematisch · Beispielzahlen</span>
+  </figcaption>
+
+  <div
+    class="sk-pipeline__karte"
+    role="img"
+    aria-label="Animation eines Pipeline-Laufs: Um 6 Uhr ruft die Pipeline Daten aus ERP, CRM, Online-Shop, Excel-Listen und Werbekonten ab, bereinigt und verknüpft sie, meldet eine fehlende Spalte, prüft die Kernzahlen, füllt das Data Warehouse und aktualisiert Dashboard, Berichte und KI-Anwendung."
+  >
+    <div class="sk-pipeline__leiste" aria-hidden="true">
+      <span class="sk-pipeline__name">pipeline <strong>tagesbericht</strong> · täglich 06:00</span>
+      <span class="sk-pipeline__status" data-status={z.status}>{STATUS[z.status]}</span>
+    </div>
+
+    <div class="sk-pipeline__ausschnitt" aria-hidden="true">
+      <!-- Raster und Stufen scrollen auf schmalen Bildschirmen gemeinsam -->
+      <div class="sk-pipeline__inhalt">
+        <div class="sk-pipeline__raster">
+          {
+            QUELLEN.map((quelle, i) => (
+              <div class:list={['sk-pipeline__quelle', { 'is-an': z.quellen[i] }]} style={`grid-row:${i + 1}`}>
+                <span class="sk-pipeline__titel">{quelle.name}</span>
+                <span class="sk-pipeline__zeilen">{zahl(quelle.zeilen)} Zeilen ✓</span>
+              </div>
+            ))
+          }
+
+          {
+            zulaeufe.map((liste, i) => (
+              <div class="sk-pipeline__leitung sk-pipeline__leitung--zulauf" style={`grid-row:${i + 1}`}>
+                {liste.map((paket) => (
+                  <span class="sk-pipeline__paket" style={paketStil(paket)} />
+                ))}
+              </div>
+            ))
+          }
+
+          <div class="sk-pipeline__terminal">
+            <div class="sk-pipeline__terminal-leiste">
+              <span class="sk-pipeline__punkte"><i></i><i></i><i></i></span>
+              <span class="sk-pipeline__uhr">{z.uhr}</span>
+            </div>
+            <div class="sk-pipeline__log">
+              {
+                LOG.map((zeile, i) => (
+                  <p
+                    class:list={['sk-pipeline__logzeile', `sk-pipeline__logzeile--${zeile.ton}`, { 'is-an': z.log[i] }]}
+                  >
+                    <span class="sk-pipeline__zeit">{zeile.zeit}</span> {zeile.text}
+                  </p>
+                ))
+              }
+            </div>
+          </div>
+
+          <div class:list={['sk-pipeline__leitung sk-pipeline__leitung--mitte', { 'is-an': z.mitteAn }]}>
+            {mitte.map((paket) => <span class="sk-pipeline__paket" style={paketStil(paket)} />)}
+          </div>
+
+          <div class="sk-pipeline__lager">
+            <span class="sk-pipeline__lager-label">Data Warehouse</span>
+            <div class="sk-pipeline__tabelle">
+              <div class="sk-pipeline__tabellenkopf"><i></i><i></i><i></i><i></i></div>
+              {
+                Array.from({ length: LAGER_ZEILEN }, (_, r) => (
+                  <div class:list={['sk-pipeline__tabellenzeile', { 'is-an': r < z.lagerGefuellt }]}>
+                    <i />
+                    <i />
+                    <i />
+                    <i />
+                  </div>
+                ))
+              }
+            </div>
+            <span class="sk-pipeline__datensaetze">{z.datensaetze}</span>
+            <span class="sk-pipeline__lager-text">Datensätze, geprüft</span>
+          </div>
+
+          {
+            ausgaenge.map((liste, j) => (
+              <div
+                class:list={['sk-pipeline__leitung sk-pipeline__leitung--ausgang', { 'is-an': z.ausgangAn }]}
+                style={`grid-row:${j + 2}`}
+              >
+                {liste.map((paket) => (
+                  <span class="sk-pipeline__paket" style={paketStil(paket)} />
+                ))}
+              </div>
+            ))
+          }
+
+          {
+            ZIELE.map((ziel, j) => (
+              <div class:list={['sk-pipeline__ziel', { 'is-an': z.ziele[j] }]} style={`grid-row:${j + 2}`}>
+                <span class="sk-pipeline__ziel-text">
+                  <span class="sk-pipeline__titel">{ziel.name}</span>
+                  <span class="sk-pipeline__ziel-stand">{z.ziele[j] ? ziel.fertig : ZIEL_WARTET}</span>
+                </span>
+                {j === 0 && (
+                  <span class="sk-pipeline__balken">
+                    {z.balken.map((hoehe) => (
+                      <i style={`height:${hoehe}px`} />
+                    ))}
+                  </span>
+                )}
+              </div>
+            ))
+          }
+        </div>
+
+        <ol class="sk-pipeline__stufen">
+          {STUFEN.map((stufe, i) => <li data-stand={z.stufen[i]}>{stufe.label}</li>)}
+        </ol>
+      </div>
+    </div>
+  </div>
+</figure>
+
+<script>
+  import { DAUER, STATUS, ZIEL_WARTET, ZIELE, pipelineZustand } from './pipelineAblauf';
+
+  function zeige(grafik: HTMLElement, t: number) {
+    const z = pipelineZustand(t);
+    const alle = <T extends HTMLElement = HTMLElement>(selektor: string) =>
+      Array.from(grafik.querySelectorAll<T>(selektor));
+    const schalte = (selektor: string, an: (i: number) => boolean) =>
+      alle(selektor).forEach((el, i) => el.classList.toggle('is-an', an(i)));
+
+    schalte('.sk-pipeline__quelle', (i) => z.quellen[i]);
+    schalte('.sk-pipeline__logzeile', (i) => z.log[i]);
+    schalte('.sk-pipeline__leitung--mitte', () => z.mitteAn);
+    schalte('.sk-pipeline__leitung--ausgang', () => z.ausgangAn);
+    schalte('.sk-pipeline__tabellenzeile', (i) => i < z.lagerGefuellt);
+    schalte('.sk-pipeline__ziel', (i) => z.ziele[i]);
+
+    alle('.sk-pipeline__paket').forEach((el, i) => {
+      el.style.left = `${z.pakete[i].links}%`;
+      el.style.opacity = z.pakete[i].sichtbar ? '1' : '0';
+    });
+    alle('.sk-pipeline__balken i').forEach((el, i) => (el.style.height = `${z.balken[i]}px`));
+    alle('.sk-pipeline__ziel-stand').forEach((el, i) => (el.textContent = z.ziele[i] ? ZIELE[i].fertig : ZIEL_WARTET));
+    alle('.sk-pipeline__stufen li').forEach((el, i) => (el.dataset.stand = z.stufen[i]));
+
+    const status = grafik.querySelector<HTMLElement>('.sk-pipeline__status');
+    if (status) {
+      status.dataset.status = z.status;
+      status.textContent = STATUS[z.status];
+    }
+    const uhr = grafik.querySelector('.sk-pipeline__uhr');
+    if (uhr) uhr.textContent = z.uhr;
+    const datensaetze = grafik.querySelector('.sk-pipeline__datensaetze');
+    if (datensaetze) datensaetze.textContent = z.datensaetze;
+  }
+
+  function initPipelines() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    document.querySelectorAll<HTMLElement>('.sk-pipeline').forEach((grafik) => {
+      if (grafik.dataset.ready) return;
+      grafik.dataset.ready = 'true';
+
+      // Die Zeit läuft nur weiter, solange die Grafik sichtbar ist
+      let sichtbar = false;
+      let t = 0;
+      let zuletzt: number | undefined;
+
+      function bild(jetzt: number) {
+        if (!sichtbar || !grafik.isConnected) {
+          zuletzt = undefined;
+          return;
+        }
+        if (zuletzt !== undefined) t = (t + jetzt - zuletzt) % DAUER;
+        zuletzt = jetzt;
+        zeige(grafik, t);
+        requestAnimationFrame(bild);
+      }
+
+      new IntersectionObserver(
+        (eintraege) => {
+          const war = sichtbar;
+          sichtbar = eintraege.some((e) => e.isIntersecting);
+          if (sichtbar && !war) requestAnimationFrame(bild);
+        },
+        { threshold: 0.2 }
+      ).observe(grafik);
+    });
+  }
+
+  initPipelines();
+  document.addEventListener('astro:page-load', initPipelines);
+</script>
+
+<style>
+  .sk-pipeline {
+    margin: 0;
+  }
+  .sk-pipeline__kopf {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 12px;
+    margin-bottom: 10px;
+    font-family: var(--sk-font-head);
+    font-size: 12px;
+    line-height: 1.4;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--sk-schiefer);
+  }
+
+  .sk-pipeline__karte {
+    overflow: hidden;
+    background: var(--sk-weiss);
+    border: 1px solid var(--sk-linie);
+    border-radius: 20px;
+    font-family: var(--sk-font-head);
+    letter-spacing: 0;
+    color: var(--sk-schrift);
+  }
+  .sk-pipeline__leiste {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 24px;
+    background: var(--sk-flaeche);
+    border-bottom: 1px solid var(--sk-linie);
+  }
+  .sk-pipeline__name {
+    font-size: 13px;
+    color: var(--sk-schiefer);
+  }
+  .sk-pipeline__name strong {
+    font-weight: 600;
+    color: var(--sk-schrift);
+  }
+  .sk-pipeline__status {
+    --farbe: var(--sk-schiefer);
+    display: inline-flex;
+    align-items: center;
+    height: 28px;
+    padding: 0 12px;
+    background: var(--sk-weiss);
+    border: 1px solid var(--farbe);
+    border-radius: var(--sk-radius-pill);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--farbe);
+    transition:
+      color 0.3s,
+      border-color 0.3s;
+  }
+  .sk-pipeline__status[data-status='laeuft'] {
+    --farbe: var(--sk-ocker);
+  }
+  .sk-pipeline__status[data-status='fertig'] {
+    --farbe: var(--sk-gruen);
+  }
+
+  /* ── Raster: Quellen | Zulauf | Verarbeitung | Mitte | Warehouse | Ausgang | Ziele ── */
+  .sk-pipeline__ausschnitt {
+    padding: 28px 24px 22px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+  }
+  .sk-pipeline__inhalt {
+    min-width: 1040px;
+  }
+  .sk-pipeline__raster {
+    display: grid;
+    grid-template-columns: 160px minmax(0, 1fr) 320px minmax(0, 0.7fr) 170px minmax(0, 0.7fr) 190px;
+    grid-template-rows: repeat(5, 56px);
+    row-gap: 12px;
+    align-items: center;
+  }
+  .sk-pipeline__titel {
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .sk-pipeline__quelle,
+  .sk-pipeline__ziel {
+    box-sizing: border-box;
+    display: flex;
+    padding: 0 12px;
+    border: 1px solid var(--sk-linie);
+    border-radius: 10px;
+    transition:
+      border-color 0.4s,
+      background 0.4s;
+  }
+  .sk-pipeline__quelle {
+    grid-column: 1;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1px;
+    height: 48px;
+    background: var(--sk-kreide);
+  }
+  .sk-pipeline__quelle.is-an {
+    border-color: var(--sk-gruen);
+    background: var(--sk-weiss);
+  }
+  .sk-pipeline__zeilen {
+    font-size: 11px;
+    color: var(--sk-gruen);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .sk-pipeline__quelle.is-an .sk-pipeline__zeilen {
+    opacity: 1;
+  }
+
+  .sk-pipeline__leitung {
+    position: relative;
+    height: 2px;
+    margin: 0 14px;
+    background: var(--sk-linie);
+    transition: background 0.4s;
+  }
+  .sk-pipeline__leitung.is-an {
+    background: var(--sk-gruen);
+  }
+  .sk-pipeline__leitung--zulauf {
+    grid-column: 2;
+    background: repeating-linear-gradient(90deg, var(--sk-rand) 0 6px, transparent 6px 12px);
+  }
+  .sk-pipeline__leitung--mitte {
+    grid-row: 3;
+    grid-column: 4;
+  }
+  .sk-pipeline__leitung--ausgang {
+    grid-column: 6;
+  }
+  .sk-pipeline__paket {
+    position: absolute;
+    top: -4px;
+    width: 10px;
+    height: 10px;
+    margin-left: -5px;
+    border-radius: 50%;
+    background: var(--sk-gruen);
+  }
+  .sk-pipeline__leitung--zulauf .sk-pipeline__paket {
+    background: var(--sk-schiefer);
+  }
+
+  .sk-pipeline__terminal {
+    grid-row: 1 / span 5;
+    grid-column: 3;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px 18px;
+    overflow: hidden;
+    background: var(--sk-kohle);
+    border-radius: var(--sk-radius-card);
+    color: var(--sk-kreide);
+  }
+  .sk-pipeline__terminal-leiste {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #3a3d42;
+  }
+  .sk-pipeline__punkte {
+    display: flex;
+    gap: 6px;
+  }
+  .sk-pipeline__punkte i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #3a3d42;
+  }
+  .sk-pipeline__uhr {
+    font-size: 12px;
+    color: var(--sk-auf-kohle-akzent);
+  }
+  .sk-pipeline__log {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 12px;
+    line-height: 1.45;
+  }
+  .sk-pipeline__logzeile {
+    margin: 0;
+    opacity: 0;
+    transition: opacity 0.35s;
+  }
+  .sk-pipeline__logzeile.is-an {
+    opacity: 1;
+  }
+  .sk-pipeline__logzeile--ok {
+    color: var(--sk-auf-kohle-akzent);
+  }
+  .sk-pipeline__logzeile--warnung {
+    color: #e0a36a;
+  }
+  .sk-pipeline__zeit {
+    color: var(--sk-auf-kohle-text);
+  }
+
+  .sk-pipeline__lager {
+    grid-row: 1 / span 5;
+    grid-column: 5;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    height: 248px;
+    padding: 14px;
+    background: var(--sk-weiss);
+    border: 2px solid var(--sk-gruen);
+    border-radius: var(--sk-radius-card);
+    text-align: center;
+  }
+  .sk-pipeline__lager-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--sk-schiefer);
+  }
+  .sk-pipeline__tabelle {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: 128px;
+  }
+  .sk-pipeline__tabellenkopf,
+  .sk-pipeline__tabellenzeile {
+    display: flex;
+    gap: 2px;
+  }
+  .sk-pipeline__tabellenkopf {
+    height: 8px;
+  }
+  .sk-pipeline__tabellenzeile {
+    height: 10px;
+  }
+  .sk-pipeline__tabelle i {
+    flex: 1;
+    box-sizing: border-box;
+    border-radius: 1px;
+  }
+  .sk-pipeline__tabellenkopf i {
+    background: var(--sk-kohle);
+  }
+  .sk-pipeline__tabellenzeile i {
+    background: var(--sk-weiss);
+    border: 1px solid var(--sk-linie);
+    transition:
+      background 0.25s,
+      border-color 0.25s;
+  }
+  .sk-pipeline__tabellenzeile.is-an i {
+    background: var(--sk-gruen);
+    border-color: var(--sk-gruen);
+  }
+  .sk-pipeline__datensaetze {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--sk-gruen);
+  }
+  .sk-pipeline__lager-text {
+    font-family: var(--sk-font-body);
+    font-size: 12px;
+    color: var(--sk-schiefer);
+  }
+
+  .sk-pipeline__ziel {
+    grid-column: 7;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    height: 56px;
+  }
+  .sk-pipeline__ziel.is-an {
+    border-color: var(--sk-gruen);
+  }
+  .sk-pipeline__ziel-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .sk-pipeline__ziel-stand {
+    font-size: 11px;
+    color: var(--sk-schiefer);
+  }
+  .sk-pipeline__ziel.is-an .sk-pipeline__ziel-stand {
+    color: var(--sk-gruen);
+  }
+  .sk-pipeline__balken {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 30px;
+  }
+  .sk-pipeline__balken i {
+    width: 6px;
+    background: var(--sk-rand);
+    border-radius: 2px 2px 0 0;
+  }
+  .sk-pipeline__balken i:last-child {
+    background: var(--sk-gruen);
+  }
+
+  /* ── Stufen unter dem Raster ── */
+  .sk-pipeline__stufen {
+    display: flex;
+    gap: 6px;
+    margin: 20px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .sk-pipeline__stufen li {
+    flex: 1 1 0;
+    min-width: 120px;
+    padding-top: 8px;
+    border-top: 3px solid var(--sk-linie);
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--sk-schiefer);
+    transition: border-color 0.3s;
+  }
+  .sk-pipeline__stufen [data-stand='aktiv'] {
+    border-color: var(--sk-ocker);
+    font-weight: 700;
+    color: var(--sk-schrift);
+  }
+  .sk-pipeline__stufen [data-stand='fertig'] {
+    border-color: var(--sk-gruen);
+    color: var(--sk-schrift);
+  }
+
+  @media (max-width: 640px) {
+    .sk-pipeline__leiste,
+    .sk-pipeline__ausschnitt {
+      padding-inline: 16px;
+    }
+  }
+</style>

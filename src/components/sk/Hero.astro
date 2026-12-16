@@ -7,6 +7,7 @@ interface Fakt {
   wert: string;
   text?: string;
   akzent?: boolean;
+  ocker?: boolean;
   breit?: boolean;
 }
 
@@ -78,7 +79,10 @@ const titel = (await Astro.slots.render('default')).trim();
             {fakten.map((fakt) => (
               <div class:list={['sk-fakt', fakt.breit && 'sk-fakt--breit']}>
                 <dt>{fakt.label}</dt>
-                <dd class:list={['sk-fakt__wert', fakt.akzent && 'sk-hl']} set:html={fakt.wert} />
+                <dd
+                  class:list={['sk-fakt__wert', fakt.akzent && 'sk-hl', fakt.ocker && 'sk-fakt__wert--ocker']}
+                  set:html={fakt.wert}
+                />
                 {fakt.text && <dd class="sk-fakt__text">{fakt.text}</dd>}
               </div>
             ))}
@@ -252,6 +256,9 @@ const titel = (await Astro.slots.render('default')).trim();
     font-weight: 600;
     line-height: 1.3;
     letter-spacing: var(--sk-ls-head);
+  }
+  .sk-fakt__wert--ocker {
+    color: var(--sk-ocker);
   }
   /* In der breiten Zelle ist nur <strong> fett */
   .sk-fakt--breit .sk-fakt__wert {

@@ -1,14 +1,336 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
+import Breadcrumbs from '~/components/sk/Breadcrumbs.astro';
+import Section from '~/components/sk/Section.astro';
+import SectionHeader from '~/components/sk/SectionHeader.astro';
+import Button from '~/components/sk/Button.astro';
+import Hero from '~/components/sk/Hero.astro';
+import PipelineAnimation from '~/components/sk/PipelineAnimation.astro';
+import TextColumn from '~/components/sk/TextColumn.astro';
+import QuoteCard from '~/components/sk/QuoteCard.astro';
+import PriceCard from '~/components/sk/PriceCard.astro';
+import RateCard from '~/components/sk/RateCard.astro';
+import AudienceCard from '~/components/sk/AudienceCard.astro';
+import Faq from '~/components/sk/Faq.astro';
+import CtaBand from '~/components/sk/CtaBand.astro';
+import { getHomePermalink, getPermalink } from '~/utils/permalinks';
 
 const metadata = {
   title: 'Data Engineering Köln – Daten zusammenführen und automatisieren',
 };
+
+const breadcrumbs = [
+  { text: 'Start', href: getHomePermalink() },
+  { text: 'Leistungen', href: getPermalink('/#leistungen') },
+  { text: 'Data Engineering', href: getPermalink('/data-engineering') },
+];
+
+const aussagen = [
+  'Jeden Montag kopiert jemand zwei Stunden lang Zahlen zusammen.',
+  'Vertrieb und Buchhaltung haben unterschiedliche Umsatzzahlen.',
+  'Shop, CRM und Warenwirtschaft reden nicht miteinander.',
+  'Unser Dashboard zeigt die Zahlen von letzter Woche.',
+  'Die eine Excel-Datei, die nur eine Person versteht.',
+];
 ---
 
 <Layout metadata={metadata}>
-  <section class="sk-container" style="padding-block: 64px;">
-    <h1 class="text-4xl font-bold">Data Engineering</h1>
-    <p class="mt-4">Inhalt folgt.</p>
-  </section>
+  <Breadcrumbs items={breadcrumbs} />
+
+  <Hero
+    label="Data Engineering · Datenintegration · Köln"
+    lead="Ich verbinde Ihre Systeme zu einer sauberen Datenbasis, die sich selbst aktualisiert – als Fundament für Berichte, Dashboards und KI. Schluss mit Copy-and-paste am Montagmorgen."
+    fakten={[
+      { label: 'Vorher', wert: 'Datensilos', text: 'Excel, Exporte, Handarbeit', ocker: true },
+      { label: 'Nachher', wert: 'Eine Datenbasis', text: 'automatisch, geprüft, aktuell', akzent: true },
+      { label: 'Einstieg', wert: 'ab 1.000 €', text: 'Daten-Workshop' },
+      { label: 'Erfahrung', wert: '6 Jahre Big Data', text: 'Team der Ford-Werke' },
+    ]}
+  >
+    <span class="sk-hl">Data Engineering</span> – damit Ihre Daten endlich zusammenpassen.
+
+    <Fragment slot="actions">
+      <Button href="/#kontakt" arrow>Erstgespräch vereinbaren</Button>
+      <Button href="#pakete" variant="secondary">Pakete ansehen</Button>
+    </Fragment>
+
+    <PipelineAnimation slot="unten" />
+  </Hero>
+
+  <Section id="ziel" nummer="01" label="Mein Ziel">
+    <SectionHeader>
+      Eine <span class="sk-hl">verlässliche Datenbasis</span> – statt zehn Excel-Versionen der Wahrheit.
+    </SectionHeader>
+
+    <div class="textspalten">
+      <TextColumn label="Kurz erklärt" titel="Was ist Data Engineering?">
+        <p>
+          Data Engineering sorgt dafür, dass Daten aus verschiedenen Systemen automatisch an einem Ort zusammenkommen –
+          sauber, geprüft und jederzeit aktuell. Es ist die Leitungsarbeit hinter jedem guten Bericht und jeder
+          KI-Anwendung.
+        </p>
+        <p>
+          Dazu gehören drei Schritte: Daten aus den Quellen abrufen (z. B. Warenwirtschaft, CRM, Shop, Werbekonten), sie
+          bereinigen und zusammenführen und sie in einer zentralen Datenbank – dem Data Warehouse – ablegen.
+        </p>
+        <p>
+          Eine <strong>Data Pipeline</strong> erledigt das automatisch, zum Beispiel jede Nacht. Sie prüft dabei, ob alles
+          vollständig ist, und meldet sich, wenn etwas nicht stimmt.
+        </p>
+      </TextColumn>
+
+      <TextColumn label="Der Nutzen" titel="Warum lohnt sich das für KMU?" akzent>
+        <p>
+          In vielen kleinen und mittleren Unternehmen kostet das Zusammenkopieren von Zahlen jede Woche Stunden – und am
+          Ende hat jede Abteilung eigene Zahlen. Eine gemeinsame Datenbasis beendet das.
+        </p>
+        <p>
+          Sie gewinnen Zeit, weil Berichte sich selbst aktualisieren. Sie gewinnen Vertrauen, weil alle mit denselben
+          Zahlen arbeiten. Und Sie schaffen die Voraussetzung für Dashboards und KI, die ohne saubere Daten nicht
+          funktionieren.
+        </p>
+        <p>
+          Ich baue dafür keine Großkonzern-Architektur, sondern eine Lösung in Ihrer Größe: mit Werkzeugen, die Ihr Team
+          versteht, und einer Dokumentation, mit der Sie unabhängig bleiben.
+        </p>
+      </TextColumn>
+    </div>
+  </Section>
+
+  <Section id="ausgangslagen" nummer="02" label="Kommt Ihnen das bekannt vor?">
+    <h2 class="sr-only">Typische Ausgangslagen</h2>
+
+    <div class="aussagen">
+      {aussagen.map((text) => <QuoteCard text={text} />)}
+      <QuoteCard text="Wir wollen KI nutzen – aber unsere Daten liegen überall verstreut." akzent />
+    </div>
+    <p class="aussagen-fazit">Dann ist eine gemeinsame Datenbasis der richtige nächste Schritt.</p>
+  </Section>
+
+  <Section id="pakete" nummer="03" label="Pakete">
+    <SectionHeader
+      zentriert
+      lead="Jedes Paket baut auf dem vorigen auf. Welches passt, klären wir im kostenlosen Erstgespräch."
+    >
+      Klein anfangen. <span class="sk-hl">Sauber ausbauen.</span>
+    </SectionHeader>
+
+    <div class="pakete">
+      <PriceCard
+        label="Einstieg"
+        titel="Daten-Workshop"
+        preis="ab 1.000 €"
+        hinweis="einmalig · [UMFANG]"
+        leistungen={[
+          'Ziele & wichtigste Kennzahlen',
+          'Bestandsaufnahme Ihrer Systeme',
+          'Datenqualität im Schnellcheck',
+          'Zielbild & Fahrplan',
+        ]}
+        buttonText="Workshop anfragen"
+      />
+      <PriceCard
+        label="Paket"
+        titel="Erste Pipeline"
+        preis="ab [PREIS] €"
+        hinweis="einmalig · Projekt"
+        leistungen={[
+          'Daten-Workshop',
+          '1–2 Quellen automatisch angebunden',
+          'Bereinigt in einer Datenbank',
+          'Dokumentation',
+        ]}
+        buttonText="Pipeline anfragen"
+        empfohlen
+      />
+      <PriceCard
+        label="Paket"
+        titel="Datenfundament"
+        preis="ab [PREIS] €"
+        hinweis="einmalig · Projekt"
+        leistungen={['Alles aus „Erste Pipeline“']}
+        zusatz={['Weitere Quellen', 'Data Warehouse & Datenmodell', 'Automatische Tests & Alarme']}
+        buttonText="Fundament anfragen"
+      />
+      <PriceCard
+        label="Retainer"
+        titel="Läuft & läuft"
+        preis="ab [PREIS] €"
+        hinweis="pro Monat"
+        leistungen={['Betrieb & Überwachung', 'Fehlerbehebung', 'Kleine Erweiterungen', 'Flexibel kündbar']}
+        buttonText="Betreuung anfragen"
+        dunkel
+      />
+    </div>
+
+    <h3 class="zeitsaetze-titel">Lieber flexibel? Nach Zeit.</h3>
+    <div class="zeitsaetze">
+      <RateCard
+        label="Stundensatz"
+        titel="Abkürzung"
+        text="Für Fragen zu Ihren Daten, kleine Anpassungen und Reviews."
+        preis="[PREIS] € / Std."
+      />
+      <RateCard
+        label="Tagessatz"
+        titel="Tagwerk"
+        text="Für einzelne Bausteine: eine neue Quelle, eine Schnittstelle, ein Datenmodell."
+        preis="[PREIS] € / Tag"
+      />
+    </div>
+    <p class="preis-hinweis">Alle Preise zzgl. 19 % USt.</p>
+  </Section>
+
+  <Section id="fuer-wen" nummer="04" label="Für wen">
+    <SectionHeader zentriert>Für alle, deren Daten in mehr als einem System liegen.</SectionHeader>
+
+    <div class="zielgruppen">
+      <AudienceCard
+        icon="tabler:building"
+        titel="Kleine & mittlere Unternehmen"
+        text="Mehrere Systeme, keine eigene Datenabteilung – aber Entscheidungen, die auf Zahlen beruhen sollen."
+      />
+      <AudienceCard
+        icon="tabler:shopping-cart"
+        titel="Online-Händler"
+        text="Shop, Marktplätze, Werbekonten und Buchhaltung – endlich in einer Übersicht."
+      />
+      <AudienceCard
+        icon="tabler:users"
+        titel="Agenturen"
+        text="Das Daten-Backend für Ihre Kundenprojekte – von der Schnittstelle bis zum Reporting."
+      />
+      <AudienceCard
+        icon="tabler:sparkles"
+        titel="Teams mit KI-Plänen"
+        text="KI ist nur so gut wie die Daten dahinter. Ich lege das Fundament, damit sie funktioniert."
+        akzent
+      />
+    </div>
+  </Section>
+
+  <Section id="faq" nummer="05" label="FAQ">
+    <h2 class="sr-only">Häufige Fragen zu Data Engineering</h2>
+
+    <Faq
+      zweispaltig
+      fragen={[
+        {
+          frage: 'Was kostet Data Engineering bei Ihnen?',
+          antwort:
+            'Der Daten-Workshop startet ab 1.000 €. Die Pakete „Erste Pipeline“ und „Datenfundament“ ab [PREIS] €, der laufende Betrieb ab [PREIS] € im Monat. Einzelne Aufgaben rechne ich nach Stunden- oder Tagessatz ab. Alle Preise zzgl. USt.',
+        },
+        {
+          frage: 'Welche Werkzeuge setzen Sie ein?',
+          antwort:
+            'Das richtet sich nach dem, was Sie schon haben. Ich arbeite bevorzugt mit verbreiteten Standardwerkzeugen [z. B. WERKZEUGE PRÜFEN], damit Sie nicht von mir oder einem Nischenanbieter abhängig sind.',
+        },
+        {
+          frage: 'Brauche ich überhaupt ein Data Warehouse?',
+          antwort:
+            'Nicht immer. Für zwei Quellen reicht oft eine schlanke Datenbank. Ein Warehouse lohnt sich, sobald mehrere Systeme und Abteilungen dieselben Zahlen brauchen. Das klären wir im Workshop.',
+        },
+        {
+          frage: 'Wo liegen meine Daten – und ist das DSGVO-konform?',
+          antwort:
+            'Wo Sie möchten: auf Ihrem eigenen Server oder bei einem Cloud-Anbieter mit Rechenzentrum in der EU. Ich achte darauf, dass nur die Daten verarbeitet werden, die für die Auswertung nötig sind.',
+        },
+        {
+          frage: 'Was ist der Unterschied zu Data Analytics?',
+          antwort:
+            'Data Engineering baut die Leitungen und das Lager: Daten kommen automatisch und sauber an einem Ort an. Data Analytics nutzt diese Daten für Auswertungen und Dashboards. Beides gibt es bei mir aus einer Hand.',
+        },
+        {
+          frage: 'Wer kümmert sich danach um die Pipeline?',
+          antwort:
+            'Wie Sie möchten: Ich übergebe mit Dokumentation an Ihr Team, oder ich betreibe und überwache sie im Paket „Läuft & läuft“ weiter.',
+        },
+        {
+          frage: 'Wie lange dauert ein Projekt?',
+          antwort:
+            'Der Workshop dauert [UMFANG]. Eine erste Pipeline steht oft nach wenigen Wochen, ein Datenfundament mit mehreren Quellen nach etwa zwei Monaten – je nach Anzahl und Zustand der Systeme.',
+        },
+        {
+          frage: 'Was haben Sie bisher gemacht?',
+          antwort:
+            'Sechs Jahre im Big-Data-Team der Ford-Werke: Ich habe Marketing- und Sales-Datenprojekte technisch geleitet und Data Pipelines selbst gebaut. Davor war ich im Einkauf – ich kenne also auch die kaufmännische Seite Ihrer Zahlen.',
+        },
+      ]}
+    />
+  </Section>
+
+  <CtaBand
+    titel="Lassen Sie uns sprechen."
+    buttonHref="mailto:ich@stefankirchvogel.de"
+    kontakt={[{ text: 'ich@stefankirchvogel.de', href: 'mailto:ich@stefankirchvogel.de' }, { text: '[TELEFON]' }]}
+  >
+    Das Erstgespräch ist kostenlos und unverbindlich. Sie hören in der Regel innerhalb von 24 Stunden von mir.
+  </CtaBand>
 </Layout>
+
+<style>
+  .textspalten {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 48px;
+  }
+
+  .aussagen {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .aussagen-fazit {
+    margin: 40px 0 0;
+    font-size: var(--sk-fs-body);
+    line-height: 1.6;
+    text-align: center;
+    color: var(--sk-schiefer);
+  }
+
+  .pakete,
+  .zielgruppen {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .zeitsaetze-titel {
+    margin: 40px 0 16px;
+    font-size: 22px;
+    line-height: 1.3;
+    color: var(--sk-schrift);
+  }
+  .zeitsaetze {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .preis-hinweis {
+    margin: 16px 0 0;
+    font-size: 14px;
+    color: var(--sk-schiefer);
+  }
+
+  @media (max-width: 1180px) {
+    .pakete,
+    .zielgruppen,
+    .aussagen {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 900px) {
+    .textspalten,
+    .zeitsaetze {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .pakete,
+    .zielgruppen,
+    .aussagen {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
