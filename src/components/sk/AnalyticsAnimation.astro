@@ -1,0 +1,641 @@
+---
+// Schematische Analyse: Die Frage steht über dem Fenster und wird getippt, im Fenster läuft die Auswertung
+// (Daten → Vergleich → Ursache), darunter baut sich die Antwort auf. Frage und Antwort gehören bewusst nicht
+// zum Fenster, damit es nicht wie ein Chat aussieht.
+// Das HTML zeigt den Endzustand. Das Script spielt den Ablauf aus analyseAblauf.ts ab, solange die Grafik sichtbar ist.
+import ScrollArea from './ScrollArea.astro';
+import {
+  AENDERUNG,
+  ENDZUSTAND,
+  FRAGE,
+  GEFUNDEN,
+  LINIE,
+  LINIE_LAENGE,
+  MONATE,
+  STATUS,
+  STUFEN,
+  TABELLE,
+  analyseZustand,
+  prozent,
+} from './analyseAblauf';
+
+const z = analyseZustand(ENDZUSTAND);
+const punkte = LINIE.map((p) => `${p.x},${p.y}`).join(' ');
+const erster = LINIE[0];
+const letzter = LINIE[LINIE.length - 1];
+---
+
+<figure class="sk-analyse">
+  <figcaption class="sk-analyse__kopf">
+    <span>Von der Frage zur Antwort</span><span>Schematisch · Beispielzahlen</span>
+    <span class="sr-only">
+      Animation: Die Frage, warum der Umsatz im Oktober gesunken ist, wird gestellt. Eine Umsatztabelle nach Regionen
+      wird durchsucht, eine Grafik zeigt, dass nur Region West stark verloren hat, eine Linie zeigt die gestiegene
+      Lieferzeit, und darunter erscheint die Antwort samt Empfehlung.
+    </span>
+  </figcaption>
+
+  <!-- Frage: über dem Fenster, wird getippt. Die volle Frage hält den Platz, damit nichts springt. -->
+  <p class="sk-analyse__frage" aria-hidden="true">
+    <span class="sk-analyse__marke">Die Frage</span>
+    <span class="sk-analyse__frage-zeile">
+      <span class="sk-analyse__frage-platz">{FRAGE}</span>
+      <span class="sk-analyse__frage-text">{z.frage}<span class="sk-analyse__cursor">_</span></span>
+    </span>
+  </p>
+
+  <div class="sk-analyse__karte">
+    <div class="sk-analyse__leiste" aria-hidden="true">
+      <span class="sk-analyse__name">auswertung <strong>umsatz nach region</strong> · Jul–Okt</span>
+      <span class="sk-analyse__status" data-status={z.status}>{STATUS[z.status]}</span>
+    </div>
+
+    <ScrollArea label="Auswertung">
+      <div class="sk-analyse__inhalt" aria-hidden="true">
+        <div class="sk-analyse__raster">
+          <!-- Daten -->
+          <div class="sk-analyse__spalte">
+            <span class="sk-analyse__label">Daten · Umsatz in Tsd. €</span>
+            <div class="sk-analyse__tabelle">
+              <div class="sk-analyse__zeile sk-analyse__zeile--kopf">
+                <span>Region</span>
+                {MONATE.map((monat) => <span>{monat}</span>)}
+              </div>
+              {
+                TABELLE.map((zeile, i) => (
+                  <div
+                    class:list={[
+                      'sk-analyse__zeile',
+                      {
+                        'is-scan': z.scan === i,
+                        'is-treffer': z.gefunden && zeile.name === GEFUNDEN,
+                      },
+                    ]}
+                  >
+                    <span>{zeile.name}</span>
+                    {zeile.werte.map((wert) => (
+                      <span>{wert}</span>
+                    ))}
+                  </div>
+                ))
+              }
+            </div>
+          </div>
+
+          <!-- Vergleich & Ursache -->
+          <div class="sk-analyse__spalte sk-analyse__spalte--trenner">
+            <span class="sk-analyse__label">Vergleich · Oktober zum Vormonat</span>
+            <div class="sk-analyse__balkenliste">
+              {
+                AENDERUNG.map((a, i) => (
+                  <div class:list={['sk-analyse__balkenzeile', { 'is-treffer': a.name === GEFUNDEN }]}>
+                    <span class="sk-analyse__balkenname">{a.name}</span>
+                    <span class="sk-analyse__spur">
+                      <span
+                        class="sk-analyse__balken"
+                        style={`left:${z.balken[i].links}%;width:${z.balken[i].breite}%`}
+                      />
+                    </span>
+                    <span class:list={['sk-analyse__wert', { 'is-an': z.balken[i].beschriftet }]}>
+                      {prozent(a.prozent)}
+                    </span>
+                  </div>
+                ))
+              }
+            </div>
+
+            <div class:list={['sk-analyse__linie', { 'is-an': z.linieSichtbar }]}>
+              <span class="sk-analyse__label">Ursache · Lieferzeit West in Tagen · KW 38–43</span>
+              <svg viewBox="0 0 240 96" width="100%" height="96" preserveAspectRatio="xMinYMid meet">
+                <line x1="10" y1="84" x2="230" y2="84" class="sk-analyse__achse"></line>
+                <line x1="10" y1="49" x2="230" y2="49" class="sk-analyse__hilfslinie"></line>
+                <polyline
+                  points={punkte}
+                  class="sk-analyse__verlauf"
+                  stroke-dasharray={LINIE_LAENGE}
+                  stroke-dashoffset={z.linieVersatz}></polyline>
+                {
+                  LINIE.map((p, k) => (
+                    <circle cx={p.x} cy={p.y} r="4" class:list={['sk-analyse__punkt', { 'is-an': z.punkte[k] }]} />
+                  ))
+                }
+                <text x={erster.x} y="80" class="sk-analyse__achsenwert">3</text>
+                <text
+                  x={letzter.x - 8}
+                  y="14"
+                  class:list={['sk-analyse__endwert', { 'is-an': z.punkte[LINIE.length - 1] }]}>9</text
+                >
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <ol class="sk-analyse__stufen">
+          {STUFEN.map((stufe, i) => <li data-stand={z.stufen[i]}>{stufe.label}</li>)}
+        </ol>
+      </div>
+    </ScrollArea>
+  </div>
+
+  <!-- Antwort: unter dem Fenster, baut sich in drei Teilen auf -->
+  <div class="sk-analyse__antwort" aria-hidden="true">
+    <span class="sk-analyse__marke">Die Antwort</span>
+    <div class="sk-analyse__teile">
+      <div class:list={['sk-analyse__teil', { 'is-an': z.antwort[0] }]}>
+        <span class="sk-analyse__kennzahl">−11,9 %</span>
+        <span>Nur <strong>Region West</strong> verliert. Alle anderen Regionen sind stabil.</span>
+      </div>
+      <div class:list={['sk-analyse__teil', { 'is-an': z.antwort[1] }]}>
+        <span class="sk-analyse__teil-label">Ursache</span>
+        <span>Die Lieferzeit in West ist von 3 auf 9 Tage gestiegen.</span>
+      </div>
+      <div class:list={['sk-analyse__teil sk-analyse__teil--empfehlung', { 'is-an': z.antwort[2] }]}>
+        <span class="sk-analyse__teil-label">Empfehlung</span>
+        <span>Logistik in West prüfen – nicht den Vertrieb.</span>
+      </div>
+    </div>
+  </div>
+</figure>
+
+<script>
+  import { DAUER, GEFUNDEN, STATUS, TABELLE, AENDERUNG, LINIE, analyseZustand } from './analyseAblauf';
+
+  function zeige(grafik: HTMLElement, t: number) {
+    const z = analyseZustand(t);
+    const alle = <T extends Element = HTMLElement>(selektor: string) =>
+      Array.from(grafik.querySelectorAll<T>(selektor));
+    const schalte = (selektor: string, klasse: string, an: (i: number) => boolean) =>
+      alle(selektor).forEach((el, i) => el.classList.toggle(klasse, an(i)));
+
+    // Der Cursor steht im Text und muss beim Tippen erhalten bleiben
+    const frage = grafik.querySelector('.sk-analyse__frage-text');
+    const cursor = frage?.querySelector('.sk-analyse__cursor');
+    if (frage?.firstChild && frage.firstChild !== cursor) frage.firstChild.textContent = z.frage;
+    else if (frage && cursor) frage.insertBefore(document.createTextNode(z.frage), cursor);
+
+    const status = grafik.querySelector<HTMLElement>('.sk-analyse__status');
+    if (status) {
+      status.dataset.status = z.status;
+      status.textContent = STATUS[z.status];
+    }
+
+    // Erste Zeile ist der Tabellenkopf
+    alle('.sk-analyse__zeile:not(.sk-analyse__zeile--kopf)').forEach((el, i) => {
+      el.classList.toggle('is-scan', z.scan === i);
+      el.classList.toggle('is-treffer', z.gefunden && TABELLE[i].name === GEFUNDEN);
+    });
+
+    alle('.sk-analyse__balken').forEach((el, i) => {
+      el.style.left = `${z.balken[i].links}%`;
+      el.style.width = `${z.balken[i].breite}%`;
+    });
+    schalte('.sk-analyse__wert', 'is-an', (i) => i < AENDERUNG.length && z.balken[i].beschriftet);
+
+    schalte('.sk-analyse__linie', 'is-an', () => z.linieSichtbar);
+    grafik.querySelector('.sk-analyse__verlauf')?.setAttribute('stroke-dashoffset', String(z.linieVersatz));
+    schalte('.sk-analyse__punkt', 'is-an', (k) => z.punkte[k]);
+    schalte('.sk-analyse__endwert', 'is-an', () => z.punkte[LINIE.length - 1]);
+
+    schalte('.sk-analyse__teil', 'is-an', (i) => z.antwort[i]);
+
+    alle('.sk-analyse__stufen li').forEach((el, i) => (el.dataset.stand = z.stufen[i]));
+  }
+
+  function initAnalysen() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    document.querySelectorAll<HTMLElement>('.sk-analyse').forEach((grafik) => {
+      if (grafik.dataset.ready) return;
+      grafik.dataset.ready = 'true';
+
+      // Die Zeit läuft nur weiter, solange die Grafik sichtbar ist
+      let sichtbar = false;
+      let t = 0;
+      let zuletzt: number | undefined;
+
+      function bild(jetzt: number) {
+        if (!sichtbar || !grafik.isConnected) {
+          zuletzt = undefined;
+          return;
+        }
+        if (zuletzt !== undefined) t = (t + jetzt - zuletzt) % DAUER;
+        zuletzt = jetzt;
+        zeige(grafik, t);
+        requestAnimationFrame(bild);
+      }
+
+      new IntersectionObserver(
+        (eintraege) => {
+          const war = sichtbar;
+          sichtbar = eintraege.some((e) => e.isIntersecting);
+          if (sichtbar && !war) requestAnimationFrame(bild);
+        },
+        { threshold: 0.2 }
+      ).observe(grafik);
+    });
+  }
+
+  initAnalysen();
+  document.addEventListener('astro:page-load', initAnalysen);
+</script>
+
+<style>
+  .sk-analyse {
+    margin: 0;
+  }
+  .sk-analyse__kopf {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 12px;
+    margin-bottom: 10px;
+    font-family: var(--sk-font-head);
+    font-size: 12px;
+    line-height: 1.4;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--sk-schiefer);
+  }
+
+  /* ── Frage über dem Fenster ── */
+  .sk-analyse__marke {
+    display: block;
+    margin-bottom: 6px;
+    font-family: var(--sk-font-head);
+    font-size: 12px;
+    line-height: 1.3;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--sk-ocker);
+  }
+  .sk-analyse__frage {
+    margin: 8px 0 20px;
+  }
+  /* Platzhalter und getippter Text liegen übereinander */
+  .sk-analyse__frage-zeile {
+    display: grid;
+    font-family: var(--sk-font-head);
+    font-size: clamp(20px, 2.6vw, 28px);
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: var(--sk-ls-head);
+    color: var(--sk-schrift);
+  }
+  .sk-analyse__frage-platz,
+  .sk-analyse__frage-text {
+    grid-area: 1 / 1;
+  }
+  .sk-analyse__frage-platz {
+    visibility: hidden;
+  }
+  .sk-analyse__cursor {
+    color: var(--sk-ocker);
+    animation: sk-analyse-blink 1s steps(1) infinite;
+  }
+  @keyframes sk-analyse-blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  /* ── Fenster ── */
+  .sk-analyse__karte {
+    --rand: 24px;
+    overflow: hidden;
+    background: var(--sk-weiss);
+    border: 1px solid var(--sk-linie);
+    border-radius: 20px;
+    font-family: var(--sk-font-head);
+    letter-spacing: 0;
+    color: var(--sk-schrift);
+  }
+  .sk-analyse__leiste {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 24px;
+    background: var(--sk-flaeche);
+    border-bottom: 1px solid var(--sk-linie);
+  }
+  .sk-analyse__name {
+    font-size: 13px;
+    color: var(--sk-schiefer);
+  }
+  .sk-analyse__name strong {
+    font-weight: 600;
+    color: var(--sk-schrift);
+  }
+  .sk-analyse__status {
+    --farbe: var(--sk-schiefer);
+    display: inline-flex;
+    align-items: center;
+    height: 28px;
+    padding: 0 12px;
+    background: var(--sk-weiss);
+    border: 1px solid var(--farbe);
+    border-radius: var(--sk-radius-pill);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--farbe);
+    transition:
+      color 0.3s,
+      border-color 0.3s;
+  }
+  .sk-analyse__status[data-status='laeuft'] {
+    --farbe: var(--sk-ocker);
+  }
+  .sk-analyse__status[data-status='fertig'] {
+    --farbe: var(--sk-gruen);
+  }
+
+  /* ScrollArea in der Karte: scrollt bis an den Kartenrand statt bis an den Bildschirmrand */
+  .sk-analyse__karte :global(.sk-scroll) {
+    padding-block: 28px 22px;
+  }
+  .sk-analyse__karte :global(.sk-scroll__ausschnitt) {
+    margin-inline: 0;
+    padding-inline: var(--rand);
+  }
+  .sk-analyse__karte :global(.sk-scroll__leiste) {
+    margin-inline: var(--rand);
+  }
+  .sk-analyse__inhalt {
+    min-width: 760px;
+  }
+  .sk-analyse__raster {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: 28px;
+    align-items: stretch;
+  }
+  .sk-analyse__spalte {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .sk-analyse__spalte--trenner {
+    padding-left: 28px;
+    border-left: 1px solid var(--sk-linie);
+  }
+  .sk-analyse__label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--sk-schiefer);
+  }
+
+  /* ── Tabelle ── */
+  .sk-analyse__tabelle {
+    border-top: 1px solid var(--sk-linie);
+    font-size: 13px;
+  }
+  .sk-analyse__zeile {
+    display: grid;
+    grid-template-columns: 64px repeat(4, minmax(0, 1fr));
+    background: var(--sk-weiss);
+    border-bottom: 1px solid var(--sk-linie);
+    color: var(--sk-schiefer);
+    transition: background 0.25s;
+  }
+  .sk-analyse__zeile span {
+    padding: 8px 6px;
+    text-align: right;
+  }
+  .sk-analyse__zeile span:first-child {
+    text-align: left;
+    font-weight: 600;
+    color: var(--sk-schrift);
+  }
+  .sk-analyse__zeile--kopf span:first-child {
+    font-weight: 400;
+    color: var(--sk-schiefer);
+  }
+  .sk-analyse__zeile.is-scan {
+    background: var(--sk-flaeche);
+  }
+  .sk-analyse__zeile.is-treffer {
+    background: var(--sk-kreide);
+  }
+  .sk-analyse__zeile.is-treffer span:last-child {
+    font-weight: 700;
+    color: var(--sk-gruen);
+  }
+
+  /* ── Balken & Linie ── */
+  .sk-analyse__balkenliste {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .sk-analyse__balkenzeile {
+    display: grid;
+    grid-template-columns: 52px minmax(0, 1fr) 64px;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--sk-schiefer);
+  }
+  .sk-analyse__balkenzeile.is-treffer {
+    color: var(--sk-gruen);
+  }
+  .sk-analyse__balkenname {
+    font-weight: 600;
+  }
+  .sk-analyse__spur {
+    position: relative;
+    height: 18px;
+  }
+  .sk-analyse__spur::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: -3px;
+    bottom: -3px;
+    width: 1px;
+    background: var(--sk-rand);
+  }
+  .sk-analyse__balken {
+    position: absolute;
+    top: 0;
+    height: 18px;
+    background: var(--sk-linie);
+    border-radius: 2px;
+  }
+  .is-treffer .sk-analyse__balken {
+    background: var(--sk-gruen);
+  }
+  .sk-analyse__wert {
+    text-align: right;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .sk-analyse__linie {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 8px;
+    opacity: 0.25;
+    transition: opacity 0.4s;
+  }
+  .sk-analyse__linie svg {
+    max-width: 360px;
+  }
+  .sk-analyse__achse {
+    stroke: var(--sk-linie);
+    stroke-width: 1;
+  }
+  .sk-analyse__hilfslinie {
+    stroke: var(--sk-flaeche);
+    stroke-width: 1;
+    stroke-dasharray: 4 4;
+  }
+  .sk-analyse__verlauf {
+    fill: none;
+    stroke: var(--sk-ocker);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .sk-analyse__punkt {
+    fill: var(--sk-ocker);
+    opacity: 0;
+  }
+  .sk-analyse__achsenwert,
+  .sk-analyse__endwert {
+    font-family: var(--sk-font-head);
+    font-size: 10px;
+    fill: var(--sk-schiefer);
+  }
+  .sk-analyse__endwert {
+    font-size: 11px;
+    font-weight: 700;
+    fill: var(--sk-ocker);
+    opacity: 0;
+  }
+
+  /* ── Stufen unter dem Raster ── */
+  .sk-analyse__stufen {
+    display: flex;
+    gap: 6px;
+    margin: 20px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .sk-analyse__stufen li {
+    flex: 1 1 0;
+    min-width: 120px;
+    padding-top: 8px;
+    border-top: 3px solid var(--sk-linie);
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--sk-schiefer);
+    transition: border-color 0.3s;
+  }
+  .sk-analyse__stufen [data-stand='aktiv'] {
+    border-color: var(--sk-ocker);
+    font-weight: 700;
+    color: var(--sk-schrift);
+  }
+  .sk-analyse__stufen [data-stand='fertig'] {
+    border-color: var(--sk-gruen);
+    color: var(--sk-schrift);
+  }
+
+  /* ── Antwort unter dem Fenster ── */
+  .sk-analyse__antwort {
+    margin-top: 24px;
+  }
+  .sk-analyse__teile {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: stretch;
+    padding-top: 16px;
+    border-top: 2px solid var(--sk-gruen);
+    font-size: var(--sk-fs-klein);
+    line-height: 1.5;
+    color: var(--sk-schrift);
+  }
+  .sk-analyse__teil {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    opacity: 0;
+    transform: translateY(6px);
+    transition:
+      opacity 0.5s,
+      transform 0.5s;
+  }
+  .sk-analyse__teil strong {
+    font-weight: 600;
+  }
+  .sk-analyse__kennzahl {
+    font-family: var(--sk-font-head);
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--sk-gruen);
+  }
+  .sk-analyse__teil-label {
+    font-family: var(--sk-font-head);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--sk-ocker);
+  }
+  .sk-analyse__teil--empfehlung {
+    padding: 12px 14px;
+    background: var(--sk-gruen);
+    border-radius: 10px;
+    font-weight: 600;
+    color: var(--sk-kreide);
+  }
+  .sk-analyse__teil--empfehlung .sk-analyse__teil-label {
+    font-weight: 400;
+    color: var(--sk-auf-gruen-text);
+  }
+
+  .sk-analyse__wert.is-an,
+  .sk-analyse__linie.is-an,
+  .sk-analyse__punkt.is-an,
+  .sk-analyse__endwert.is-an {
+    opacity: 1;
+  }
+  .sk-analyse__teil.is-an {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sk-analyse__cursor {
+      animation: none;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .sk-analyse__teile {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .sk-analyse__leiste {
+      padding-inline: 16px;
+    }
+    .sk-analyse__karte {
+      --rand: 16px;
+    }
+    .sk-analyse__karte :global(.sk-scroll) {
+      padding-block: 16px;
+    }
+    /* Wie bei der PipelineAnimation: zoom verkleinert auch den Platzbedarf und die Scrollbreite */
+    .sk-analyse__inhalt {
+      zoom: 0.7;
+    }
+  }
+</style>

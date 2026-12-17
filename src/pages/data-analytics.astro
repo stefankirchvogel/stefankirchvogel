@@ -1,14 +1,431 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
+import Breadcrumbs from '~/components/sk/Breadcrumbs.astro';
+import Section from '~/components/sk/Section.astro';
+import SectionHeader from '~/components/sk/SectionHeader.astro';
+import Button from '~/components/sk/Button.astro';
+import Hero from '~/components/sk/Hero.astro';
+import AnalyticsAnimation from '~/components/sk/AnalyticsAnimation.astro';
+import TextColumn from '~/components/sk/TextColumn.astro';
+import ChartCompare from '~/components/sk/ChartCompare.astro';
+import QuestionCard from '~/components/sk/QuestionCard.astro';
+import CrossLink from '~/components/sk/CrossLink.astro';
+import PriceCard from '~/components/sk/PriceCard.astro';
+import RateCard from '~/components/sk/RateCard.astro';
+import AudienceCard from '~/components/sk/AudienceCard.astro';
+import Faq from '~/components/sk/Faq.astro';
+import CtaBand from '~/components/sk/CtaBand.astro';
+import { getHomePermalink, getPermalink } from '~/utils/permalinks';
 
 const metadata = {
   title: 'Data Analytics Köln – Dashboards & Datenvisualisierung',
 };
+
+const breadcrumbs = [
+  { text: 'Start', href: getHomePermalink() },
+  { text: 'Leistungen', href: getPermalink('/#leistungen') },
+  { text: 'Data Analytics', href: getPermalink('/data-analytics') },
+];
+
+const regeln = [
+  { titel: 'Grau ist Kontext, Farbe ist Aussage.', text: 'Nur das Wichtige bekommt Farbe.' },
+  { titel: 'Eine Frage pro Grafik.', text: 'Die Überschrift nennt die Antwort.' },
+  { titel: 'In zehn Sekunden verständlich.', text: 'Sonst ist es noch nicht fertig.' },
+];
 ---
 
 <Layout metadata={metadata}>
-  <section class="sk-container" style="padding-block: 64px;">
-    <h1 class="text-4xl font-bold">Data Analytics</h1>
-    <p class="mt-4">Inhalt folgt.</p>
-  </section>
+  <Breadcrumbs items={breadcrumbs} />
+
+  <Hero
+    label="Data Analytics · Datenvisualisierung · Köln"
+    lead="Ich mache aus Ihren Zahlen Dashboards und Analysen, die Ihr Team wirklich nutzt – klar gestaltet, automatisch aktuell und zugeschnitten auf die Fragen, die Ihr Geschäft bewegen."
+    fakten={[
+      { label: 'Vorher', wert: 'Zahlenfriedhof', text: 'Tabellen, die keiner liest', ocker: true },
+      { label: 'Nachher', wert: 'Klare Sicht', text: 'eine Seite, eine Aussage', akzent: true },
+      { label: 'Einstieg', wert: 'ab 1.000 €', text: 'Dashboard-Sprint' },
+      { label: 'Erfahrung', wert: 'Marketing &amp; Sales', text: 'Analytics, Ford-Werke' },
+    ]}
+  >
+    <span class="sk-hl">Data Analytics</span> – damit Sie in zehn Sekunden sehen, was los ist.
+
+    <Fragment slot="actions">
+      <Button href="/#kontakt" arrow>Erstgespräch vereinbaren</Button>
+      <Button href="#pakete" variant="secondary">Pakete ansehen</Button>
+    </Fragment>
+
+    <AnalyticsAnimation slot="unten" />
+  </Hero>
+
+  <Section id="ziel" nummer="01" label="Mein Ziel">
+    <SectionHeader>
+      Entscheidungen auf Basis von <span class="sk-hl">Zahlen</span> – nicht von Bauchgefühl.
+    </SectionHeader>
+
+    <div class="textspalten">
+      <TextColumn label="Kurz erklärt" titel="Was ist Data Analytics?">
+        <p>
+          Data Analytics bedeutet, Daten auszuwerten, um konkrete Geschäftsfragen zu beantworten: Was ist passiert?
+          Warum ist es passiert? Und was passiert wahrscheinlich als Nächstes?
+        </p>
+        <p>
+          <strong>Datenvisualisierung</strong> macht die Antwort sichtbar – als Dashboard, als Bericht oder als einzelne Grafik.
+          Ein <strong>Dashboard</strong> bündelt die wichtigsten Kennzahlen (KPIs) auf einer Seite und aktualisiert sich automatisch.
+        </p>
+        <p>
+          Mit <strong>Prognosen</strong> geht es einen Schritt weiter: Statistische Modelle und KI schätzen zum Beispiel,
+          wie viel Sie im nächsten Quartal verkaufen oder wann ein Artikel ausverkauft ist.
+        </p>
+      </TextColumn>
+
+      <TextColumn label="Der Nutzen" titel="Was bringt ein gutes Dashboard?" akzent>
+        <p>
+          Alle sehen dieselben Zahlen. Abweichungen fallen sofort auf, nicht erst im Monatsabschluss. Und Meetings
+          drehen sich um Entscheidungen statt um die Frage, wessen Excel-Datei stimmt.
+        </p>
+        <p>
+          Entscheidend ist die Gestaltung: Ein Dashboard mit 30 bunten Grafiken nutzt niemand. Ich baue Ansichten, die
+          eine Frage beantworten und in zehn Sekunden verständlich sind.
+        </p>
+        <p>
+          Für kleine und mittlere Unternehmen ohne teure Großlösung: mit Werkzeugen, die Ihr Team selbst weiterpflegen
+          kann.
+        </p>
+      </TextColumn>
+    </div>
+  </Section>
+
+  <Section id="vorher-nachher" nummer="02" label="Vorher – Nachher">
+    <div class="vergleich">
+      <ChartCompare
+        vorherTitel="Umsatz nach Produktgruppe 2026 (in %)"
+        quelle="Anteil am Umsatz 2026 · Beispielzahlen"
+        anteile={[
+          { name: 'Ersatzteile', prozent: 34, farbe: '#E4572E' },
+          { name: 'Neugeräte', prozent: 22, farbe: '#F3A712' },
+          { name: 'Service', prozent: 16, farbe: '#A8C686' },
+          { name: 'Zubehör', prozent: 12, farbe: '#669BBC' },
+          { name: 'Schulungen', prozent: 9, farbe: '#8E7DBE' },
+          { name: 'Sonstiges', prozent: 7, farbe: '#D17A9E' },
+        ]}
+      >
+        Ersatzteile bringen <span class="sk-hl">ein Drittel</span> des Umsatzes.
+      </ChartCompare>
+
+      <div class="vergleich__text">
+        <SectionHeader
+          lead="Dieselben Zahlen, zweimal gezeigt. Schalten Sie um – und achten Sie darauf, wie lange Sie für die Aussage brauchen."
+        >
+          Gute Grafiken sind <span class="sk-hl">kein Zufall</span>.
+        </SectionHeader>
+        <ol class="regeln">
+          {
+            regeln.map((regel, i) => (
+              <li>
+                <span class="regeln__nummer">{String(i + 1).padStart(2, '0')}</span>
+                <span>
+                  <strong>{regel.titel}</strong> {regel.text}
+                </span>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="fragen" nummer="03" label="Ihre Fragen">
+    <SectionHeader zentriert>Welche Fragen beantworten Ihre Zahlen?</SectionHeader>
+
+    <div class="fragen">
+      <QuestionCard
+        bereich="Vertrieb"
+        frage="Welche Kunden kaufen seit drei Monaten weniger?"
+        ergebnis="Frühwarnliste"
+      />
+      <QuestionCard
+        bereich="Marketing"
+        frage="Welcher Kanal bringt wirklich Anfragen?"
+        ergebnis="Kanal-Dashboard"
+        link={{ text: 'mit SEO', href: getPermalink('/seo-berater') }}
+      />
+      <QuestionCard bereich="Einkauf & Lager" frage="Was ist in vier Wochen ausverkauft?" ergebnis="Bestandsampel" />
+      <QuestionCard
+        bereich="Geschäftsführung"
+        frage="Wie läuft die Woche – auf einer Seite?"
+        ergebnis="Wochen-Cockpit"
+      />
+      <QuestionCard
+        bereich="Finanzen"
+        frage="Reicht die Liquidität bis zum Jahresende?"
+        ergebnis="Liquiditätsvorschau"
+      />
+      <QuestionCard
+        bereich="Prognose & KI"
+        frage="Wie viel verkaufen wir im nächsten Quartal?"
+        ergebnis="Absatzprognose"
+        ocker
+      />
+    </div>
+  </Section>
+
+  <CrossLink icon="tabler:database" linkText="Data Engineering" href={getPermalink('/data-engineering')}>
+    Ihre Daten liegen in fünf Systemen verstreut? <strong>Dann beginnt es mit einer sauberen Datenbasis.</strong>
+  </CrossLink>
+
+  <Section id="pakete" nummer="04" label="Pakete">
+    <SectionHeader zentriert lead="Paketstruktur noch in Arbeit – hier ein Vorschlag als Platzhalter.">
+      Mit einer Frage anfangen. <span class="sk-hl">Mit Klarheit weitermachen.</span>
+    </SectionHeader>
+
+    <div class="pakete">
+      <PriceCard
+        label="Einstieg"
+        titel="Dashboard-Sprint"
+        preis="ab 1.000 €"
+        hinweis="einmalig · [UMFANG]"
+        leistungen={[
+          'Kennzahlen gemeinsam festlegen',
+          'Ein Dashboard zu einer Frage',
+          'Automatisch aktualisiert',
+          'Übergabe & kurze Einweisung',
+        ]}
+        buttonText="Sprint anfragen"
+      />
+      <PriceCard
+        label="Paket"
+        titel="Dashboard-Paket"
+        preis="ab [PREIS] €"
+        hinweis="einmalig · Projekt"
+        leistungen={['Alles aus dem Sprint']}
+        zusatz={['Mehrere Seiten & Bereiche', 'Schulung für Ihr Team']}
+        buttonText="Paket anfragen"
+        empfohlen
+      />
+      <PriceCard
+        label="Paket"
+        titel="Analyse & Prognose"
+        preis="ab [PREIS] €"
+        hinweis="einmalig · Projekt"
+        leistungen={['Tiefenanalyse zu einer Frage', 'Ursachen statt Symptome', 'Ergebnis mit Empfehlung']}
+        zusatz={['Prognosemodell (z. B. Absatz)']}
+        buttonText="Analyse anfragen"
+      />
+      <PriceCard
+        label="Retainer"
+        titel="Zahlen-Check"
+        preis="ab [PREIS] €"
+        hinweis="pro Monat"
+        leistungen={[
+          'Monatlicher Termin zu Ihren Zahlen',
+          'Pflege & neue Auswertungen',
+          'Ansprechpartner bei Fragen',
+          'Flexibel kündbar',
+        ]}
+        buttonText="Betreuung anfragen"
+        dunkel
+      />
+    </div>
+
+    <h3 class="zeitsaetze-titel">Lieber flexibel? Nach Zeit.</h3>
+    <div class="zeitsaetze">
+      <RateCard
+        label="Stundensatz"
+        titel="Abkürzung"
+        text="Für eine schnelle Auswertung, ein Review Ihres Dashboards oder eine Beratung."
+        preis="[PREIS] € / Std."
+      />
+      <RateCard
+        label="Tagessatz"
+        titel="Tagwerk"
+        text="Für einzelne Bausteine: eine neue Dashboard-Seite, eine Grafik für Ihre Präsentation."
+        preis="[PREIS] € / Tag"
+      />
+    </div>
+    <p class="preis-hinweis">Alle Preise zzgl. 19 % USt.</p>
+  </Section>
+
+  <Section id="fuer-wen" nummer="05" label="Für wen">
+    <SectionHeader zentriert>Für alle, die mit Zahlen entscheiden wollen.</SectionHeader>
+
+    <div class="zielgruppen">
+      <AudienceCard
+        icon="tabler:building"
+        titel="Geschäftsführung von KMU"
+        text="Ein Überblick auf einer Seite statt zehn Excel-Dateien und drei Meinungen."
+      />
+      <AudienceCard
+        icon="tabler:chart-bar"
+        titel="Vertrieb & Marketing"
+        text="Wissen, welche Kunden, Kanäle und Kampagnen wirklich etwas bringen."
+      />
+      <AudienceCard
+        icon="tabler:shopping-cart"
+        titel="Online-Händler"
+        text="Shop, Marktplätze und Werbung in einer Sicht – mit Bestandsampel."
+      />
+      <AudienceCard
+        icon="tabler:users"
+        titel="Agenturen"
+        text="Kunden-Reportings, die Eindruck machen – und die man in zehn Sekunden versteht."
+        akzent
+      />
+    </div>
+  </Section>
+
+  <Section id="faq" nummer="06" label="FAQ">
+    <h2 class="sr-only">Häufige Fragen zu Data Analytics</h2>
+
+    <Faq
+      zweispaltig
+      fragen={[
+        {
+          frage: 'Was kostet ein Dashboard bei Ihnen?',
+          antwort:
+            'Der Dashboard-Sprint startet ab 1.000 €. Größere Dashboard-Pakete und Analysen ab [PREIS] €, die laufende Betreuung ab [PREIS] € im Monat. Alle Preise zzgl. USt.',
+        },
+        {
+          frage: 'Mit welchen Werkzeugen arbeiten Sie?',
+          antwort:
+            'Bevorzugt mit dem, was Sie schon nutzen, zum Beispiel [WERKZEUGE PRÜFEN]. So bleiben Sie unabhängig und Ihr Team kann selbst weiterarbeiten.',
+        },
+        {
+          frage: 'Brauche ich zuerst Data Engineering?',
+          antwort:
+            'Nicht immer. Liegen Ihre Zahlen in ein bis zwei sauberen Quellen, starten wir direkt mit dem Dashboard. Sind sie über viele Systeme verstreut, lohnt sich zuerst eine gemeinsame Datenbasis.',
+        },
+        {
+          frage: 'Reicht dafür nicht Excel?',
+          antwort:
+            'Für eine einzelne Auswertung oft schon. Sobald Zahlen regelmäßig, automatisch und für mehrere Personen bereitstehen sollen, ist ein Dashboard schneller und verlässlicher.',
+        },
+        {
+          frage: 'Kann mein Team das Dashboard später selbst anpassen?',
+          antwort:
+            'Ja. Zur Übergabe gehören eine Einweisung und eine kurze Dokumentation, damit Ihr Team neue Ansichten selbst anlegen kann.',
+        },
+        {
+          frage: 'Was passiert genau im Dashboard-Sprint?',
+          antwort:
+            'Wir legen gemeinsam eine Frage und die passenden Kennzahlen fest. Ich baue daraus ein erstes Dashboard mit automatischer Aktualisierung und übergebe es an Ihr Team. Umfang: [UMFANG].',
+        },
+        {
+          frage: 'Sind auch Prognosen und KI möglich?',
+          antwort:
+            'Ja, wenn die Datenbasis stimmt. Absatzprognosen habe ich schon in meiner Masterarbeit bei Procter & Gamble entwickelt; heute nutze ich dafür auch Machine Learning.',
+        },
+        {
+          frage: 'Was passiert mit meinen Daten?',
+          antwort:
+            'Ihre Daten bleiben bei Ihnen oder in einem Rechenzentrum in der EU. Ich verarbeite nur die Daten, die für die Auswertung nötig sind.',
+        },
+      ]}
+    />
+  </Section>
+
+  <CtaBand
+    titel="Lassen Sie uns sprechen."
+    buttonHref="mailto:ich@stefankirchvogel.de"
+    kontakt={[{ text: 'ich@stefankirchvogel.de', href: 'mailto:ich@stefankirchvogel.de' }, { text: '[TELEFON]' }]}
+  >
+    Das Erstgespräch ist kostenlos und unverbindlich. Sie hören in der Regel innerhalb von 24 Stunden von mir.
+  </CtaBand>
 </Layout>
+
+<style>
+  .textspalten {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 48px;
+  }
+
+  .vergleich {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    gap: 48px;
+    align-items: center;
+  }
+  .vergleich__text :global(.sk-sh) {
+    margin-bottom: 24px;
+  }
+  .regeln {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .regeln li {
+    display: flex;
+    gap: 16px;
+    padding-block: 14px;
+    border-top: 1px solid var(--sk-linie);
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--sk-schrift);
+  }
+  .regeln li:last-child {
+    border-bottom: 1px solid var(--sk-linie);
+  }
+  .regeln strong {
+    font-weight: 600;
+  }
+  .regeln__nummer {
+    font-family: var(--sk-font-head);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.7;
+    color: var(--sk-gruen);
+  }
+
+  .fragen {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .pakete,
+  .zielgruppen {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .zeitsaetze-titel {
+    margin: 40px 0 16px;
+    font-size: 22px;
+    line-height: 1.3;
+    color: var(--sk-schrift);
+  }
+  .zeitsaetze {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .preis-hinweis {
+    margin: 16px 0 0;
+    font-size: 14px;
+    color: var(--sk-schiefer);
+  }
+
+  @media (max-width: 1180px) {
+    .pakete,
+    .zielgruppen,
+    .fragen {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 900px) {
+    .textspalten,
+    .zeitsaetze,
+    .vergleich {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .pakete,
+    .zielgruppen,
+    .fragen {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

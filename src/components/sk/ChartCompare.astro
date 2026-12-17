@@ -1,0 +1,306 @@
+---
+// Dieselben Zahlen zweimal: als bunte Torte (Vorher) und als sortierte Balken mit Aussage (Nachher).
+// Ein Umschalter wechselt die Ansicht, ohne Script ist „Nachher“ zu sehen.
+interface Anteil {
+  name: string;
+  prozent: number;
+  /** Farbe des Tortenstücks in der Vorher-Ansicht */
+  farbe: string;
+}
+
+interface Props {
+  anteile: Anteil[];
+  /** Überschrift der Vorher-Ansicht, typisch für Standarddiagramme */
+  vorherTitel: string;
+  /** Unterzeile der Nachher-Ansicht */
+  quelle: string;
+}
+
+const { anteile, vorherTitel, quelle } = Astro.props;
+const groesster = Math.max(...anteile.map((a) => a.prozent));
+const summe = anteile.reduce((s, a) => s + a.prozent, 0);
+
+// Tortenstücke im SVG (Mitte 110/110, Radius 100), beginnend oben im Uhrzeigersinn
+const R = 100;
+const punkt = (winkel: number, r = R) => {
+  const rad = (winkel - 90) * (Math.PI / 180);
+  return { x: 110 + r * Math.cos(rad), y: 110 + r * Math.sin(rad) };
+};
+let start = 0;
+const stuecke = anteile.map((a) => {
+  const winkel = (a.prozent / summe) * 360;
+  const von = punkt(start);
+  const bis = punkt(start + winkel);
+  const mitte = punkt(start + winkel / 2, R * 0.6);
+  start += winkel;
+  return {
+    ...a,
+    pfad: `M110,110 L${von.x.toFixed(1)},${von.y.toFixed(1)} A${R},${R} 0 ${winkel > 180 ? 1 : 0} 1 ${bis.x.toFixed(1)},${bis.y.toFixed(1)} Z`,
+    text: mitte,
+  };
+});
+---
+
+<div class="sk-vergleich" data-ansicht="nachher">
+  <div class="sk-vergleich__schalter" role="group" aria-label="Ansicht wählen">
+    <button type="button" data-wahl="vorher" aria-pressed="false">Vorher</button>
+    <button type="button" data-wahl="nachher" aria-pressed="true">Nachher</button>
+  </div>
+
+  <div class="sk-vergleich__flaeche">
+    <div class="sk-vergleich__vorher">
+      <p class="sk-vergleich__vorher-titel">{vorherTitel}</p>
+      <div class="sk-vergleich__torte">
+        <svg
+          width="220"
+          height="220"
+          viewBox="0 0 220 220"
+          role="img"
+          aria-label="Bunte Tortengrafik mit sechs Produktgruppen"
+        >
+          {
+            stuecke.map((s) => (
+              <>
+                <path d={s.pfad} fill={s.farbe} stroke="#ffffff" stroke-width="2" />
+                <text x={s.text.x.toFixed(1)} y={s.text.y.toFixed(1)} text-anchor="middle" dominant-baseline="middle">
+                  {s.prozent}%
+                </text>
+              </>
+            ))
+          }
+        </svg>
+        <ul class="sk-vergleich__legende">
+          {
+            anteile.map((a) => (
+              <li>
+                <span style={`background:${a.farbe}`} />
+                {a.name}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+
+    <div class="sk-vergleich__nachher">
+      <p class="sk-vergleich__aussage"><slot /></p>
+      <ul class="sk-vergleich__balken">
+        {
+          anteile.map((a) => (
+            <li class:list={{ 'is-groesster': a.prozent === groesster }}>
+              <span>{a.name}</span>
+              <span class="sk-vergleich__spur">
+                <span style={`width:${((a.prozent / groesster) * 100).toFixed(0)}%`} />
+              </span>
+              <span>{a.prozent} %</span>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="sk-vergleich__quelle">{quelle}</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  function initVergleiche() {
+    document.querySelectorAll<HTMLElement>('.sk-vergleich').forEach((vergleich) => {
+      if (vergleich.dataset.ready) return;
+      vergleich.dataset.ready = 'true';
+
+      const knoepfe = vergleich.querySelectorAll<HTMLButtonElement>('[data-wahl]');
+      knoepfe.forEach((knopf) =>
+        knopf.addEventListener('click', () => {
+          vergleich.dataset.ansicht = knopf.dataset.wahl;
+          knoepfe.forEach((k) => k.setAttribute('aria-pressed', String(k === knopf)));
+        })
+      );
+    });
+  }
+
+  initVergleiche();
+  document.addEventListener('astro:page-load', initVergleiche);
+</script>
+
+<style>
+  .sk-vergleich {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .sk-vergleich__schalter {
+    align-self: flex-start;
+    display: inline-flex;
+    padding: 4px;
+    background: var(--sk-flaeche);
+    border-radius: var(--sk-radius-pill);
+  }
+  .sk-vergleich__schalter button {
+    height: 40px;
+    padding: 0 20px;
+    border: 0;
+    border-radius: var(--sk-radius-pill);
+    background: transparent;
+    font-family: var(--sk-font-head);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--sk-schiefer);
+    cursor: pointer;
+    transition:
+      background 0.2s,
+      color 0.2s;
+  }
+  .sk-vergleich__schalter button:focus-visible {
+    outline: 2px solid var(--sk-gruen);
+    outline-offset: 2px;
+  }
+  .sk-vergleich__schalter [data-wahl='vorher'][aria-pressed='true'] {
+    background: var(--sk-weiss);
+    color: var(--sk-schrift);
+  }
+  .sk-vergleich__schalter [data-wahl='nachher'][aria-pressed='true'] {
+    background: var(--sk-gruen);
+    color: var(--sk-kreide);
+  }
+
+  .sk-vergleich__flaeche {
+    box-sizing: border-box;
+    min-height: 380px;
+    padding: 28px;
+    background: var(--sk-weiss);
+    border: 1px solid var(--sk-linie);
+    border-radius: 20px;
+  }
+  .sk-vergleich[data-ansicht='nachher'] .sk-vergleich__vorher,
+  .sk-vergleich[data-ansicht='vorher'] .sk-vergleich__nachher {
+    display: none;
+  }
+
+  /* ── Vorher: absichtlich wie ein Standarddiagramm aus der Tabellenkalkulation ── */
+  .sk-vergleich__vorher {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-height: 322px;
+    font-family: Arial, sans-serif;
+  }
+  .sk-vergleich__vorher-titel {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    text-align: center;
+    color: var(--sk-schrift);
+  }
+  .sk-vergleich__torte {
+    flex: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+  }
+  .sk-vergleich__torte svg {
+    max-width: 100%;
+    height: auto;
+  }
+  .sk-vergleich__torte text {
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    fill: #ffffff;
+  }
+  .sk-vergleich__legende {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 13px;
+  }
+  .sk-vergleich__legende li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .sk-vergleich__legende span {
+    width: 12px;
+    height: 12px;
+  }
+
+  /* ── Nachher: Grau ist Kontext, Farbe ist Aussage ── */
+  .sk-vergleich__nachher {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    min-height: 322px;
+  }
+  .sk-vergleich__aussage {
+    margin: 0;
+    font-family: var(--sk-font-head);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--sk-schrift);
+  }
+  .sk-vergleich__aussage :global(.sk-hl) {
+    color: var(--sk-gruen);
+  }
+  .sk-vergleich__balken {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .sk-vergleich__balken li {
+    display: grid;
+    grid-template-columns: 110px minmax(0, 1fr) 48px;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--sk-font-head);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--sk-schiefer);
+  }
+  .sk-vergleich__balken li > span:last-child {
+    text-align: right;
+  }
+  .sk-vergleich__spur span {
+    display: block;
+    height: 22px;
+    background: var(--sk-linie);
+    border-radius: 2px;
+  }
+  .sk-vergleich__balken .is-groesster {
+    font-weight: 700;
+    color: var(--sk-gruen);
+  }
+  .sk-vergleich__balken .is-groesster > span:first-child {
+    color: var(--sk-schrift);
+  }
+  .sk-vergleich__balken .is-groesster .sk-vergleich__spur span {
+    background: var(--sk-gruen);
+  }
+  .sk-vergleich__quelle {
+    margin: auto 0 0;
+    font-family: var(--sk-font-head);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--sk-schiefer);
+  }
+
+  @media (max-width: 640px) {
+    .sk-vergleich__flaeche {
+      padding: 20px;
+    }
+    .sk-vergleich__balken li {
+      grid-template-columns: 92px minmax(0, 1fr) 40px;
+      gap: 8px;
+      font-size: 13px;
+    }
+  }
+</style>

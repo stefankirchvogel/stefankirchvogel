@@ -1,0 +1,85 @@
+---
+// Geschäftsfrage eines Bereichs und das Ergebnis, das sie beantwortet
+interface Props {
+  bereich: string;
+  frage: string;
+  ergebnis: string;
+  /** Optionaler Link hinter dem Ergebnis, z. B. zu einer anderen Leistung */
+  link?: { text: string; href: string };
+  /** Ergebnis in Ocker statt Grün, z. B. für Prognosen */
+  ocker?: boolean;
+}
+
+const { bereich, frage, ergebnis, link, ocker = false } = Astro.props;
+---
+
+<article class:list={['sk-frage', { 'sk-frage--ocker': ocker }]}>
+  <p class="sk-frage__bereich">{bereich}</p>
+  <p class="sk-frage__text">„{frage}“</p>
+  <p class="sk-frage__ergebnis">
+    <span aria-hidden="true">→</span>
+    <strong>
+      {ergebnis}
+      {
+        link && (
+          <>
+            {' · '}
+            <a href={link.href}>{link.text}</a>
+          </>
+        )
+      }
+    </strong>
+  </p>
+</article>
+
+<style>
+  .sk-frage {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    height: 100%;
+    padding: 24px;
+    background: var(--sk-weiss);
+    border: 1px solid var(--sk-linie);
+    border-radius: var(--sk-radius-card);
+  }
+  .sk-frage p {
+    margin: 0;
+  }
+  .sk-frage__bereich {
+    font-family: var(--sk-font-head);
+    font-size: 12px;
+    line-height: 1.3;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--sk-ocker);
+  }
+  .sk-frage__text {
+    font-family: var(--sk-font-head);
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.45;
+    letter-spacing: var(--sk-ls-head);
+    color: var(--sk-schrift);
+  }
+  .sk-frage .sk-frage__ergebnis {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid var(--sk-linie);
+    font-size: var(--sk-fs-klein);
+    color: var(--sk-schiefer);
+  }
+  .sk-frage__ergebnis strong {
+    font-weight: 600;
+    color: var(--sk-gruen);
+  }
+  .sk-frage--ocker .sk-frage__ergebnis strong {
+    color: var(--sk-ocker);
+  }
+  .sk-frage__ergebnis a {
+    color: inherit;
+  }
+  .sk-frage__ergebnis a:hover {
+    color: var(--sk-gruen-hover);
+  }
+</style>

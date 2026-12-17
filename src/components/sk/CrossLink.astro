@@ -1,0 +1,71 @@
+---
+// Schmales Hinweisband, das auf eine verwandte Leistung verweist
+import { Icon } from 'astro-icon/components';
+
+interface Props {
+  /** Name aus dem Tabler-Set, z. B. "tabler:database" */
+  icon: string;
+  linkText: string;
+  href: string;
+}
+
+const { icon, linkText, href } = Astro.props;
+---
+
+<div class="sk-container">
+  <aside class="sk-verweis">
+    <p class="sk-verweis__text">
+      <Icon name={icon} class="sk-verweis__icon" aria-hidden="true" />
+      <span><slot /></span>
+    </p>
+    <a class="sk-verweis__link" href={href}>{linkText} <span aria-hidden="true">→</span></a>
+  </aside>
+</div>
+
+<style>
+  .sk-verweis {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 24px 32px;
+    background: var(--sk-flaeche);
+    border-radius: var(--sk-radius-card);
+  }
+  .sk-verweis__text {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 0;
+    font-size: var(--sk-fs-card);
+    line-height: 1.5;
+    color: var(--sk-schrift);
+  }
+  .sk-verweis__text :global(strong) {
+    font-weight: 600;
+  }
+  .sk-verweis :global(.sk-verweis__icon) {
+    flex: none;
+    width: 32px;
+    height: 32px;
+    color: var(--sk-gruen);
+  }
+  .sk-verweis__link {
+    font-family: var(--sk-font-head);
+    font-size: var(--sk-fs-klein);
+    font-weight: 600;
+    color: var(--sk-gruen);
+    text-decoration: none;
+  }
+  .sk-verweis__link:hover {
+    color: var(--sk-gruen-hover);
+    text-decoration: underline;
+  }
+
+  @media (max-width: 640px) {
+    .sk-verweis {
+      padding: 20px;
+    }
+  }
+</style>
