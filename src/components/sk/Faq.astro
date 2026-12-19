@@ -25,7 +25,7 @@ const schema = {
     .map((f) => ({
       '@type': 'Question',
       name: f.frage,
-      acceptedAnswer: { '@type': 'Answer', text: f.antwort },
+      acceptedAnswer: { '@type': 'Answer', text: f.antwort.replace(/<[^>]+>/g, '') },
     })),
 };
 ---
@@ -48,7 +48,7 @@ const schema = {
                 {f.frage}
                 <span class="sk-faq__icon" aria-hidden="true" />
               </summary>
-              <p class="sk-faq__antwort">{f.antwort}</p>
+              <p class="sk-faq__antwort" set:html={f.antwort} />
             </details>
           ))}
         </div>
@@ -117,6 +117,9 @@ const schema = {
     font-size: 15px;
     line-height: 1.65;
     color: var(--sk-schiefer);
+  }
+  .sk-faq__antwort :global(a) {
+    color: var(--sk-gruen);
   }
 
   @media (max-width: 900px) {

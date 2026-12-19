@@ -27,7 +27,7 @@ const { schritte } = Astro.props;
         <li class="sk-ablauf__schritt">
           <p class="sk-ablauf__num">{String(i + 1).padStart(2, '0')}</p>
           <h3 class="sk-ablauf__titel">{schritt.titel}</h3>
-          <p class="sk-ablauf__text">{schritt.text}</p>
+          <p class="sk-ablauf__text" set:html={schritt.text} />
           {schritt.cta && (
             <a href={schritt.cta.href} class="sk-ablauf__cta">
               {schritt.cta.text} <span aria-hidden="true">→</span>

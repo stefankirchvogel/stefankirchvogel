@@ -18,21 +18,23 @@ import FkLogo from '~/assets/images/fk-logo.svg';
 import { getPermalink } from '~/utils/permalinks';
 
 const metadata = {
-  title: 'Stefan Kirchvogel | SEO und IT-Berater aus Köln',
+  title: 'Sichtbarkeits und Datenexperte aus Köln',
+  description:
+    'Mehr KI Sichtbarkeit und bessere Rankings bei Google, dazu saubere Daten und klare Dashboards. Lass und sprechen.',
   ignoreTitleTemplate: true,
 };
 ---
 
 <Layout metadata={metadata}>
   <Hero
-    lead="SEO Stratege, Data Nerd & KI-Experte, der die Geschäfts- und Techwelt miteinander verschmelzen lässt. Von Mensch und Maschine gesehen werden. Traffic steigern, Ihre Leads und Ihre Entscheidungen voranbringen."
+    lead="SEO Experte, Data Nerd & KI Stratege, der die Geschäfts- und Techwelt miteinander verschmelzen lässt. Von Mensch und Maschine gesehen werden: Mehr Traffic, mehr Anfragen und Entscheidungen aus Ihren Daten heraus."
     bild={portrait}
     bildAlt="Porträt von Stefan Kirchvogel"
     name="Stefan Kirchvogel"
-    rolle="Daten & KI Stratege · Köln"
+    rolle="Daten & KI-Stratege · Köln"
   >
     <span class="sk-hl">Sichtbarkeit</span> im Online Wald.<br />
-    <span class="sk-hl">SEO & Data Nerd</span> der Sie ans Ziel bringt.
+    <span class="sk-hl">SEO, KI & Data Nerd</span> der Sie scheinen lässt.
 
     <Fragment slot="actions">
       <Button href={getPermalink('/kontakt')}>Erstgespräch vereinbaren</Button>
@@ -52,7 +54,7 @@ const metadata = {
 
   <Section id="leistungen" nummer="01" label="Leistungen">
     <SectionHeader zentriert>
-      Drei Wege durch den Wald, ein Ziel: <span class="sk-hl">Klare Sicht.</span>
+      Karte, Kompass und ein Ziel: <span class="sk-hl">Klare Sicht.</span>
     </SectionHeader>
 
     <div class="sk-grid-3">
@@ -62,29 +64,27 @@ const metadata = {
         href="/seo-berater"
         bild={bildSeo}
         bildAlt="Stilistiche Darstellung von Suchergebnissen bei Google und in einer KI-Antwort mit einem Baum der die Anderen überragt"
-        einstieg={{ titel: 'Sichtbarkeits-Audit', text: 'Was sieht man heute?', preis: 'free' }}
+        einstieg={{ titel: 'Sichtbarkeits Check', text: 'Was sieht man heute?', preis: 'free' }}
       >
-        Google, ChatGPT und Co.: Wollen Sie aus dem Wald herausstechen, müssen Sie die Maschinen hegen und pflegen, auf
-        dass Ihr Unternehmen alle überragt.
+        Google, ChatGPT und Co.: Wer aus dem Wald herausragen will, muss seine Website hegen und pflegen. Das Ziel liegt über den Wipfeln.
       </ServiceCard>
 
       <ServiceCard
         titel="Data Engineering"
         karte="engineering"
         href="/data-engineering"
-        einstieg={{ titel: 'Daten-Workshop', text: 'Sie haben mehr Daten, als Sie denken', preis: 'ab 1.000 €' }}
+        einstieg={{ titel: 'Daten Workshop', text: 'Sie haben mehr Daten, als Sie denken', preis: 'ab 1.000 €' }}
       >
-        Die Excel-Akrobaten schwingen sich durch den Wald, doch das Datentier rutscht ihnen wieder und wieder durch die
-        Hände.
+        Website, Shop, CRM, Buchhaltung: Überall plätschern Daten vor sich hin. Aus vielen Bächen wird ein Fluss.
       </ServiceCard>
 
       <ServiceCard
         titel="Data Analytics & Visualisierung"
         karte="analytics"
         href="/data-analytics"
-        einstieg={{ titel: 'Dashboard-Sprint', text: 'Kleines Dashboard, große Wirkung', preis: 'ab 1.000 €' }}
+        einstieg={{ titel: 'Dashboard Sprint', text: 'Kleines Dashboard, große Wirkung', preis: 'ab 1.000 €' }}
       >
-        Die Maschine arbeitet mit Einsen und Nullen im Wimpernschlag, der Mensch aber ist ein Augentier.
+        Umsatz, Kosten, Kunden: Vor lauter Zahlen ssieht man den Wald nicht mehr. Ich baue Ihnen den Hochsitz: Dashboard, ein Blick, alles klar!
       </ServiceCard>
     </div>
   </Section>
@@ -142,9 +142,9 @@ const metadata = {
         Account Manager, kein Projektleiter, kein Junior.
       </p>
       <ul>
-        <li><b>Keine stille Post:</b> Was Sie mir erklären, muss niemand weitergeben.</li>
-        <li><b>Kurze Wege:</b> Entscheidungen in Stunden statt in Abstimmungsschleifen.</li>
-        <li><b>Sie bezahlen Arbeit an Ihrem Projekt:</b> keinen Agentur-Overhead.</li>
+        <li><b>Keine stille Post:</b> Was Sie mir erklären, geht nicht aufm Weg verloren.</li>
+        <li><b>Kurze Wege:</b> Schnelle Entscheidungen statt in Abstimmungsschleifen gefangen zu sein.</li>
+        <li><b>Sie bezahlen Arbeit an Ihrem Projekt:</b> keinen Agentur Overhead.</li>
         <li>Ich kenne Ihr Projekt auch in sechs Monaten noch im Detail.</li>
       </ul>
     </SplitRow>
@@ -179,16 +179,16 @@ const metadata = {
       schritte={[
         {
           titel: 'Erstgespräch 60 min',
-          text: 'Kostenlos und unverbindlich: Wir schauen uns an, welche Herausforderungen Sie haben, wo Sie stehen und was Ihr Ziel ist.',
+          text: '<strong>Kostenlos und unverbindlich:</strong> Wir schauen uns an, welche Herausforderungen Sie haben, wo Sie stehen und was Ihr Ziel ist.',
           cta: { text: 'Jetzt vereinbaren', href: getPermalink('/kontakt') },
         },
         {
           titel: 'Analyse & Empfehlung',
-          text: 'Ich analysiere tief woran es hapert und gebe klare Handlungsempdfehlungen.',
+          text: '<strong>Rankings, Datenquellen, Schnittstellen:</strong> Ich schaue mir an, wie bei Ihnen alles zusammenspielt und wo es klemmt. Daraus entsteht ein Fahrplan mit konkreten Maßnahmen, Aufwand und Reihenfolge.',
         },
         {
           titel: 'Umsetzen & Messen',
-          text: 'Wir setzen um, was sich lohnt – und machen die Wirkung sichtbar.',
+          text: '<strong>Website, Pipeline, Dashboard:</strong> Ich setze den Fahrplan Schritt für Schritt um, das Wichtigste zuerst. An festen Kennzahlen sehen Sie, was sich bewegt und wo wir nachlegen.',
         },
       ]}
     />
@@ -201,32 +201,32 @@ const metadata = {
         {
           frage: 'Was ist SEO, GEO und KI-Sichtbarkeit?',
           antwort:
-            'SEO (Search Engine Optimization) bringt Ihre Website mit gezielten Maßnahmen bei Google & Co. nach oben. GEO (Generative Engine Optimization) leistet das Gleiche für Chatbots wie ChatGPT, Perplexity oder die KI-Antworten bei Google: Ihr Unternehmen wird dort genannt und empfohlen, wenn jemand nach Ihren Leistungen fragt. Das Ergebnis heißt KI-Sichtbarkeit. Eine gute SEO-Basis ist die Voraussetzung, GEO macht Ihre Inhalte zusätzlich für KI-Systeme zitierfähig.',
+            'SEO bringt Ihre <strong>Website mit gezielten Maßnahmen bei Google & Co</strong>. nach oben. GEO leistet das <strong>Gleiche für Chatbots wie ChatGPT</strong>, Claude oder die KI-Antworten bei Google: Ihr Unternehmen wird dort genannt und empfohlen, wenn jemand nach Ihren Leistungen fragt. Das <strong>Ergebnis heißt KI-Sichtbarkeit</strong>. Eine gute SEO Basis ist die Voraussetzung, GEO macht Ihre Inhalte zusätzlich für KI-Systeme zitierfähig.',
         },
         {
           frage: 'Was passiert beim Data Engineering genau?',
           antwort:
-            'Jedes Unternehmen nutzt heute viele verschiedene Programme, zum Beispiel E-Mail, Buchhaltungssoftware, ERP-System oder Website. Alle speichern Daten, sind aber selten miteinander verbunden. Die Daten liegen in getrennten Silos. Data Engineering führt diese Daten automatisiert an einem zentralen Ort zusammen, bereinigt sie und macht sie auswertbar. So erhalten Sie einen vollständigen Überblick über Ihr Unternehmen und eine verlässliche Grundlage für Analysen und Dashboards.',
+            'Jedes Unternehmen nutzt heute <strong>viele verschiedene Software Produkte</strong>, wie E-Mail, Buchhaltungssoftware, ERP-System oder Website. Alle speichern Daten, sind aber <strong>selten miteinander verbunden</strong>. Die Daten liegen in getrennten Silos. <strong>Data Engineering führt diese Daten automatisiert an einem zentralen Ort zusammen</strong>, bereinigt sie und macht sie auswertbar. So erhalten Sie einen vollständigen Überblick über Ihr Unternehmen und eine <strong>verlässliche Grundlage für Analysen und Dashboards.</strong>',
         },
         {
           frage: 'Wofür brauche ich Data Analytics?',
           antwort:
-            'Mit Data Analytics treffen Sie Entscheidungen auf Basis von Fakten statt Bauchgefühl. Die Daten aus Ihren Systemen werden so aufbereitet und ausgewertet, dass Sie wichtige Geschäftsfragen schnell beantworten können: Wo stehen wir bei unseren Umsatzzielen? Welche Posten haben diesen Monat die meisten Kosten verursacht? Über welche Kanäle kommen unsere Kunden? Die Ergebnisse sehen Sie übersichtlich in Dashboards, jederzeit aktuell.',
+            'Mit Data Analytics treffen Sie <strong>Entscheidungen auf Basis von Fakten</strong> statt Bauchgefühl. Die Daten aus Ihren Systemen werden so aufbereitet und ausgewertet, dass Sie <strong>wichtige Geschäftsfragen schnell beantworten</strong> können: Wo stehen wir bei unseren Umsatzzielen? Welche Posten haben diesen Monat die meisten Kosten verursacht? Über welche Kanäle kommen unsere Kunden? Die Ergebnisse sehen Sie <strong>übersichtlich in Dashboards</strong>, jederzeit aktuell.',
         },
         {
           frage: 'Für wen ist mein Angebot gedacht?',
           antwort:
-            'Für kleine und mittelständische Unternehmen, vor allem im Raum Köln, die online besser gefunden werden oder ihre Unternehmeszahlen endlich klar sehen wollen – ohne eigene Daten- oder SEO-Abteilung.',
+            'Für <strong>Selbständige, Gewerbe oder kleine und mittelständische Unternehmen</strong>, vor allem im <strong>Raum Köln</strong>, die online besser gefunden werden oder ihre Unternehmeszahlen endlich klar sehen wollen – <strong>ohne eigene Daten- oder SEO-Abteilung.</strong>',
         },
         {
           frage: 'Warum ein Freelancer und keine Agentur?',
           antwort:
-            'Kurze Wege ohne Abstimmungsverluste. Sie sprechen direkt mit dem Experten ohne eine Key Accounter dazwischen.',
+            '<strong>Kurze Wege</strong> ohne Abstimmungsverluste: Sie sprechen <strong>direkt mit dem Experten</strong>, ohne Key Accounter dazwischen. Wer Ihr Problem versteht, löst es auch. Und für <strong>Design und Kreation</strong> habe ich mit <a href="https://farbenkollektiv.de" target="_blank" rel="noopener">farbenkollektiv</a> eine Kölner Agentur an meiner Seite.',
         },
         {
           frage: 'Wie schnell sehe ich Ergebnisse?',
           antwort:
-            'Sie starten mit einem Einstiegsformat zum Festpreis. Danach erhalten Sie ein klares Angebot für die Umsetzung – Sie entscheiden, ob und wie es weitergeht.',
+            '<strong>Erste Erkenntnisse</strong> aus der Analyse haben Sie in der Regel <strong>innerhalb von zwei Wochen</strong>. Bis sich <strong>Ergebnisse zeigen</strong>, dauert es je nach Projekt meist <strong>ab etwa zwei Monaten</strong>. Ein Dashboard hilft oft schon früher, SEO und KI Sichtbarkeit brauchen etwas mehr Geduld, weil Google und Co. Änderungen erst verarbeiten müssen. Damit Sie nicht im Dunkeln tappen, halte ich Sie unterwegs über den Stand auf dem Laufenden.',
         },
       ]}
     >
@@ -235,7 +235,7 @@ const metadata = {
   </Section>
 
   <CtaBand
-    titel="Lassen Sie uns sprechen."
+    titel="Klartext statt Buzzwords. Reden wir."
     buttonHref={getPermalink('/kontakt')}
     kontakt={[{ text: 'ich@stefankirchvogel.de', href: 'mailto:ich@stefankirchvogel.de' }, { text: '[TELEFON]' }]}
   >
