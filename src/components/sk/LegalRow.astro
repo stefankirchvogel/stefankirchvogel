@@ -1,0 +1,93 @@
+---
+interface Props {
+  titel: string;
+  /** Überschriftenebene: h3, wenn die Zeile unter einem Kapitel (h2) steht */
+  as?: 'h2' | 'h3';
+}
+
+const { titel, as: Tag = 'h2' } = Astro.props;
+---
+
+<section class="sk-recht-zeile">
+  <Tag class="sk-recht-zeile__titel">{titel}</Tag>
+  <div class="sk-recht-zeile__inhalt"><slot /></div>
+</section>
+
+<style>
+  .sk-recht-zeile {
+    display: grid;
+    grid-template-columns: 340px minmax(0, 1fr);
+    gap: 8px 48px;
+    padding-block: 28px;
+    border-top: 1px solid var(--sk-linie);
+  }
+  .sk-recht-zeile__titel {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.65;
+    letter-spacing: 0;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+  .sk-recht-zeile__inhalt {
+    max-width: 64ch;
+    font-size: var(--sk-fs-card);
+    line-height: 1.65;
+    color: var(--sk-schiefer);
+  }
+  .sk-recht-zeile__inhalt :global(:is(p, ul, address)) {
+    margin: 0;
+    font-style: normal;
+  }
+  .sk-recht-zeile__inhalt :global(* + :is(p, ul, address)) {
+    margin-top: 16px;
+  }
+  .sk-recht-zeile__inhalt :global(h4) {
+    margin: 0;
+    font-family: var(--sk-font-body);
+    font-size: inherit;
+    font-weight: 600;
+    letter-spacing: inherit;
+    color: var(--sk-schrift);
+  }
+  .sk-recht-zeile__inhalt :global(* + h4) {
+    margin-top: 28px;
+  }
+  .sk-recht-zeile__inhalt :global(h4 + p) {
+    margin-top: 4px;
+  }
+  .sk-recht-zeile__inhalt :global(ul) {
+    padding-left: 20px;
+    list-style: disc;
+  }
+  .sk-recht-zeile__inhalt :global(li + li) {
+    margin-top: 8px;
+  }
+  .sk-recht-zeile__inhalt :global(li::marker) {
+    color: var(--sk-gruen);
+  }
+  .sk-recht-zeile__inhalt :global(strong) {
+    font-weight: 600;
+    color: var(--sk-schrift);
+  }
+  .sk-recht-zeile__inhalt :global(a) {
+    color: var(--sk-gruen);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .sk-recht-zeile__inhalt :global(a:hover) {
+    color: var(--sk-gruen-hover);
+  }
+  .sk-recht-zeile__inhalt :global(a:focus-visible) {
+    outline: 2px solid var(--sk-gruen);
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+
+  @media (max-width: 900px) {
+    .sk-recht-zeile {
+      grid-template-columns: minmax(0, 1fr);
+      padding-block: 24px;
+    }
+  }
+</style>
