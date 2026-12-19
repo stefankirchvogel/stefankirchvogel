@@ -139,6 +139,12 @@ const isActive = (href?: string) => (href ? normalize(href) === currentPath : fa
     color: var(--sk-schrift);
     text-decoration: none;
   }
+  .sk-brand:hover {
+    color: var(--sk-gruen);
+  }
+  .sk-brand:hover :global(svg circle) {
+    fill: var(--sk-gruen);
+  }
   .sk-brand__name {
     font-family: var(--sk-font-head);
     font-weight: 600;
