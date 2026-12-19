@@ -15,6 +15,7 @@ import PartnerAnimation from '~/components/sk/PartnerAnimation.astro';
 import portrait from '~/assets/images/sk_home.webp';
 import bildSeo from '~/assets/images/seo_sichtbarkeit_baum.png';
 import FkLogo from '~/assets/images/fk-logo.svg';
+import { getPermalink } from '~/utils/permalinks';
 
 const metadata = {
   title: 'Stefan Kirchvogel | SEO und IT-Berater aus Köln',
@@ -34,7 +35,7 @@ const metadata = {
     <span class="sk-hl">SEO & Data Nerd</span> der Sie ans Ziel bringt.
 
     <Fragment slot="actions">
-      <Button href="#kontakt">Erstgespräch vereinbaren</Button>
+      <Button href={getPermalink('/kontakt')}>Erstgespräch vereinbaren</Button>
       <Button href="/ueber-mich" variant="secondary">Mehr über mich</Button>
     </Fragment>
 
@@ -179,7 +180,7 @@ const metadata = {
         {
           titel: 'Erstgespräch 60 min',
           text: 'Kostenlos und unverbindlich: Wir schauen uns an, welche Herausforderungen Sie haben, wo Sie stehen und was Ihr Ziel ist.',
-          cta: { text: 'Jetzt vereinbaren', href: '#kontakt' },
+          cta: { text: 'Jetzt vereinbaren', href: getPermalink('/kontakt') },
         },
         {
           titel: 'Analyse & Empfehlung',
@@ -235,7 +236,7 @@ const metadata = {
 
   <CtaBand
     titel="Lassen Sie uns sprechen."
-    buttonHref="mailto:ich@stefankirchvogel.de"
+    buttonHref={getPermalink('/kontakt')}
     kontakt={[{ text: 'ich@stefankirchvogel.de', href: 'mailto:ich@stefankirchvogel.de' }, { text: '[TELEFON]' }]}
   >
     Das Erstgespräch ist kostenlos und unverbindlich. Sie hören in der Regel innerhalb von 24 Stunden von mir.

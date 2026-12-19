@@ -12,7 +12,7 @@ export const headerData = {
     },
     { text: 'Über mich', href: getPermalink('/ueber-mich') },
   ],
-  actions: [{ text: 'Kontakt', href: getPermalink('/#kontakt') }],
+  actions: [{ text: 'Kontakt', href: getPermalink('/kontakt') }],
 };
 
 export const footerData = {

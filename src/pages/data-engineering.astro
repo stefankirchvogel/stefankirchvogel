@@ -50,7 +50,7 @@ const aussagen = [
     <span class="sk-hl">Data Engineering</span> – damit Ihre Daten endlich zusammenpassen.
 
     <Fragment slot="actions">
-      <Button href="/#kontakt" arrow>Erstgespräch vereinbaren</Button>
+      <Button href={getPermalink('/kontakt')} arrow>Erstgespräch vereinbaren</Button>
       <Button href="#pakete" variant="secondary">Pakete ansehen</Button>
     </Fragment>
 
@@ -261,7 +261,7 @@ const aussagen = [
 
   <CtaBand
     titel="Lassen Sie uns sprechen."
-    buttonHref="mailto:ich@stefankirchvogel.de"
+    buttonHref={getPermalink('/kontakt')}
     kontakt={[{ text: 'ich@stefankirchvogel.de', href: 'mailto:ich@stefankirchvogel.de' }, { text: '[TELEFON]' }]}
   >
     Das Erstgespräch ist kostenlos und unverbindlich. Sie hören in der Regel innerhalb von 24 Stunden von mir.

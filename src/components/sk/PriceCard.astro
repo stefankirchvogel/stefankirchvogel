@@ -1,5 +1,6 @@
 ---
 import Button from './Button.astro';
+import { getPermalink } from '~/utils/permalinks';
 
 interface Props {
   label: string;
@@ -24,7 +25,7 @@ const {
   leistungen,
   zusatz = [],
   buttonText,
-  buttonHref = '/#kontakt',
+  buttonHref = getPermalink('/kontakt'),
   empfohlen = false,
   dunkel = false,
 } = Astro.props;
