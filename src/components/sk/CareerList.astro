@@ -1,0 +1,103 @@
+---
+// Lebenslauf-Spalte für dunkle Flächen. Der erste Eintrag ist der aktuelle und wird hervorgehoben
+import type { ImageMetadata } from 'astro';
+import LogoSlot from '~/components/sk/LogoSlot.astro';
+
+interface Station {
+  zeit: string;
+  titel: string;
+  text: string;
+  /** Name für das Logo-Feld */
+  firma: string;
+  logo?: ImageMetadata;
+}
+
+interface Props {
+  titel: string;
+  stationen: Station[];
+}
+
+const { titel, stationen } = Astro.props;
+---
+
+<div>
+  <h3 class="sk-werdegang__kopf">{titel}</h3>
+  <ol class="sk-werdegang">
+    {
+      stationen.map((station) => (
+        <li class="sk-werdegang__station">
+          <div class="sk-werdegang__inhalt">
+            <p class="sk-werdegang__zeit">{station.zeit}</p>
+            <h4 class="sk-werdegang__titel">{station.titel}</h4>
+            <p class="sk-werdegang__text">{station.text}</p>
+          </div>
+          <LogoSlot name={station.firma} logo={station.logo} klein />
+        </li>
+      ))
+    }
+  </ol>
+</div>
+
+<style>
+  .sk-werdegang__kopf {
+    margin: 0 0 14px;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.5;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--sk-auf-kohle-akzent);
+  }
+  .sk-werdegang {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .sk-werdegang__station {
+    --zeit: var(--sk-auf-kohle-text);
+    --titel: var(--sk-kreide);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding-block: 18px;
+    border-top: 1px solid rgb(255 255 255 / 0.12);
+  }
+  .sk-werdegang__station:first-child {
+    --zeit: var(--sk-auf-kohle-akzent);
+    --titel: var(--sk-auf-kohle-akzent);
+    border-top: 2px solid var(--sk-auf-kohle-akzent);
+  }
+  .sk-werdegang__inhalt {
+    flex: 1;
+    min-width: 0;
+  }
+  .sk-werdegang__zeit {
+    margin: 0;
+    font-family: var(--sk-font-head);
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--zeit);
+  }
+  .sk-werdegang__titel {
+    margin: 6px 0;
+    font-family: var(--sk-font-head);
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: 0;
+    color: var(--titel);
+  }
+  .sk-werdegang__text {
+    margin: 0;
+    font-size: var(--sk-fs-klein);
+    line-height: 1.55;
+    color: var(--sk-auf-kohle-text);
+  }
+
+  @media (max-width: 480px) {
+    .sk-werdegang__station {
+      align-items: flex-start;
+      gap: 12px;
+    }
+  }
+</style>

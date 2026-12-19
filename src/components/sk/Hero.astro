@@ -16,17 +16,19 @@ interface Props {
   lead?: string;
   bild?: ImageMetadata;
   bildAlt?: string;
+  /** Bild links neben dem Text, auf dem Handy darüber */
+  bildLinks?: boolean;
   name?: string;
   rolle?: string;
   fakten?: Fakt[];
   faktenTitel?: string;
 }
 
-const { label, lead, bild, bildAlt = '', name, rolle, fakten, faktenTitel } = Astro.props;
+const { label, lead, bild, bildAlt = '', bildLinks = false, name, rolle, fakten, faktenTitel } = Astro.props;
 const titel = (await Astro.slots.render('default')).trim();
 ---
 
-<section class:list={['sk-hero', fakten && 'sk-hero--fakten']}>
+<section class:list={['sk-hero', fakten && 'sk-hero--fakten', bildLinks && 'sk-hero--bild-links']}>
   <div class="sk-container sk-hero__grid">
     <div>
       {label && <p class="sk-hero__label">{label}</p>}
@@ -34,6 +36,13 @@ const titel = (await Astro.slots.render('default')).trim();
         <Fragment set:html={titel} /><span class="sk-cursor" aria-hidden="true">_</span>
       </h1>
       {lead && <p class="sk-hero__lead">{lead}</p>}
+      {
+        Astro.slots.has('details') && (
+          <div class="sk-hero__details">
+            <slot name="details" />
+          </div>
+        )
+      }
       {
         Astro.slots.has('actions') && (
           <div class="sk-hero__actions">
@@ -196,6 +205,31 @@ const titel = (await Astro.slots.render('default')).trim();
     color: var(--sk-schiefer);
   }
 
+  /* ── Variante mit Bild links ── */
+  .sk-hero--bild-links .sk-hero__grid {
+    grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+  }
+  .sk-hero--bild-links .sk-hero__media {
+    order: -1;
+    justify-self: start;
+  }
+  .sk-hero--bild-links .sk-hero__badge {
+    left: auto;
+    right: -24px;
+    bottom: 32px;
+  }
+  .sk-hero--bild-links .sk-hero__title {
+    font-size: clamp(32px, 4.2vw, 50px);
+  }
+  .sk-hero--bild-links .sk-hero__lead {
+    margin-block: 24px;
+    font-weight: 500;
+    color: var(--sk-schrift);
+  }
+  .sk-hero__details {
+    margin-bottom: 32px;
+  }
+
   /* ── Variante mit Fakten ── */
   .sk-hero--fakten {
     padding-top: 48px;
@@ -278,6 +312,7 @@ const titel = (await Astro.slots.render('default')).trim();
 
   @media (max-width: 900px) {
     .sk-hero__grid,
+    .sk-hero--bild-links .sk-hero__grid,
     .sk-hero--fakten .sk-hero__grid {
       grid-template-columns: 1fr;
       gap: 48px;
@@ -287,6 +322,9 @@ const titel = (await Astro.slots.render('default')).trim();
     }
     .sk-hero__badge {
       left: 16px;
+    }
+    .sk-hero--bild-links .sk-hero__badge {
+      right: 16px;
     }
   }
 </style>

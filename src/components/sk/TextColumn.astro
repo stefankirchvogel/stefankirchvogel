@@ -10,14 +10,16 @@ interface Props {
   label?: string;
   titel?: string;
   akzent?: boolean;
+  /** Kleinere Schrift und Abstände, z. B. für vier Spalten nebeneinander */
+  kompakt?: boolean;
   tags?: (string | TagItem)[];
 }
 
-const { label, titel, akzent = false, tags = [] } = Astro.props;
+const { label, titel, akzent = false, kompakt = false, tags = [] } = Astro.props;
 const tagListe: TagItem[] = tags.map((tag) => (typeof tag === 'string' ? { text: tag } : tag));
 ---
 
-<div class:list={['sk-textspalte', { 'sk-textspalte--akzent': akzent }]}>
+<div class:list={['sk-textspalte', { 'sk-textspalte--akzent': akzent, 'sk-textspalte--kompakt': kompakt }]}>
   {label && <p class="sk-textspalte__label">{label}</p>}
   {titel && <h3 class="sk-textspalte__titel">{titel}</h3>}
   <div class="sk-textspalte__text"><slot /></div>
@@ -74,6 +76,28 @@ const tagListe: TagItem[] = tags.map((tag) => (typeof tag === 'string' ? { text:
   }
   .sk-textspalte__text :global(strong) {
     font-weight: 600;
+  }
+  .sk-textspalte--kompakt {
+    padding-top: 16px;
+  }
+  .sk-textspalte--kompakt .sk-textspalte__label,
+  .sk-textspalte--kompakt .sk-textspalte__titel {
+    margin-bottom: 6px;
+  }
+  .sk-textspalte--kompakt .sk-textspalte__titel {
+    font-size: 20px;
+    color: var(--sk-schrift);
+  }
+  .sk-textspalte--kompakt .sk-textspalte__text {
+    font-size: var(--sk-fs-klein);
+    line-height: 1.55;
+  }
+  .sk-textspalte--kompakt .sk-textspalte__text :global(p) {
+    color: inherit;
+  }
+  .sk-textspalte--kompakt .sk-textspalte__text :global(a) {
+    color: var(--sk-gruen);
+    text-decoration: underline;
   }
   .sk-textspalte__tags {
     display: flex;

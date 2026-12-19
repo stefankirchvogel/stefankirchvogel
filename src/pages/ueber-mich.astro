@@ -1,14 +1,360 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
+import Breadcrumbs from '~/components/sk/Breadcrumbs.astro';
+import Section from '~/components/sk/Section.astro';
+import SectionHeader from '~/components/sk/SectionHeader.astro';
+import Button from '~/components/sk/Button.astro';
+import Hero from '~/components/sk/Hero.astro';
+import QualificationCard from '~/components/sk/QualificationCard.astro';
+import StoryLine from '~/components/sk/StoryLine.astro';
+import CareerList from '~/components/sk/CareerList.astro';
+import AudienceCard from '~/components/sk/AudienceCard.astro';
+import TextColumn from '~/components/sk/TextColumn.astro';
+import CtaBand from '~/components/sk/CtaBand.astro';
+import portrait from '~/assets/images/stefan_kirchvogel_ueber_mich.jpg';
+import { getHomePermalink, getPermalink } from '~/utils/permalinks';
+import logoUniKoeln from '~/assets/images/logo-uni-koeln.png';
+import logoFernUniHagen from '~/assets/images/logo-fernuni-hagen.png';
+import logoTHKoeln from '~/assets/images/logo-th-koeln.png';
+import logoGoogleG from '~/assets/images/logo-google-g.png';
+import logoPG from '~/assets/images/logo-pg.png';
+import logoLoreal from '~/assets/images/logo-loreal.png';
+import logoFord from '~/assets/images/logo-ford.png';
 
 const metadata = {
-  title: 'Über mich – Dashboards & Datenvisualisierung',
+  title: 'Über mich – Berater für SEO & Daten aus Köln',
+  description:
+    'Stefan Kirchvogel: Diplom-Kaufmann, Informatiker und Data Engineer aus Köln. Berater für SEO & GEO, Data Engineering und Data Analytics für KMU in NRW.',
 };
+
+const breadcrumbs = [
+  { text: 'Start', href: getHomePermalink() },
+  { text: 'Über mich', href: getPermalink('/ueber-mich') },
+];
+
+const zahlen = [
+  { wert: '11 Jahre', text: 'bei den Ford-Werken' },
+  { wert: '100 Mio. €+', text: 'Einkaufsvolumen verantwortet' },
+  { wert: '6 Jahre', text: 'Datenprojekte im Big-Data-Team', akzent: true },
+];
 ---
 
 <Layout metadata={metadata}>
-  <section class="sk-container" style="padding-block: 64px;">
-    <h1 class="text-4xl font-bold">Über mich</h1>
-    <p class="mt-4">Inhalt folgt.</p>
-  </section>
+  <Breadcrumbs items={breadcrumbs} />
+
+  <Hero
+    label="Hallo, ich bin Stefan · Köln"
+    lead="Ich helfe kleinen und mittleren Unternehmen in Köln und ganz NRW, online gefunden zu werden und ihre Zahlen zu verstehen – mit SEO & GEO, Data Engineering und Data Analytics."
+    bild={portrait}
+    bildAlt="Porträt von Stefan Kirchvogel"
+    bildLinks
+    name="Stefan Kirchvogel"
+    rolle="Daten & KI Stratege · Köln"
+  >
+    Vom Einkäufer zum <span class="sk-hl">Data Engineer</span>. Heute Ihr Berater für <span class="sk-hl"
+      >SEO & Daten</span
+    >.
+
+    <Fragment slot="details">
+      <p class="hero-text">
+        Ich weiß, wie Kaufleute rechnen und wie Entwickler denken. Deshalb übersetze ich nicht nur zwischen beiden
+        Welten – ich setze die Lösung auch selbst um.
+      </p>
+      <dl class="zahlen">
+        {
+          zahlen.map(({ wert, text, akzent }) => (
+            <div>
+              <dt>{text}</dt>
+              <dd class:list={{ 'sk-hl': akzent }}>{wert}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </Fragment>
+
+    <Fragment slot="actions">
+      <Button href={getPermalink('/kontakt')} arrow>Erstgespräch vereinbaren</Button>
+      <Button href="#story" variant="secondary">Meine Story lesen</Button>
+    </Fragment>
+  </Hero>
+
+  <Section id="qualifikationen" nummer="01" label="Qualifikationen">
+    <SectionHeader zentriert>
+      Kaufmann <span class="sk-hl">und</span> Informatiker. Mit Brief und Siegel.
+    </SectionHeader>
+
+    <div class="vierer">
+      <QualificationCard label="Studium" titel="Diplom-Kaufmann" stelle="Universität zu Köln" logo={logoUniKoeln} />
+      <QualificationCard
+        label="Studium"
+        titel="B.Sc. Informatik"
+        stelle="FernUniversität in Hagen"
+        logo={logoFernUniHagen}
+      />
+      <QualificationCard label="Weiterbildung" titel="SEO Manager" stelle="TH Köln" logo={logoTHKoeln} />
+      <QualificationCard
+        label="Zertifikat"
+        titel="Professional ML Engineer"
+        stelle="Google Cloud"
+        logo={logoGoogleG}
+      />
+    </div>
+  </Section>
+
+  <Section id="story" nummer="02" label="Meine Story">
+    <div class="story">
+      <SectionHeader
+        lead="Drei Stationen, ein roter Faden: Ich will verstehen, was hinter den Zahlen steckt – und dafür sorgen, dass gute Unternehmen gesehen werden."
+      >
+        Eine Linie: <span class="sk-hl">Zahlen, Technik, Sichtbarkeit</span>.
+      </SectionHeader>
+
+      <StoryLine
+        stationen={[
+          {
+            label: 'Zahlen',
+            text: 'Ich komme aus der Betriebswirtschaft. Im Studium in Köln haben mich Supply Chain Management und Statistik gepackt, bei Procter & Gamble und L’Oréal habe ich Absatz und Bedarf geplant. Als strategischer Einkäufer bei Ford habe ich dann gelernt, wie Unternehmen entscheiden, einkaufen und Dienstleister bewerten.',
+          },
+          {
+            label: 'Technik',
+            text: 'Irgendwann wollte ich nicht nur mit Zahlen arbeiten, sondern verstehen, wo sie herkommen. Also bin ich ins Big-Data-Team gewechselt: sechs Jahre Datenpipelines, Dashboards und technische Projektleitung für Marketing und Vertrieb. Berufsbegleitend habe ich Informatik studiert.',
+          },
+          {
+            label: 'Sichtbarkeit',
+            text: 'Bei Ford habe ich die Fachbereiche auch intern zu SEO beraten und mich an der TH Köln zum SEO Manager weitergebildet. Heute bringe ich alles zusammen – für Unternehmen, die kein eigenes Daten- oder SEO-Team haben, aber genau diese Kompetenz brauchen.',
+          },
+        ]}
+      />
+    </div>
+  </Section>
+
+  <Section id="werdegang" variant="kohle" nummer="03" label="Werdegang">
+    <SectionHeader lead="Jeweils von heute zurück.">Stationen.</SectionHeader>
+
+    <div class="werdegang">
+      <CareerList
+        titel="Beruflich · Tätigkeiten"
+        stationen={[
+          {
+            zeit: 'seit 2026',
+            titel: 'Selbstständig · IT- & Unternehmensberatung',
+            text: 'SEO & GEO, Data Engineering, Data Analytics für kleine und mittlere Unternehmen, Köln',
+            firma: 'Selbstständig',
+          },
+          {
+            zeit: '2019–2025',
+            titel: 'Data Analyst & Engineer · Ford-Werke',
+            text: 'Technische Leitung von Marketing- und Sales-Datenprojekten: Datenpipelines, Visualisierung, interne SEO-Beratung',
+            firma: 'Ford',
+            logo: logoFord,
+          },
+          {
+            zeit: '2014–2019',
+            titel: 'Strategischer Einkäufer · Ford-Werke',
+            text: 'Einkauf von Schließsystemen für alle europäischen Produktionslinien',
+            firma: 'Ford',
+            logo: logoFord,
+          },
+          {
+            zeit: '2012–2014',
+            titel: 'Demand Planner · L’Oréal',
+            text: 'Absatz- und Bedarfsplanung',
+            firma: 'L’Oréal',
+            logo: logoLoreal,
+          },
+          {
+            zeit: '2012',
+            titel: 'Abschlussarbeit · Procter & Gamble',
+            text: 'Sales Forecasting: qualitative und quantitative Methoden kombiniert',
+            firma: 'P&G',
+            logo: logoPG,
+          },
+        ]}
+      />
+    </div>
+  </Section>
+
+  <Section id="arbeitsweise" class="nach-kohle" nummer="04" label="Wie ich arbeite">
+    <h2 class="sr-only">Wie ich arbeite</h2>
+    <p class="leitsatz">
+      „Viele Mittelständler haben gute Leute fürs Geschäft und gute Leute für die Technik. Was fehlt, ist <span
+        class="sk-hl">jemand dazwischen</span
+      >.“<span class="leitsatz__cursor" aria-hidden="true">_</span>
+    </p>
+
+    <div class="vierer">
+      <AudienceCard
+        nummer="01"
+        titel="Direkt"
+        text="Sie sprechen immer mit mir – vom Erstgespräch bis zur Übergabe. Keine Juniors, keine stille Post."
+      />
+      <AudienceCard
+        nummer="02"
+        titel="Klartext"
+        text="Technik in Ihrer Sprache. Wenn ich einen Fachbegriff brauche, erkläre ich ihn in einem Satz."
+      />
+      <AudienceCard
+        nummer="03"
+        titel="Umsetzend"
+        text="Ich plane nicht nur, ich baue auch – oder briefe Ihr Team so, dass es selbst umsetzen kann."
+      />
+      <AudienceCard
+        nummer="04"
+        titel="Ehrlich & messbar"
+        text="Keine Garantien auf Platz 1. Aber klare Zahlen, ob es wirkt – und was als Nächstes kommt."
+      />
+    </div>
+  </Section>
+
+  <Section id="arbeitsort" nummer="05" label="Wo ich arbeite">
+    <h2 class="sr-only">Wo ich arbeite</h2>
+
+    <div class="vierer vierer--weit">
+      <TextColumn kompakt label="Sitz" titel="Köln">
+        <p>Homeoffice in Köln, Termine gern bei Ihnen.</p>
+      </TextColumn>
+      <TextColumn kompakt label="Vor Ort" titel="Köln & NRW">
+        <p>Workshops und Erstgespräche persönlich in der Region.</p>
+      </TextColumn>
+      <TextColumn kompakt label="Remote" titel="Deutschlandweit">
+        <p>Alles andere läuft problemlos per Video.</p>
+      </TextColumn>
+      <TextColumn kompakt akzent label="Netzwerk" titel="farbenkollektiv">
+        <p>
+          Für Design, Kreation und Webseiten arbeite ich mit der Kölner Agentur <a href="https://farbenkollektiv.de"
+            >farbenkollektiv</a
+          > zusammen.
+        </p>
+      </TextColumn>
+    </div>
+  </Section>
+
+  <CtaBand
+    titel="Lassen Sie uns sprechen."
+    buttonHref={getPermalink('/kontakt')}
+    kontakt={[{ text: 'ich@stefankirchvogel.de', href: 'mailto:ich@stefankirchvogel.de' }, { text: '[TELEFON]' }]}
+  >
+    Das Erstgespräch ist kostenlos und unverbindlich. Sie hören in der Regel innerhalb von 24 Stunden von mir.
+  </CtaBand>
 </Layout>
+
+<style>
+  .hero-text {
+    margin: 0;
+    font-size: var(--sk-fs-body);
+    line-height: 1.65;
+    color: var(--sk-schiefer);
+  }
+  .zahlen {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 16px;
+    margin: 32px 0 0;
+    padding-top: 16px;
+    border-top: 1px solid var(--sk-linie);
+  }
+  .zahlen div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 4px;
+  }
+  .zahlen dt {
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--sk-schiefer);
+  }
+  .zahlen dd {
+    margin: 0;
+    font-family: var(--sk-font-head);
+    font-size: clamp(22px, 2.3vw, 28px);
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: var(--sk-ls-head);
+    white-space: nowrap;
+  }
+
+  .vierer {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .vierer--weit {
+    gap: 32px;
+  }
+
+  .story {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr);
+    gap: 56px;
+    align-items: start;
+  }
+
+  /* Eine Liste füllt die ganze Breite, zwei stehen nebeneinander */
+  .werdegang {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr));
+    gap: 32px 64px;
+  }
+  /* Nach der dunklen Fläche braucht der nächste Abschnitt den vollen Abstand */
+  :global(.sk-section.nach-kohle) {
+    padding-top: var(--sk-section);
+  }
+  /* … und die dunkle Fläche den vollen Abstand zum Abschnitt davor */
+  :global(#story.sk-section) {
+    padding-bottom: var(--sk-section);
+  }
+
+  .leitsatz {
+    max-width: 900px;
+    margin: 0 auto 40px;
+    font-family: var(--sk-font-head);
+    font-size: clamp(21px, 2.6vw, 30px);
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: var(--sk-ls-head);
+    text-align: center;
+    color: var(--sk-schrift);
+  }
+  .leitsatz__cursor {
+    color: var(--sk-ocker);
+    animation: leitsatz-blink 1.1s steps(1) infinite;
+  }
+  @keyframes leitsatz-blink {
+    50% {
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .leitsatz__cursor {
+      animation: none;
+    }
+  }
+
+  @media (max-width: 1180px) {
+    .vierer {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 900px) {
+    .story {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .story {
+      gap: 0;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .vierer {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 480px) {
+    .zahlen {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

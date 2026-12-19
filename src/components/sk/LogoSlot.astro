@@ -1,0 +1,57 @@
+---
+// Feld für das Logo einer Hochschule oder Firma. Ohne Bild erscheint ein Platzhalter mit dem Namen
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  name: string;
+  logo?: ImageMetadata;
+  /** Kleines Feld mit fester Größe für dunkle Flächen, sonst füllt das Logo den verfügbaren Platz */
+  klein?: boolean;
+}
+
+const { name, logo, klein = false } = Astro.props;
+const hoehe = logo && Math.min(logo.height, klein ? 112 : 320);
+---
+
+<div class:list={['sk-logofeld', { 'sk-logofeld--klein': klein, 'sk-logofeld--leer': !logo }]}>
+  {logo ? <Image src={logo} alt={`Logo ${name}`} height={hoehe} /> : <span aria-hidden="true">Logo {name}</span>}
+</div>
+
+<style>
+  .sk-logofeld {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 1.3;
+    text-align: center;
+    color: var(--sk-schiefer);
+  }
+  .sk-logofeld :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .sk-logofeld--klein {
+    width: 88px;
+    height: 56px;
+    font-size: 11px;
+  }
+  .sk-logofeld--klein :global(img) {
+    padding: 6px;
+  }
+  .sk-logofeld--klein.sk-logofeld--leer {
+    padding: 6px;
+    border: 1px dashed var(--sk-schiefer);
+    background: rgb(255 255 255 / 0.05);
+    color: var(--sk-auf-kohle-text);
+  }
+</style>
