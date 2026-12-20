@@ -18,7 +18,9 @@ import CtaBand from '~/components/sk/CtaBand.astro';
 import { getHomePermalink, getPermalink } from '~/utils/permalinks';
 
 const metadata = {
-  title: 'SEO-Berater Köln – Sichtbar bei Google & in KI-Antworten',
+  title: 'Feelancer für SEO und KI-Sichtbarkeit aus Köln',
+  description:
+    'SEO-Berater und Freelancer aus Köln: Mehr Sichtbarkeit bei Google und in KI Antworten, vom Audit bis zur Umsetzung. Erstgespräch kostenlos.',
 };
 
 const breadcrumbs = [
@@ -29,36 +31,36 @@ const breadcrumbs = [
 
 const grundlage = [
   {
-    titel: 'Sichtbarkeits Check',
-    text: 'Bestandsaufnahme: Wie sichtbar sind Sie bei Google, in Google Maps und in KI-Antworten – und wo hakt es?',
+    titel: 'Sichtbarkeits Audit',
+    text: 'Bestandsaufnahmne Ihrer Sichtbarkeit - Bei welchen Suchbegriffen findet man Sie, sind Sie auf Google Maps zu sehen und zitiert Sie die KI?',
   },
   {
     titel: 'Keyword Recherche',
-    text: 'Welche Begriffe und Fragen nutzen Ihre Kunden wirklich? Daraus entsteht die Liste, auf die wir hinarbeiten.',
+    text: 'Mit welchen Begriffen und Fragen sucht Ihre Zielgruppe wirklich? Die Antworten sind das Fundament für Inhalte, die gefunden werden',
   },
 ];
 const massnahmen = [
   {
     titel: 'Technische Optimierung',
-    text: 'Ladezeit, Mobilansicht, Indexierung, strukturierte Daten – damit Google und KI-Systeme Ihre Seite lesen können.',
+    text: 'Maschinen sehen Ihre Website anders als der Mensch: Ladezeit, Mobilansicht, Indexierung, strukturierte Daten – damit Google und KI-Systeme Ihre sie begreifen.',
   },
   {
     titel: 'OnPage Verbesserung',
-    text: 'Titel, Beschreibungen, Überschriften, interne Links und Texte bestehender Seiten gezielt auf die Suchbegriffe ausrichten.',
+    text: 'Die Suchbegriffe da platzieren wo sie zählen: Titel, Beschreibungen, Überschriften und Texten. Interne Verlinkung führen Besucher und die Suchmaschinen zu den wichtigsten Seiten.',
   },
   {
     titel: 'Content Erstellung',
-    text: 'Neue Inhalte, die Kundenfragen beantworten: Leistungsseiten, Landingpages, Ratgeber und FAQ – zitierfähig für KI.',
+    text: 'Gezielt neue Inhalte für Suchbegriffe, bei denen Sie bisher kaum sichtbar sind. So geschrieben, dass aus Suchenden Kunden werden.',
   },
   {
     titel: 'Off Page',
-    text: 'Vertrauen von außen: Google-Unternehmensprofil, Bewertungen, Branchenverzeichnisse, Erwähnungen und Verlinkungen.',
+    text: 'Vertrauen von außen: Google Unternehmensprofil richtig pflegen, Bewertungen sammeln, Einträge in Branchenverzeichnisse anlegen, Erwähnungen und Verlinkungen aufbauen.',
   },
 ];
 const nachverfolgung = [
   {
     titel: 'Monitoring & Anpassungen',
-    text: 'Rankings, Klicks, Anfragen und KI-Nennungen regelmäßig messen – und nachsteuern, wo es nicht wirkt.',
+    text: 'Regelmäßig messen, wo Sie bei Google stehen, welche Seiten geklickt werden und bei welchen Fragen die KI Sie nennt. Was wirkt, wird ausgebaut. Was nicht wirkt, wird angepasst.',
   },
 ];
 const titelVon = (schritte: { titel: string }[]) => schritte.map((schritt) => schritt.titel);
@@ -68,7 +70,7 @@ const titelVon = (schritte: { titel: string }[]) => schritte.map((schritt) => sc
   <Breadcrumbs items={breadcrumbs} />
 
   <Hero
-    lead="Ich finde heraus, wo Sie bei Google und in KI-Antworten stehen, setze die wichtigsten Hebel um – selbst oder mit Ihrem Team – und messe, ob es wirkt."
+    lead="Gerade sucht jemand genau das, was Sie anbieten. Findet er Sie oder Ihren Wettbewerb? Ich bringe Sie bei Google und in KI Antworten nach vorne und messe, was wirkt."
     faktenTitel="Spielfelder"
     fakten={[
       { label: 'SEO', wert: 'Websuche & lokal', text: 'Google, Google Maps, Local Pack' },
@@ -80,7 +82,7 @@ const titelVon = (schritte: { titel: string }[]) => schritte.map((schritt) => sc
       },
     ]}
   >
-    <span class="sk-hl">SEO- und GEO-Beratung</span> – weil Ihr Unternehmen es verdient, gesehen zu werden.
+    <span class="sk-hl">SEO- und GEO-Berater</span> – weil Ihr Unternehmen es verdient, gesehen zu werden.
 
     <Fragment slot="actions">
       <Button href={getPermalink('/kontakt')} arrow>Erstgespräch vereinbaren</Button>
@@ -93,38 +95,38 @@ const titelVon = (schritte: { titel: string }[]) => schritte.map((schritt) => sc
   <Section id="grundlagen" nummer="01" label="Grundlagen">
     <SectionHeader>
       <span class="sk-hl">Mehr Webtraffic</span> und <span class="sk-hl">passende Anfragen</span> – über Google Treffer und
-      über <span class="whitespace-nowrap">KI-Assistenten.</span>
+      <span class="whitespace-nowrap">Chatbots.</span>
     </SectionHeader>
 
     <div class="textspalten">
       <TextColumn titel="Was ist SEO?">
         <p>
-          SEO (Suchmaschinenoptimierung) sorgt dafür, dass Ihre Website bei Google für die Begriffe erscheint, nach
-          denen Ihre Kunden suchen – möglichst weit oben und mit einem Eintrag, der zum Klicken einlädt.
+          Gezielte <b>Suchmaschinenoptimierung (SEO)</b> verfolgt das Ziel, dass Ihre Website bei Google für die Begriffe weit oben erscheitn, 
+          mit denen Ihre Kunden suchen. Eine Listung in den obeersten Reihen ist ein Muss, ein text der zum Klicken einlädt die Kür.    
         </p>
         <p>
-          Dazu gehören drei Ebenen: eine technisch saubere Website, die Google schnell lesen kann; Inhalte, die echte
-          Fragen Ihrer Kunden beantworten; und Vertrauen von außen, etwa durch Erwähnungen und Verlinkungen.
+          Sorgfältige <b>SEO Maßnahmen greifen auf drei Ebenen:</b> eine <b>technisch effiziente Website</b>, die Google schnell lesen kann. <b>Inhalte</b>, die 
+          echte Fragen Ihrer Kudnen beantworten und ihrem Ziel näher bringen. Und Drittens, <b>Vertrauenssignale</b> von außen durch
+          Verlinkungen und Erwähnungen.
         </p>
         <p>
-          Für Betriebe vor Ort kommt <strong>Local SEO</strong> dazu: ein gepflegtes Google-Unternehmensprofil, Bewertungen
-          und eine starke Position in Google Maps und im Local Pack – den drei Einträgen mit Karte über den normalen Treffern.
+          Für Betriebe vor Ort kommt <b>Local SEO</b> dazu: ein gepflegtes <b>Google Unternehmensprofil</b>, Bewertungen
+          und eine starke Position in <b>Google Maps und im Local Pack</b> – den drei Einträgen mit Karte über den normalen Google Treffern.
         </p>
       </TextColumn>
 
       <TextColumn titel="Was ist GEO?" akzent>
         <p>
-          GEO (Generative Engine Optimization) sorgt dafür, dass KI-Assistenten wie ChatGPT, Claude oder die Google AI
-          Overviews Ihr Unternehmen kennen, empfehlen und als Quelle nennen. Eng verwandt ist AEO (Answer Engine
-          Optimization): die Optimierung auf direkte Antworten.
+          <b>Generative Engine Optimization (GEO)</b> sorgt spezielle dafür, dass KI-Assistenten wie ChatGPT, Claude oder die Google AI
+          Overviews Ihr Unternehmen kennen, empfehlen und als Quelle nennen.
         </p>
         <p>
-          KI-Assistenten zeigen keine Liste mit zehn Links, sondern eine Antwort mit wenigen Empfehlungen. Wer dort
-          nicht genannt wird, kommt für viele Kunden gar nicht in Frage.
+          <b>KI-Assistenten</b> zeigen nicht immer Listen Einträgen, sondern reagieren in ihren <b>Antworten mit einer handvoll Empfehlungen</b>. Wer dort
+          nicht genannt wird, verpassst schnell viele Kunden für die Sie aber in Frage kommen.
         </p>
         <p>
-          Was hilft: klare, zitierfähige Inhalte, strukturierte Daten, konsistente Angaben im Netz und gute Bewertungen.
-          Ich messe Ihre <strong>KI-Sichtbarkeit</strong> mit 20 typischen Kundenfragen – vorher und nachher.
+          <b>Passende Inhalte, strukturierte Daten, konsistente Angaben</b> im Netz und gute Bewertungen helfen um bei den richtigen Fragen zitiert zu werden.
+          Ich messe Ihre <b>KI-Sichtbarkeit</b> mit 20 typischen Kundenfragen – vorher und nachher.
         </p>
       </TextColumn>
     </div>
@@ -132,7 +134,7 @@ const titelVon = (schritte: { titel: string }[]) => schritte.map((schritt) => sc
 
   <Section id="ansatz" nummer="02" label="Mein Ansatz">
     <SectionHeader zentriert>
-      Erst verstehen, dann handeln, dann <span class="sk-hl">dranbleiben</span>.
+      Verstehen, handeln und dann <span class="sk-hl">dranbleiben</span>.
     </SectionHeader>
 
     <ProcessFlow
@@ -247,12 +249,12 @@ const titelVon = (schritte: { titel: string }[]) => schritte.map((schritt) => sc
       <AudienceCard
         icon="tabler:user"
         titel="Selbstständige"
-        text="Berater, Handwerker, Praxen: wenig Zeit, aber jeder neue Kunde zählt."
+        text="Handwerker, Praxen, Berater: wenig Zeit für Marketing, aber viel zu bieten."
       />
       <AudienceCard
         icon="tabler:building-community"
         titel="Kleine & mittlere Unternehmen"
-        text="Ohne eigene Marketing-Abteilung, aber mit klaren Zielen für den Vertrieb."
+        text="Gutes Angebot, kleines Team und ambitioniert bei der Sichtbarkeit mit Luft nach oben."
       />
       <AudienceCard
         icon="tabler:users"
@@ -282,22 +284,22 @@ const titelVon = (schritte: { titel: string }[]) => schritte.map((schritt) => sc
         {
           frage: 'Setzen Sie die Maßnahmen selbst um?',
           antwort:
-            'Ja, auf Wunsch übernehme ich die Umsetzung selbst: von der Technik über OnPage bis zum Content. Haben Sie eigene Leute für Website oder Texte, arbeite ich mit Ihrem Team zusammen und liefere priorisierte Empfehlungen.',
+            'Ja, ich packe direkt mit an, von der Technik bis zur OnPage Optimierung. Beim Content hole ich mir bei Bedarf Unterstützung von der Kölner Kreativagentur <a href="https://farbenkollektiv.de" target="_blank" rel="noopener">farbenkollektiv</a>. Und wenn Sie eigene Leute für Website oder Texte haben, arbeiten wir Hand in Hand.',
         },
         {
           frage: 'Was ist der Unterschied zwischen SEO und GEO?',
           antwort:
-            'SEO bringt Ihre Website in den Suchergebnissen von Google nach oben. GEO sorgt dafür, dass KI-Assistenten wie ChatGPT, Claude oder die Google AI Overviews Ihr Unternehmen nennen und empfehlen. Beides greift ineinander: Eine technisch saubere Website mit klaren Inhalten ist die Grundlage für beide.',
+            'SEO bringt Ihre Website in den Suchergebnissen nach oben. GEO sorgt dafür, dass KI-Assistenten wie ChatGPT, Claude oder die Google AI Overviews Ihr Unternehmen nennen und empfehlen. Beides greif eng ineinander, was der KI-Assistent nicht weißt sucht er mit Hilfe einer Suchmaschine.',
         },
         {
           frage: 'Wie schnell sehe ich Ergebnisse?',
           antwort:
-            'Erste Effekte zeigen sich meist nach etwa 8 Wochen, die volle Wirkung nach rund 6 Monaten. Wie schnell es geht, hängt von Ihrer Ausgangslage und vom Wettbewerb ab.',
+            'Erste Effekte zeichnen sich meist nach etwa 8 Wochen ab, die volle Wirkung nach rund 6 Monaten. Wie schnell es geht, hängt von Ihrer Ausgangslage und dem Wettbewerb ab.',
         },
         {
           frage: 'Können Sie Platz 1 garantieren?',
           antwort:
-            'Nein, und das kann niemand seriös versprechen. Über die Platzierungen entscheiden Google und die KI-Systeme. Ich setze die wichtigsten Hebel zuerst um und messe Rankings, Klicks, Anfragen und KI-Nennungen, damit Sie sehen, was wirkt.',
+            'Nein, und das kann niemand seriös versprechen. Über die Platzierungen entscheiden Google und die KI-Systeme. Ich setze die wichtigsten Hebel zuerst um und messe laufend Rankings, Klicks und KI-Nennungen, damit wir sehen, was wirkt.',
         },
         {
           frage: 'Arbeiten Sie auch für Agenturen?',
@@ -307,19 +309,19 @@ const titelVon = (schritte: { titel: string }[]) => schritte.map((schritt) => sc
         {
           frage: 'Geht das auch remote?',
           antwort:
-            'Ja. Audit, Umsetzung und Abstimmung funktionieren vollständig remote, Termine finden dann per Videocall statt. Im Raum Köln können wir uns auch persönlich treffen.',
+            'Ja - Audit, Umsetzung und Abstimmung funktionieren auch vollständig remote, Termine finden dann per Videocall statt. Im Raum Köln können wir uns auch persönlich treffen. Je mehr ich Ihr Geschäft verstehe desto besser kann ich meine Arbeit machen.',
         },
         {
           frage: 'Was passiert im Erstgespräch?',
           antwort:
-            'Wir schauen uns an, wo Sie stehen, welche Herausforderungen Sie haben und was Ihr Ziel ist. Danach wissen Sie, welches Paket zu Ihnen passt. Das Gespräch dauert rund 60 Minuten, ist kostenlos und unverbindlich.',
+            'Wir schauen uns an, wie es um die Sichtbarkeit ihrer Website steht, welche Herausforderungen Sie haben und was Ihr Ziel ist. Danach wissen Sie, welches Paket zu Ihnen passt. Das Gespräch dauert rund 60 Minuten, ist kostenlos und unverbindlich.',
         },
       ]}
     />
   </Section>
 
   <CtaBand
-    titel="Lassen Sie uns sprechen."
+    titel="Gesehen werden startet heute!"
     buttonHref={getPermalink('/kontakt')}
     kontakt={[{ text: 'ich@stefankirchvogel.de', href: 'mailto:ich@stefankirchvogel.de' }, { text: '[TELEFON]' }]}
   >
