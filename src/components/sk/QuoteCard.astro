@@ -2,7 +2,7 @@
 // Typische Aussage eines Kunden, z. B. für „Kommt Ihnen das bekannt vor?“
 interface Props {
   text: string;
-  /** Rahmen und Anführungszeichen in Grün, für die wichtigste Aussage */
+  /** Grüner Hintergrund mit weißer Schrift, für die wichtigste Aussage */
   akzent?: boolean;
 }
 
@@ -27,6 +27,7 @@ const { text, akzent = false } = Astro.props;
     border-radius: var(--sk-radius-card);
   }
   .sk-zitat--akzent {
+    background: var(--sk-gruen);
     border-color: var(--sk-gruen);
   }
   .sk-zitat__zeichen {
@@ -36,7 +37,7 @@ const { text, akzent = false } = Astro.props;
     color: var(--sk-ocker);
   }
   .sk-zitat--akzent .sk-zitat__zeichen {
-    color: var(--sk-gruen);
+    color: var(--sk-weiss);
   }
   .sk-zitat__text {
     margin: 0;
@@ -46,5 +47,8 @@ const { text, akzent = false } = Astro.props;
     line-height: 1.5;
     letter-spacing: var(--sk-ls-head);
     color: var(--sk-schrift);
+  }
+  .sk-zitat--akzent .sk-zitat__text {
+    color: var(--sk-weiss);
   }
 </style>
