@@ -20,6 +20,7 @@ import logoGoogleG from '~/assets/images/logo-google-g.png';
 import logoPG from '~/assets/images/logo-pg.png';
 import logoLoreal from '~/assets/images/logo-loreal.png';
 import logoFord from '~/assets/images/logo-ford.png';
+import logoSkKreide from '~/assets/images/sk-logo-kreide-512.png';
 
 const metadata = {
   title: 'Über mich – Berater für SEO & Daten aus Köln',
@@ -33,9 +34,9 @@ const breadcrumbs = [
 ];
 
 const zahlen = [
-  { wert: '11 Jahre', text: 'bei den Ford-Werken' },
-  { wert: '100 Mio. €+', text: 'Einkaufsvolumen verantwortet' },
-  { wert: '6 Jahre', text: 'Datenprojekte im Big-Data-Team', akzent: true },
+  { wert: '10+ Jahre', text: 'Erfahrung in beiden Welten' },
+  { wert: '100 Mio. €+', text: 'Budgets verantwortet' },
+  { wert: '10+', text: 'Projekte im Big Data Team', akzent: true },
 ];
 ---
 
@@ -43,22 +44,20 @@ const zahlen = [
   <Breadcrumbs items={breadcrumbs} />
 
   <Hero
-    label="Hallo, ich bin Stefan · Köln"
-    lead="Ich helfe kleinen und mittleren Unternehmen in Köln und ganz NRW, online gefunden zu werden und ihre Zahlen zu verstehen – mit SEO & GEO, Data Engineering und Data Analytics."
+    lead="Ich helfe kleinen und mittelständischen Unternehmen in Köln und ganz NRW: Mit SEO & GEO werden Sie online gefunden, mit Data Engineering und Data Analytics verstehen Sie Ihre Zahlen."
     bild={portrait}
     bildAlt="Porträt von Stefan Kirchvogel"
     bildLinks
     name="Stefan Kirchvogel"
-    rolle="Daten & KI Stratege · Köln"
+    rolle="Daten- & KI-Stratege · Köln"
   >
-    Vom Einkäufer zum <span class="sk-hl">Data Engineer</span>. Heute Ihr Berater für <span class="sk-hl"
-      >SEO & Daten</span
-    >.
+    Ich spreche mit Mensch und Maschine in <span class="sk-hl">Deutsch</span>, Englisch, <span class="sk-hl">ROI</span>,
+    SQL und <span class="sk-hl">Python</span>.
 
     <Fragment slot="details">
       <p class="hero-text">
-        Ich weiß, wie Kaufleute rechnen und wie Entwickler denken. Deshalb übersetze ich nicht nur zwischen beiden
-        Welten – ich setze die Lösung auch selbst um.
+        Ich weiß, wie Kaufleute rechnen und wie Entwickler denken. Ich übersetze zwischen beiden und setze die Lösung
+        auch gleich um.
       </p>
       <dl class="zahlen">
         {
@@ -80,7 +79,7 @@ const zahlen = [
 
   <Section id="qualifikationen" nummer="01" label="Qualifikationen">
     <SectionHeader zentriert>
-      Kaufmann <span class="sk-hl">und</span> Informatiker. Mit Brief und Siegel.
+      <span class="sk-hl">Kaufmann</span> und <span class="sk-hl">Informatiker</span> . Mit Brief und Siegel.
     </SectionHeader>
 
     <div class="vierer">
@@ -99,7 +98,7 @@ const zahlen = [
   <Section id="story" nummer="02" label="Meine Story">
     <div class="story">
       <SectionHeader
-        lead="Drei Stationen, ein roter Faden: Ich will verstehen, was hinter den Zahlen steckt – und dafür sorgen, dass gute Unternehmen gesehen werden."
+        lead="Betriebswirtschaft, Daten und Sichtbarkeit gehören für mich eng zusammen. Wer seine Zahlen klar sieht, trifft fundierte Entscheidungen."
       >
         Eine Linie: <span class="sk-hl">Zahlen, Technik, Sichtbarkeit</span>.
       </SectionHeader>
@@ -108,15 +107,15 @@ const zahlen = [
         stationen={[
           {
             label: 'Zahlen',
-            text: 'Ich komme aus der Betriebswirtschaft. Im Studium in Köln haben mich Supply Chain Management und Statistik gepackt, bei Procter & Gamble und L’Oréal habe ich Absatz und Bedarf geplant. Als strategischer Einkäufer bei Ford habe ich dann gelernt, wie Unternehmen entscheiden, einkaufen und Dienstleister bewerten.',
+            text: 'Gestartet bin ich mit BWL an der Uni Köln und einer unpopulären Schwäche für Statistik, Produktionsanalytik und Supply Chain Management. Die ersten Praxisjahre drehten sich bei den Konsumgütergrößen Procter & Gamble und L’Oréal um Absatz- und Bedarfsprognosen. Mit dem Wechsel in den Einkauf von Ford saß ich dann auf der Kundenseite, mit tiefem Einblick in Auftrags- und Investitionsentscheidungen.',
           },
           {
             label: 'Technik',
-            text: 'Irgendwann wollte ich nicht nur mit Zahlen arbeiten, sondern verstehen, wo sie herkommen. Also bin ich ins Big-Data-Team gewechselt: sechs Jahre Datenpipelines, Dashboards und technische Projektleitung für Marketing und Vertrieb. Berufsbegleitend habe ich Informatik studiert.',
+            text: 'Excel war mein tägliches Werkzeug. Aber ich war es leid, Informationen per Copy & Paste aus den Systemen zu ziehen: zu langsam, zu fehleranfällig, und für die wichtigen Fragen meiner Aufgabe blieb zu wenig Zeit. Also wechselte ich ins Big Data Team und studierte nebenbei Informatik. Seitdem weiß ich, wie viel Potenzial in Unternehmensdaten steckt und wie man es hebt: mit sauberen Datenpipelines, einem Data Warehouse, Dashboards und KI-Anwendungen.',
           },
           {
             label: 'Sichtbarkeit',
-            text: 'Bei Ford habe ich die Fachbereiche auch intern zu SEO beraten und mich an der TH Köln zum SEO Manager weitergebildet. Heute bringe ich alles zusammen – für Unternehmen, die kein eigenes Daten- oder SEO-Team haben, aber genau diese Kompetenz brauchen.',
+            text: 'Zu SEO kam ich noch bei Ford, wo ich die Fachbereiche intern beraten habe. Aus dem Interesse wurde eine Weiterbildung zum SEO Manager an der TH Köln. Heute kommt alles zusammen: der kaufmännische Blick, die Technik und das Wissen, wie man online gefunden wird. Davon profitieren vor allem Unternehmen, für die sich ein eigenes Daten- oder SEO-Team nicht lohnt.',
           },
         ]}
       />
@@ -124,17 +123,18 @@ const zahlen = [
   </Section>
 
   <Section id="werdegang" variant="kohle" nummer="03" label="Werdegang">
-    <SectionHeader lead="Jeweils von heute zurück.">Stationen.</SectionHeader>
+    <SectionHeader lead="Ein Blick in den Rückspiegel, von heute bis 2012.">Meine Stationen.</SectionHeader>
 
     <div class="werdegang">
       <CareerList
-        titel="Beruflich · Tätigkeiten"
+        titel="Stelle · Firma"
         stationen={[
           {
             zeit: 'seit 2026',
             titel: 'Selbstständig · IT- & Unternehmensberatung',
             text: 'SEO & GEO, Data Engineering, Data Analytics für kleine und mittlere Unternehmen, Köln',
             firma: 'Selbstständig',
+            logo: logoSkKreide,
           },
           {
             zeit: '2019–2025',
@@ -186,17 +186,17 @@ const zahlen = [
       <AudienceCard
         nummer="02"
         titel="Klartext"
-        text="Technik in Ihrer Sprache. Wenn ich einen Fachbegriff brauche, erkläre ich ihn in einem Satz."
+        text="Technik in einer Sprache für jeden. Wenn ich einen Fachbegriff brauche, erkläre ich ihn in einem Satz."
       />
       <AudienceCard
         nummer="03"
         titel="Umsetzend"
-        text="Ich plane nicht nur, ich baue auch – oder briefe Ihr Team so, dass es selbst umsetzen kann."
+        text="Ich übernehme die Umsetzung komplett, oder Ihr Team legt mit einem klaren Briefing selbst los."
       />
       <AudienceCard
         nummer="04"
         titel="Ehrlich & messbar"
-        text="Keine Garantien auf Platz 1. Aber klare Zahlen, ob es wirkt – und was als Nächstes kommt."
+        text="Sie sehen an klaren Zahlen, was ein Projekt bringt. Und wenn sich etwas nicht lohnt, sage ich es Ihnen."
       />
     </div>
   </Section>
@@ -206,18 +206,20 @@ const zahlen = [
 
     <div class="vierer vierer--weit">
       <TextColumn kompakt label="Sitz" titel="Köln">
-        <p>Homeoffice in Köln, Termine gern bei Ihnen.</p>
+        <p>Ich arbeite zum großen Teil remote aus dem Homeoffice in Köln.</p>
       </TextColumn>
       <TextColumn kompakt label="Vor Ort" titel="Köln & NRW">
-        <p>Workshops und Erstgespräche persönlich in der Region.</p>
+        <p>Workshops und Erstgespräche gerne persönlich in der Region.</p>
       </TextColumn>
       <TextColumn kompakt label="Remote" titel="Deutschlandweit">
-        <p>Alles andere läuft problemlos per Video.</p>
+        <p>Alles andere läuft problemlos per Video Call.</p>
       </TextColumn>
-      <TextColumn kompakt akzent label="Netzwerk" titel="farbenkollektiv">
+      <TextColumn kompakt akzent label="Netzwerk" titel="Kreativagentur">
         <p>
-          Für Design, Kreation und Webseiten arbeite ich mit der Kölner Agentur <a href="https://farbenkollektiv.de"
-            >farbenkollektiv</a
+          Für Design, Visuals und Texte arbeite ich mit der Kölner Agentur <a
+            href="https://farbenkollektiv.de"
+            target="_blank"
+            rel="noopener">farbenkollektiv</a
           > zusammen.
         </p>
       </TextColumn>

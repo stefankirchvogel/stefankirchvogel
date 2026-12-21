@@ -24,10 +24,10 @@ const { label, titel, stelle, logo } = Astro.props;
 </article>
 
 <style>
-  /* Obere Hälfte Text, untere Hälfte Logo */
+  /* Text so hoch wie nötig, Logo mit fester Höhe unten */
   .sk-quali {
     display: grid;
-    grid-template-rows: repeat(2, minmax(140px, 1fr));
+    grid-template-rows: 1fr 140px;
     gap: 20px;
     height: 100%;
     padding: 28px;

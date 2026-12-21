@@ -20,12 +20,22 @@ const { stationen } = Astro.props;
 
 <style>
   .sk-story {
+    position: relative;
     display: grid;
     gap: 36px;
     margin: 0 0 0 7px;
-    padding: 0 0 36px;
-    border-left: 2px solid var(--sk-gruen);
+    padding: 0 0 36px 2px;
     list-style: none;
+  }
+  /* Linie beginnt in der Mitte des ersten Punkts */
+  .sk-story::before {
+    content: '';
+    position: absolute;
+    top: 8px;
+    bottom: 0;
+    left: 0;
+    width: 2px;
+    background: var(--sk-gruen);
   }
   .sk-story__station {
     position: relative;
