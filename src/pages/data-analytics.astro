@@ -20,7 +20,7 @@ import { getHomePermalink, getPermalink } from '~/utils/permalinks';
 const metadata = {
   title: 'Data Analytics Beratung aus Köln',
   description:
-      'Data Analytics Beratung für KMU: KPI Dashboards, automatisierte Reportings und klare Analysen, zum Beispiel mit Qlik Sense.'
+    'Data Analytics Beratung für KMU: KPI Dashboards, automatisierte Reportings und klare Analysen, zum Beispiel mit Qlik Sense.',
 };
 
 const breadcrumbs = [
@@ -32,7 +32,7 @@ const breadcrumbs = [
 const regeln = [
   { titel: 'Erst die Frage, dann die Grafik.', text: 'Sie entscheidet, welche Zahlen gebraucht werden.' },
   { titel: 'Zeigen, was zusammengehört.', text: 'Erst Umsatz und Kosten in einem Bild geben die Antwort.' },
-  { titel: 'Grau ist Kontext, Farbe ist Aussage.', text: 'Nur das Wichtige bekommt Farbe.' },
+  { titel: 'Anklicken statt suchen.', text: 'Filiale wählen, auf einen Monat zeigen, Ergebnis sofort ablesen.' },
 ];
 ---
 
@@ -45,7 +45,7 @@ const regeln = [
     fakten={[
       { label: 'Vorher', wert: 'Zahlenfriedhof', text: 'Tabellen, die keiner liest', ocker: true },
       { label: 'Nachher', wert: 'Klare Sicht', text: 'eine Seite, eine Aussage', akzent: true },
-      { label: 'Einstieg', wert: 'ab 1.000 €', text: 'Dashboard-Sprint' },
+      { label: 'Einstieg', wert: 'ab 1.000 €', text: 'Dashboard Sprint' },
       { label: 'Erfahrung', wert: 'Marketing &amp; Sales', text: 'Analytics, Ford-Werke' },
     ]}
   >
@@ -67,31 +67,33 @@ const regeln = [
     <div class="textspalten">
       <TextColumn label="Kurz erklärt" titel="Was ist Data Analytics?">
         <p>
-          Im Kern ist Data Analytics die <strong>Auswertung Ihrer Geschäftsdaten</strong>, um Ihre Entscheidungen auf ein stabiles Faktenfundament zu stellen und Veränderungen 
-          frühzeitig zu erkennen. 
+          Im Kern ist Data Analytics die <strong>Auswertung Ihrer Geschäftsdaten</strong>, um Ihre Entscheidungen auf
+          ein stabiles Faktenfundament zu stellen und Veränderungen frühzeitig zu erkennen.
         </p>
         <p>
-          <strong>Datenvisualisierung</strong> macht die Antwort auf Unternehmensfragen sichtbar – als Dashboard, Bericht oder einzelne Grafik.
-          Ein <strong>Dashboard</strong> bündelt die wichtigsten Kennzahlen (KPIs) auf einer Seite und aktualisiert sich automatisch und regelmäßig.
+          <strong>Datenvisualisierung</strong> macht die Antwort auf Unternehmensfragen sichtbar – als Dashboard, Bericht
+          oder einzelne Grafik. Ein <strong>Dashboard</strong> bündelt die wichtigsten Kennzahlen (KPIs) auf einer Seite und
+          aktualisiert sich automatisch und regelmäßig.
         </p>
         <p>
-          Mit <strong>Prognosen</strong> oder <strong> Predictive Analytics</strong> geht es einen Schritt weiter. KI und statistische Modelle schätzen zum Beispiel,
-          wie viel Sie im nächsten Quartal verkaufen oder wann ein Artikel ausverkauft ist.
+          Mit <strong>Prognosen</strong> oder <strong> Predictive Analytics</strong> geht es einen Schritt weiter. KI und
+          statistische Modelle schätzen zum Beispiel, wie viel Sie im nächsten Quartal verkaufen oder wann ein Artikel ausverkauft
+          ist.
         </p>
       </TextColumn>
 
       <TextColumn label="Der Nutzen" titel="Was bringt ein gutes Dashboard?" akzent>
         <p>
-          Ein gutes Dashboard schafft eine <strong>zentrale Informationsgrundlage</strong> für Ihr Unternehmen.
-          Geschäftsführung, Vertrieb und Finanzen arbeiten mit denselben, aktuellen Informationen. So erkennen Sie Abweichungen früh
-          und entscheiden auf gleicher Basis.
+          Ein gutes Dashboard schafft eine <strong>zentrale Informationsgrundlage</strong> für Ihr Unternehmen. Geschäftsführung,
+          Vertrieb und Finanzen arbeiten mit denselben, aktuellen Informationen. So erkennen Sie Abweichungen früh und entscheiden
+          auf gleicher Basis.
         </p>
         <p>
-          Am Anfang steht die Frage, die Sie beantworten möchten. Daraus ergibt sich, welche Kennzahlen ins Dashboard gehören
-          und welche Darstellung dazu passt. So bleibt jede Ansicht übersichtlich und schnell verständlich.
+          Am Anfang steht die Frage, die Sie beantworten möchten. Daraus ergibt sich, welche Kennzahlen ins Dashboard
+          gehören und welche Darstellung dazu passt. So bleibt jede Ansicht übersichtlich und schnell verständlich.
         </p>
         <p>
-          <strong>Business Intelligence</strong> ist nicht nur etwas für Konzerne. Auch kleine und mittelständische Unternehmen 
+          <strong>Business Intelligence</strong> ist nicht nur etwas für Konzerne. Auch kleine und mittelständische Unternehmen
           können ihr <strong>Reporting automatisieren</strong>, Schritt für Schritt.
         </p>
       </TextColumn>
@@ -133,7 +135,7 @@ const regeln = [
         <SectionHeader
           lead="Gleiche Zahlen, andere Wirkung. Schalten Sie um und sehen Sie, was gute Datenvisualisierung ausmacht."
         >
-         Eine Frage. <span class="sk-hl">Eine klare Antwort.</span>
+          Eine Frage. <span class="sk-hl">Eine klare Antwort.</span>
         </SectionHeader>
         <ol class="regeln">
           {
@@ -166,9 +168,11 @@ const regeln = [
         ergebnis="Traffic Channel Dashboard"
         link={{ text: 'mit SEO', href: getPermalink('/seo-berater') }}
       />
-      <QuestionCard 
-        bereich="Einkauf & Lager" frage="Was ist in vier Wochen ausverkauft oder verlieren Marge?" 
-        ergebnis="Bestandsampel" />
+      <QuestionCard
+        bereich="Einkauf & Lager"
+        frage="Was ist in vier Wochen ausverkauft oder verlieren Marge?"
+        ergebnis="Bestandsampel"
+      />
       <QuestionCard
         bereich="Geschäftsführung"
         frage="Wie läuft der Monat – auf einer Seite?"
@@ -193,47 +197,47 @@ const regeln = [
   </CrossLink>
 
   <Section id="pakete" nummer="04" label="Pakete">
-    <SectionHeader zentriert lead="Paketstruktur noch in Arbeit – hier ein Vorschlag als Platzhalter.">
+    <SectionHeader zentriert lead="Welches Paket passt, klären wir im kostenlosen Erstgespräch.">
       Mit einer Frage anfangen. <span class="sk-hl">Mit Klarheit weitermachen.</span>
     </SectionHeader>
 
     <div class="pakete">
       <PriceCard
         label="Einstieg"
-        titel="Dashboard-Sprint"
+        titel="Dashboard Sprint"
         preis="ab 1.000 €"
-        hinweis="einmalig · [UMFANG]"
+        hinweis="einmalig · ca. 2 Wochen"
         leistungen={[
           'Kennzahlen gemeinsam festlegen',
           'Ein Dashboard zu einer Frage',
-          'Automatisch aktualisiert',
+          '1–2 Datenquellen',
           'Übergabe & kurze Einweisung',
         ]}
         buttonText="Sprint anfragen"
       />
       <PriceCard
         label="Paket"
-        titel="Dashboard-Paket"
-        preis="ab [PREIS] €"
+        titel="Dashboard Paket"
+        preis="ab 2.900 €"
         hinweis="einmalig · Projekt"
         leistungen={['Alles aus dem Sprint']}
-        zusatz={['Mehrere Seiten & Bereiche', 'Schulung für Ihr Team']}
+        zusatz={['Bis zu 3 Dashboard Seiten', 'Automatisierung', 'Schulung für Ihr Team']}
         buttonText="Paket anfragen"
         empfohlen
       />
       <PriceCard
         label="Paket"
-        titel="Analyse & Prognose"
-        preis="ab [PREIS] €"
+        titel="Dashboard System"
+        preis="ab 9.900 €"
         hinweis="einmalig · Projekt"
-        leistungen={['Tiefenanalyse zu einer Frage', 'Ursachen statt Symptome', 'Ergebnis mit Empfehlung']}
-        zusatz={['Prognosemodell (z. B. Absatz)']}
-        buttonText="Analyse anfragen"
+        leistungen={['Alles aus dem Paket']}
+        zusatz={['Verknüpftes Datenmodell', 'Drill-down bis ins Detail', 'Rollen & Rechte']}
+        buttonText="System anfragen"
       />
       <PriceCard
         label="Retainer"
         titel="Zahlen-Check"
-        preis="ab [PREIS] €"
+        preis="ab 690 €"
         hinweis="pro Monat"
         leistungen={[
           'Monatlicher Termin zu Ihren Zahlen',
@@ -252,13 +256,13 @@ const regeln = [
         label="Stundensatz"
         titel="Abkürzung"
         text="Für eine schnelle Auswertung, ein Review Ihres Dashboards oder eine Beratung."
-        preis="[PREIS] € / Std."
+        preis="110 € / Std."
       />
       <RateCard
         label="Tagessatz"
         titel="Tagwerk"
         text="Für einzelne Bausteine: eine neue Dashboard-Seite, eine Grafik für Ihre Präsentation."
-        preis="[PREIS] € / Tag"
+        preis="840 € / Tag"
       />
     </div>
     <p class="preis-hinweis">Alle Preise zzgl. 19 % USt.</p>
@@ -301,7 +305,7 @@ const regeln = [
         {
           frage: 'Was kostet ein Dashboard bei Ihnen?',
           antwort:
-            'Der Dashboard Sprint startet ab 1.000 €. Größere Dashboard Pakete und Analysen ab [PREIS] €, die laufende Betreuung ab [PREIS] € im Monat. Alle Preise zzgl. USt.',
+            'Der Dashboard Sprint startet ab 1.000 €. Das Dashboard Paket beginnt bei 2.900 €, das Dashboard System bei 3.900 €, die laufende Betreuung bei 690 € im Monat. Einzelne Aufgaben rechne ich nach Stundensatz (110 €) oder Tagessatz (840 €) ab. Alle Preise zzgl. USt.',
         },
         {
           frage: 'Mit welchen Werkzeugen arbeiten Sie?',
@@ -331,7 +335,7 @@ const regeln = [
         {
           frage: 'Sind auch Prognosen und KI möglich?',
           antwort:
-            '<strong>Ja, wenn die Datenbasis stimmt.</strong> Ich bringe sechs Jahre Erfahrung aus dem Big Data Umfeld mit und bin zertifizierter <strong>Google Cloud Professional Machine Learning Engineer</strong>. Damit lassen sich zum Beispiel Absatz, Nachfrage oder Liquidität vorausschauend planen. Ob sich eine Prognose für Sie lohnt, prüfen wir vorher an Ihren Daten.',
+            '<strong>Ja, wenn die Datenbasis stimmt.</strong> Ich bringe sechs Jahre Erfahrung aus dem Big Data Umfeld mit und bin zertifizierter <strong>Google Cloud Professional Machine Learning Engineer</strong>. Damit lassen sich zum Beispiel Absatz, Nachfrage oder Liquidität vorausschauend planen. Für verlässliche Prognosen sollten Ihre Daten in der Regel <strong>mindestens 24 Monate</strong> zurückreichen. Ob sich eine Prognose für Sie lohnt, prüfen wir vorher an Ihren Daten.',
         },
         {
           frage: 'Was bringt mir ein SEO Dashboard?',
