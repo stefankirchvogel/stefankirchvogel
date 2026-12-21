@@ -118,7 +118,7 @@ const titel = (await Astro.slots.render('default')).trim();
     display: grid;
     grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
     gap: 64px;
-    align-items: center;
+    align-items: top;
   }
   .sk-hero__label {
     margin: 0 0 20px;
@@ -169,6 +169,7 @@ const titel = (await Astro.slots.render('default')).trim();
 
   .sk-hero__media {
     position: relative;
+    align-self: start;
     justify-self: end;
     width: 100%;
     max-width: 420px;
