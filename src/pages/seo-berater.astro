@@ -181,7 +181,7 @@ const titelVon = (schritte: { titel: string }[]) => schritte.map((schritt) => sc
       zentriert
       lead="Jedes Paket baut auf dem vorigen auf. Welches passt, klären wir im kostenlosen Erstgespräch."
     >
-      Klein anfangen. <span class="sk-hl">Gezielt wachsen.</span>
+      Sauber anfangen. <span class="sk-hl">Gezielt wachsen.</span>
     </SectionHeader>
 
     <div class="pakete">
@@ -194,35 +194,40 @@ const titelVon = (schritte: { titel: string }[]) => schritte.map((schritt) => sc
           'Wie sichtbar bin ich?',
           'Wo hakt es?',
           'Wer sind meine Wettbewerber?',
-          'Keyword-Recherche',
-          'KI-Sichtbarkeit (20 Kundenfragen)',
+          'Keyword Recherche',
         ]}
         buttonText="Audit anfragen"
       />
       <PriceCard
         label="Paket"
         titel="Starter"
-        preis="ab [PREIS] €"
+        preis="ab 2.200 €"
         hinweis="einmalig · Projekt"
-        leistungen={['Sichtbarkeits-Audit', 'Maßnahmen-Empfehlung & Priorisierung', 'OnPage-Umsetzung']}
+        leistungen={['Sichtbarkeits Audit', 'Maßnahmen Empfehlung & Priorisierung']}
+        zusatz={['OnPage Umsetzung']}
         buttonText="Starter anfragen"
         empfohlen
       />
       <PriceCard
         label="Paket"
         titel="Grower"
-        preis="ab [PREIS] €"
+        preis="ab 3.600 €"
         hinweis="einmalig · Projekt"
-        leistungen={['Sichtbarkeits-Audit', 'Maßnahmen-Empfehlung & Priorisierung', 'OnPage-Umsetzung']}
-        zusatz={['Content-Erstellung']}
+        leistungen={['Sichtbarkeits Audit', 'Maßnahmen Empfehlung & Priorisierung', 'OnPage Umsetzung']}
+        zusatz={['Content Erstellung (z. B. Landingpage / SEO Text für bestehende Seiten)']}
         buttonText="Grower anfragen"
       />
       <PriceCard
         label="Retainer"
         titel="Oben bleiben"
-        preis="ab [PREIS] €"
+        preis="ab 690 €"
         hinweis="pro Monat"
-        leistungen={['Laufende Betreuung', 'Monatlicher Check-in-Call', 'Monitoring & Anpassungen', 'Flexibel kündbar']}
+        leistungen={[
+          'Laufende Betreuung',
+          'Monatlicher Check-in-Call',
+          'Monitoring & Anpassungen',
+          'Monatlich kündbar, Start nach einem Paket',
+        ]}
         buttonText="Betreuung anfragen"
         dunkel
       />
@@ -234,13 +239,13 @@ const titelVon = (schritte: { titel: string }[]) => schritte.map((schritt) => sc
         label="Stundensatz"
         titel="Abkürzung"
         text="Für kleine Aufgaben, einzelne Termine und Beratungen."
-        preis="[PREIS] € / Std."
+        preis="110 € / Std."
       />
       <RateCard
         label="Tagessatz"
         titel="Tagwerk"
-        text="Für einzelne Inhaltspakete: Landingpages, SEO-Texte, Blogartikel."
-        preis="[PREIS] € / Tag"
+        text="Für einzelne Inhaltspakete: Landingpages, SEO Texte, Blogartikel."
+        preis="840 € / Tag"
       />
     </div>
     <p class="preis-hinweis">Alle Preise zzgl. 19 % USt.</p>
@@ -283,7 +288,7 @@ const titelVon = (schritte: { titel: string }[]) => schritte.map((schritt) => sc
         {
           frage: 'Was kostet SEO bei Ihnen?',
           antwort:
-            'Das Sichtbarkeits Audit startet ab 800 €. Starter und Grower ab [PREIS] €, die laufende Betreuung ab [PREIS] € im Monat. Kleinere Aufgaben rechne ich nach Stunden- oder Tagessatz ab. Alle Preise zzgl. USt.',
+            'Das Sichtbarkeits Audit startet ab 800 €. Der Starter beginnt bei 2.200 €, der Grower bei 3.600 €, die laufende Betreuung bei 690 € im Monat. Kleinere Aufgaben rechne ich nach Stundensatz (110 €) oder Tagessatz (840 €) ab. Alle Preise zzgl. USt.',
         },
         {
           frage: 'Setzen Sie die Maßnahmen selbst um?',

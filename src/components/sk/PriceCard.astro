@@ -30,7 +30,7 @@ const {
   dunkel = false,
 } = Astro.props;
 
-const buttonVariant = empfohlen ? 'primary' : dunkel ? 'white' : 'accent';
+const buttonVariant = empfohlen || dunkel ? 'white' : 'primary';
 ---
 
 <article class:list={['sk-preis', { 'sk-preis--empfohlen': empfohlen, 'sk-preis--dunkel': dunkel }]}>
@@ -46,51 +46,46 @@ const buttonVariant = empfohlen ? 'primary' : dunkel ? 'white' : 'accent';
   </ul>
 
   <div class="sk-preis__aktion">
-    <Button href={buttonHref} variant={buttonVariant} arrow={empfohlen}>{buttonText}</Button>
+    <Button href={buttonHref} variant={buttonVariant} arrow={!dunkel}>{buttonText}</Button>
   </div>
 </article>
 
 <style>
   .sk-preis {
+    --preis-akzent: var(--sk-gruen);
+    --preis-label: var(--sk-ocker);
     position: relative;
     display: flex;
     flex-direction: column;
     height: 100%;
-    padding: 28px;
+    padding: 27px;
     background: var(--sk-weiss);
-    border: 1px solid var(--sk-linie);
+    border: 2px solid var(--sk-gruen);
     border-radius: var(--sk-radius-card);
     transition:
       transform 0.25s ease,
       box-shadow 0.25s ease;
   }
-  /* Gleiche Bewegung wie bei ServiceCard */
+  /* Gleiche Bewegung wie bei ServiceCard, Schatten nur beim Hover */
   .sk-preis:hover {
     transform: translateY(-6px);
+    box-shadow: 0 8px 24px color-mix(in srgb, var(--sk-gruen) 20%, transparent);
   }
-  /* Die empfohlene Karte hat ihren Schatten schon im Ruhezustand */
-  .sk-preis:not(.sk-preis--empfohlen):hover {
-    box-shadow: 0 16px 40px rgb(31 111 92 / 0.18);
-  }
+  /* Farben umdeuten, damit der Inhalt auf Grün lesbar ist */
   .sk-preis--empfohlen {
-    border-color: var(--sk-gruen);
-    /* Zweiter Pixel Rand, ohne den Inhalt zu verschieben */
-    box-shadow:
-      inset 0 0 0 1px var(--sk-gruen),
-      0 16px 40px rgb(31 111 92 / 0.18);
-  }
-  /* Liegt der Hover auf einer Nachbarkarte, gibt die empfohlene ihren Schatten ab */
-  :global(:has(> .sk-preis:hover)) > .sk-preis--empfohlen:not(:hover) {
-    box-shadow:
-      inset 0 0 0 1px var(--sk-gruen),
-      0 16px 40px rgb(31 111 92 / 0);
+    --preis-akzent: var(--sk-kreide);
+    --sk-schrift: var(--sk-kreide);
+    --sk-schiefer: var(--sk-auf-gruen-text);
+    --preis-label: var(--sk-auf-gruen-text);
+    --sk-linie: rgb(255 255 255 / 0.25);
+    background: var(--sk-gruen);
   }
   /* Farben umdeuten, damit der Inhalt auf Kohle lesbar ist */
   .sk-preis--dunkel {
     --sk-schrift: var(--sk-kreide);
     --sk-schiefer: var(--sk-auf-kohle-text);
-    --sk-gruen: var(--sk-auf-kohle-akzent);
-    --sk-ocker: var(--sk-auf-kohle-akzent);
+    --preis-akzent: var(--sk-auf-kohle-akzent);
+    --preis-label: var(--sk-auf-kohle-akzent);
     --sk-linie: rgb(255 255 255 / 0.12);
     background: var(--sk-kohle);
     border-color: var(--sk-kohle);
@@ -106,13 +101,13 @@ const buttonVariant = empfohlen ? 'primary' : dunkel ? 'white' : 'accent';
     right: 28px;
     padding: 5px 10px;
     border-radius: var(--sk-radius-pill);
-    background: var(--sk-gruen);
+    background: var(--sk-kreide);
     font-family: var(--sk-font-head);
     font-size: 11px;
     font-weight: 500;
     line-height: 1.3;
     text-transform: uppercase;
-    color: var(--sk-kreide);
+    color: var(--sk-gruen);
   }
   .sk-preis__label {
     font-family: var(--sk-font-head);
@@ -120,7 +115,7 @@ const buttonVariant = empfohlen ? 'primary' : dunkel ? 'white' : 'accent';
     line-height: 1.4;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: var(--sk-ocker);
+    color: var(--preis-label);
   }
   .sk-preis .sk-preis__titel {
     margin-top: 6px;
@@ -135,7 +130,7 @@ const buttonVariant = empfohlen ? 'primary' : dunkel ? 'white' : 'accent';
     font-weight: 600;
     line-height: 1.3;
     letter-spacing: var(--sk-ls-head);
-    color: var(--sk-gruen);
+    color: var(--preis-akzent);
   }
   .sk-preis .sk-preis__hinweis {
     margin-top: 4px;
@@ -163,7 +158,7 @@ const buttonVariant = empfohlen ? 'primary' : dunkel ? 'white' : 'accent';
     content: '✓' / '';
     position: absolute;
     left: 0;
-    color: var(--sk-gruen);
+    color: var(--preis-akzent);
   }
   .sk-preis__liste .sk-preis__zusatz {
     font-weight: 600;
