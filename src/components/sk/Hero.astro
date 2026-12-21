@@ -14,6 +14,7 @@ interface Fakt {
 interface Props {
   label?: string;
   lead?: string;
+  /** Zusammen mit `fakten` erscheint das Bild als rundes Porträt über den Fakten */
   bild?: ImageMetadata;
   bildAlt?: string;
   /** Bild links neben dem Text, auf dem Handy darüber */
@@ -60,7 +61,7 @@ const titel = (await Astro.slots.render('default')).trim();
     </div>
 
     {
-      bild && (
+      bild && !fakten && (
         <figure class="sk-hero__media">
           <Image
             src={bild}
@@ -83,6 +84,18 @@ const titel = (await Astro.slots.render('default')).trim();
     {
       fakten && (
         <div>
+          {bild && (
+            <div class="sk-hero__rund">
+              <Image
+                src={bild}
+                alt={bildAlt}
+                widths={[190, 380, 570]}
+                sizes="190px"
+                loading="eager"
+                fetchpriority="high"
+              />
+            </div>
+          )}
           {faktenTitel && <p class="sk-hero__fakten-titel">{faktenTitel}</p>}
           <dl class="sk-hero__fakten">
             {fakten.map((fakt) => (
@@ -244,6 +257,20 @@ const titel = (await Astro.slots.render('default')).trim();
   }
   .sk-hero--fakten .sk-hero__lead {
     max-width: 640px;
+  }
+  .sk-hero__rund {
+    width: 190px;
+    aspect-ratio: 1;
+    margin: 0 auto 12px;
+    overflow: hidden;
+    border: 3px solid var(--sk-gruen);
+    border-radius: 50%;
+  }
+  .sk-hero__rund :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
   .sk-hero__fakten {
     display: grid;

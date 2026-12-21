@@ -15,6 +15,7 @@ import RateCard from '~/components/sk/RateCard.astro';
 import AudienceCard from '~/components/sk/AudienceCard.astro';
 import Faq from '~/components/sk/Faq.astro';
 import CtaBand from '~/components/sk/CtaBand.astro';
+import portrait from '~/assets/images/seo-berater.webp';
 import { getHomePermalink, getPermalink } from '~/utils/permalinks';
 
 const metadata = {
@@ -72,6 +73,8 @@ const titelVon = (schritte: { titel: string }[]) => schritte.map((schritt) => sc
   <Hero
     label="SEO · GEO · Suchmaschinenoptimierung · KI-Sichtbarkeit"
     lead="Gerade sucht jemand genau das, was Sie anbieten. Findet er Sie oder Ihren Wettbewerb? Ich bringe Sie bei Google und in KI Antworten nach vorne und messe, was wirkt."
+    bild={portrait}
+    bildAlt="Stefan Kirchvogel, SEO- und GEO-Berater aus Köln"
     faktenTitel="Spielfelder"
     fakten={[
       { label: 'SEO', wert: 'Websuche & lokal', text: 'Google, Google Maps, Local Pack' },
