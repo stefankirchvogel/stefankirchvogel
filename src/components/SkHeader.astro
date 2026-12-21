@@ -179,15 +179,19 @@ const isActive = (href?: string) => (href ? normalize(href) === currentPath : fa
     border: 0;
     cursor: pointer;
     font-family: var(--sk-font-body);
-    font-size: 13px;
+    font-size: 15px;
+    white-space: nowrap;
     text-transform: uppercase;
     letter-spacing: 0.06em;
     color: var(--sk-schiefer);
     text-decoration: none;
   }
-  .sk-nav__link:hover,
-  .sk-nav__link[aria-current='page'] {
+  .sk-nav__link:hover {
     color: var(--sk-schrift);
+  }
+  .sk-nav__link[aria-current='page'] {
+    font-weight: 600;
+    color: var(--sk-gruen);
   }
   .sk-chevron {
     transition: transform 0.15s;
@@ -269,10 +273,11 @@ const isActive = (href?: string) => (href ? normalize(href) === currentPath : fa
     display: none;
   }
 
-  @media (max-width: 900px) {
+  @media (max-width: 1000px) {
     .sk-header__inner {
       flex-wrap: wrap;
-      padding: 12px;
+      /* 20px + 44px Logo + 20px = 84px: Logo bleibt beim Öffnen des Menüs stehen */
+      padding: 20px 12px;
     }
     .sk-burger {
       display: inline-flex;
@@ -325,7 +330,7 @@ const isActive = (href?: string) => (href ? normalize(href) === currentPath : fa
     .sk-nav__link {
       width: 100%;
       justify-content: space-between;
-      font-size: 14px;
+      font-size: 16px;
       border-bottom: 1px solid var(--sk-linie);
     }
     .sk-sub {

@@ -2,14 +2,10 @@ import { getPermalink } from './utils/permalinks';
 
 export const headerData = {
   links: [
-    {
-      text: 'Leistungen',
-      links: [
-        { text: 'SEO Berater', href: getPermalink('/seo-berater') },
-        { text: 'Data Engineering', href: getPermalink('/data-engineering') },
-        { text: 'Data Analytics', href: getPermalink('/data-analytics') },
-      ],
-    },
+    // Ein Eintrag mit `links: [{ text, href }]` statt `href` wird im Header zum Ausklappmenü.
+    { text: 'Sichtbarkeit', href: getPermalink('/seo-berater') },
+    { text: 'Data Engineering', href: getPermalink('/data-engineering') },
+    { text: 'Data Analytics', href: getPermalink('/data-analytics') },
     { text: 'Über mich', href: getPermalink('/ueber-mich') },
   ],
   actions: [{ text: 'Kontakt', href: getPermalink('/kontakt') }],
