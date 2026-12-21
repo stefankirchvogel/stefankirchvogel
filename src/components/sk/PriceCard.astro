@@ -97,7 +97,7 @@ const buttonVariant = empfohlen || dunkel ? 'white' : 'primary';
   }
   .sk-preis .sk-preis__badge {
     position: absolute;
-    top: 28px;
+    top: 20px;
     right: 28px;
     padding: 5px 10px;
     border-radius: var(--sk-radius-pill);
@@ -170,6 +170,10 @@ const buttonVariant = empfohlen || dunkel ? 'white' : 'primary';
   .sk-preis__aktion {
     display: grid;
     margin-top: auto;
+  }
+  /* Button füllt die Karte, wenig Innenabstand lässt auch lange Texte mit Pfeil hinein */
+  .sk-preis__aktion :global(.sk-btn) {
+    padding: 0 8px;
   }
 
   /* Vier schmale Karten nebeneinander: Titel belegt immer zwei Zeilen,
