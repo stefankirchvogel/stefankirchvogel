@@ -15,6 +15,7 @@ import RateCard from '~/components/sk/RateCard.astro';
 import AudienceCard from '~/components/sk/AudienceCard.astro';
 import Faq from '~/components/sk/Faq.astro';
 import CtaBand from '~/components/sk/CtaBand.astro';
+import portrait from '~/assets/images/sk-data-analyst-hero.webp';
 import { getHomePermalink, getPermalink } from '~/utils/permalinks';
 
 const metadata = {
@@ -42,11 +43,12 @@ const regeln = [
   <Hero
     label="Data Analytics · Datenvisualisierung · Business Intelligence"
     lead="Sie tragen die Verantwortung. Dann sollten Sie auch die Zahlen kennen: Ich baue KPI Dashboards, die Klartext reden. Entscheiden müssen Sie dann nur noch selbst."
+    bild={portrait}
+    bildKarte
+    bildAlt="Stefan Kirchvogel, Data Analytics Berater aus Köln"
     fakten={[
-      { label: 'Vorher', wert: 'Zahlenfriedhof', text: 'Tabellen, die keiner liest', ocker: true },
-      { label: 'Nachher', wert: 'Klare Sicht', text: 'eine Seite, eine Aussage', akzent: true },
-      { label: 'Einstieg', wert: 'ab 1.000 €', text: 'Dashboard Sprint' },
-      { label: 'Erfahrung', wert: 'Marketing &amp; Sales', text: 'Analytics, Ford-Werke' },
+      { label: 'Vorher', wert: 'Zahlen Chaos', text: 'Tabellen, die nicht zusammenpassen', ocker: true },
+      { label: 'Nachher', wert: 'Klare Sicht', text: 'ein Dashboard, eine Aussage', akzent: true },
     ]}
   >
     <span class="sk-hl">Data Analytics Beratung</span> macht aus Zahlen Entscheidungen
@@ -176,7 +178,7 @@ const regeln = [
       <QuestionCard
         bereich="Geschäftsführung"
         frage="Wie läuft der Monat – auf einer Seite?"
-        ergebnis="Wochen-Cockpit"
+        ergebnis="Cockpit Geschäftsführung"
       />
       <QuestionCard
         bereich="Finanzen"
@@ -227,7 +229,7 @@ const regeln = [
       />
       <PriceCard
         label="Paket"
-        titel="Dashboard System"
+        titel="Analytics System"
         preis="ab 9.900 €"
         hinweis="einmalig · Projekt"
         leistungen={['Alles aus dem Paket']}

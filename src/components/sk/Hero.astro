@@ -17,6 +17,8 @@ interface Props {
   /** Zusammen mit `fakten` erscheint das Bild als rundes Porträt über den Fakten */
   bild?: ImageMetadata;
   bildAlt?: string;
+  /** Mit `fakten`: Bildkarte in Spaltenbreite und unbeschnitten statt rundem Porträt */
+  bildKarte?: boolean;
   /** Bild links neben dem Text, auf dem Handy darüber */
   bildLinks?: boolean;
   name?: string;
@@ -25,11 +27,29 @@ interface Props {
   faktenTitel?: string;
 }
 
-const { label, lead, bild, bildAlt = '', bildLinks = false, name, rolle, fakten, faktenTitel } = Astro.props;
+const {
+  label,
+  lead,
+  bild,
+  bildAlt = '',
+  bildKarte = false,
+  bildLinks = false,
+  name,
+  rolle,
+  fakten,
+  faktenTitel,
+} = Astro.props;
 const titel = (await Astro.slots.render('default')).trim();
 ---
 
-<section class:list={['sk-hero', fakten && 'sk-hero--fakten', bildLinks && 'sk-hero--bild-links']}>
+<section
+  class:list={[
+    'sk-hero',
+    fakten && 'sk-hero--fakten',
+    fakten && bildKarte && 'sk-hero--karte',
+    bildLinks && 'sk-hero--bild-links',
+  ]}
+>
   <div class="sk-container sk-hero__grid">
     <div>
       {label && <p class="sk-hero__label">{label}</p>}
@@ -85,12 +105,12 @@ const titel = (await Astro.slots.render('default')).trim();
       fakten && (
         <div>
           {bild && (
-            <div class="sk-hero__rund">
+            <div class={bildKarte ? 'sk-hero__karte' : 'sk-hero__rund'}>
               <Image
                 src={bild}
                 alt={bildAlt}
-                widths={[190, 380, 570]}
-                sizes="190px"
+                widths={bildKarte ? [340, 420, 680, 840, 1020] : [190, 380, 570]}
+                sizes={bildKarte ? '(max-width: 900px) 90vw, 340px' : '190px'}
                 loading="eager"
                 fetchpriority="high"
               />
@@ -252,6 +272,9 @@ const titel = (await Astro.slots.render('default')).trim();
     grid-template-columns: minmax(0, 1fr) 340px;
     align-items: end;
   }
+  .sk-hero--karte .sk-hero__grid {
+    align-items: start;
+  }
   .sk-hero--fakten .sk-hero__title {
     font-size: clamp(34px, 4.6vw, 52px);
   }
@@ -271,6 +294,17 @@ const titel = (await Astro.slots.render('default')).trim();
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+  .sk-hero__karte {
+    max-width: 420px;
+    margin-bottom: 24px;
+    overflow: hidden;
+    border-radius: 20px;
+  }
+  .sk-hero__karte :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
   }
   .sk-hero__fakten {
     display: grid;

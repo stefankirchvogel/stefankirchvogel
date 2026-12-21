@@ -13,6 +13,7 @@ import RateCard from '~/components/sk/RateCard.astro';
 import AudienceCard from '~/components/sk/AudienceCard.astro';
 import Faq from '~/components/sk/Faq.astro';
 import CtaBand from '~/components/sk/CtaBand.astro';
+import portrait from '~/assets/images/sk-data-engineer-hero.jpg';
 import { getHomePermalink, getPermalink } from '~/utils/permalinks';
 
 const metadata = {
@@ -42,11 +43,12 @@ const aussagen = [
   <Hero
     label="Data Engineering · Datenstrategie · Datenintegration · Data Pipeline"
     lead="Von der Datenstrategie bis zur fertigen Data Pipeline: Ich verbinde Ihre Systeme zu einer verlässlichen Datenbasis für Berichte, Dashboards und KI. Alle Geschäftszahlen automatisiert an einem Ort."
+    bild={portrait}
+    bildKarte
+    bildAlt="Stefan Kirchvogel, Data Engineering Berater aus Köln"
     fakten={[
       { label: 'Vorher', wert: 'Datensilos', text: 'Excel, Exporte, Handarbeit', ocker: true },
-      { label: 'Nachher', wert: 'Eine Datenbasis', text: 'automatisch, geprüft, aktuell', akzent: true },
-      { label: 'Einstieg', wert: 'ab 1.000 €', text: 'Daten Workshop' },
-      { label: 'Erfahrung', wert: '6 Jahre Big Data', text: 'Team der Ford-Werke' },
+      { label: 'Nachher', wert: 'Data Warehouse', text: 'automatisch, geprüft, aktuell', akzent: true },
     ]}
   >
     <span class="sk-hl">Data Engineering Beratung</span> verwandelt Datensilos in Antworten.
