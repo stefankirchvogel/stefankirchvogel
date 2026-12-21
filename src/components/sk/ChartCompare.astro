@@ -1,102 +1,299 @@
 ---
-// Dieselben Zahlen zweimal: als bunte Torte (Vorher) und als sortierte Balken mit Aussage (Nachher).
-// Ein Umschalter wechselt die Ansicht, ohne Script ist „Nachher“ zu sehen.
-interface Anteil {
+// Dieselbe Frage, dieselben Zahlen, zweimal gezeigt: als zwei getrennte Excel-Diagramme (Vorher)
+// und als ein Dashboard, in dem Umsatz und Kosten übereinanderliegen (Nachher).
+// Mit Script startet die Ansicht auf „Vorher“, ohne Script ist „Nachher“ zu sehen.
+interface Filiale {
   name: string;
-  prozent: number;
-  /** Farbe des Tortenstücks in der Vorher-Ansicht */
-  farbe: string;
+  datei: string;
+  umsatz: number[];
+  kosten: number[];
+  antwort: string;
 }
 
 interface Props {
-  anteile: Anteil[];
-  /** Überschrift der Vorher-Ansicht, typisch für Standarddiagramme */
-  vorherTitel: string;
-  /** Unterzeile der Nachher-Ansicht */
+  frage: string;
+  monate: string[];
+  filialen: Filiale[];
   quelle: string;
 }
 
-const { anteile, vorherTitel, quelle } = Astro.props;
-const groesster = Math.max(...anteile.map((a) => a.prozent));
-const summe = anteile.reduce((s, a) => s + a.prozent, 0);
+const { frage, monate, filialen, quelle } = Astro.props;
+const letzter = monate.length - 1;
 
-// Tortenstücke im SVG (Mitte 110/110, Radius 100), beginnend oben im Uhrzeigersinn
-const R = 100;
-const punkt = (winkel: number, r = R) => {
-  const rad = (winkel - 90) * (Math.PI / 180);
-  return { x: 110 + r * Math.cos(rad), y: 110 + r * Math.sin(rad) };
-};
-let start = 0;
-const stuecke = anteile.map((a) => {
-  const winkel = (a.prozent / summe) * 360;
-  const von = punkt(start);
-  const bis = punkt(start + winkel);
-  const mitte = punkt(start + winkel / 2, R * 0.6);
-  start += winkel;
+const mitVorzeichen = (n: number) => `${n < 0 ? '−' : '+'}${Math.abs(n)}`;
+const prozent = (n: number) => `${mitVorzeichen(Math.round(n * 100))} %`;
+const wachstum = (werte: number[]) => prozent(werte[letzter] / werte[0] - 1);
+
+// ── Vorher: Säulendiagramme, Achse 0 bis 250 ──
+const SAEULE = { links: 34, oben: 10, breite: 256, hoehe: 150, max: 250 };
+const schritt = SAEULE.breite / monate.length;
+const excel = (f: Filiale) => [
+  { titel: 'Umsatz', werte: f.umsatz, farbe: '#4472C4' },
+  { titel: 'Kosten', werte: f.kosten, farbe: '#ED7D31' },
+];
+const saeuleY = (wert: number) => SAEULE.oben + SAEULE.hoehe * (1 - wert / SAEULE.max);
+
+const PLOT = { links: 44, rechts: 588, oben: 14, unten: 234 };
+const alle = filialen.flatMap((f) => [...f.umsatz, ...f.kosten]);
+const min = Math.floor(Math.min(...alle) / 50) * 50 - 10;
+const max = Math.ceil(Math.max(...alle) / 50) * 50;
+const striche = Array.from({ length: Math.floor(max / 50) + 1 }, (_, i) => i * 50).filter((w) => w >= min);
+const x = (i: number) => PLOT.links + ((PLOT.rechts - PLOT.links) * i) / letzter;
+const y = (wert: number) => PLOT.unten - ((PLOT.unten - PLOT.oben) * (wert - min)) / (max - min);
+const p = (i: number, wert: number) => `${x(i).toFixed(1)},${y(wert).toFixed(1)}`;
+const linie = (werte: number[]) => werte.map((w, i) => p(i, w)).join(' ');
+
+const band = (PLOT.rechts - PLOT.links) / letzter;
+
+const ansichten = filialen.map(({ name, umsatz, kosten, antwort }) => {
+  const ergebnis = umsatz.map((u, i) => u - kosten[i]);
+  const marge = ergebnis[letzter] / umsatz[letzter];
+
+  const kipp = ergebnis.findIndex((e, i) => i > 0 && e < 0 !== ergebnis[i - 1] < 0);
+  const anteil = kipp > 0 ? ergebnis[kipp - 1] / (ergebnis[kipp - 1] - ergebnis[kipp]) : 0;
+  const schnitt =
+    kipp > 0
+      ? { x: x(kipp - 1 + anteil), y: y(umsatz[kipp - 1] + (umsatz[kipp] - umsatz[kipp - 1]) * anteil) }
+      : undefined;
+  const spitze = schnitt ? [`${schnitt.x.toFixed(1)},${schnitt.y.toFixed(1)}`] : [];
+
+  const punkte = (werte: number[], von: number, bis: number) => werte.slice(von, bis).map((w, i) => p(von + i, w));
+  const ende = kipp > 0 ? kipp : monate.length;
+  const flaechen = [
+    {
+      verlust: ergebnis[0] < 0,
+      punkte: [...punkte(umsatz, 0, ende), ...spitze, ...punkte(kosten, 0, ende).reverse()].join(' '),
+    },
+  ];
+  if (kipp > 0) {
+    flaechen.push({
+      verlust: ergebnis[letzter] < 0,
+      punkte: [
+        ...spitze,
+        ...punkte(umsatz, kipp, monate.length),
+        ...punkte(kosten, kipp, monate.length).reverse(),
+      ].join(' '),
+    });
+  }
+
+  const groesster = ergebnis.indexOf(Math.max(...ergebnis));
+  const namenBei = Math.min(Math.max(groesster, 1), letzter - 1);
+  const verlustBei = ergebnis[0] < 0 ? 0 : ergebnis[letzter] < 0 ? letzter : undefined;
+
+  const kennzahlen = [
+    { label: 'Umsatz seit Januar', wert: wachstum(umsatz) },
+    { label: 'Kosten seit Januar', wert: wachstum(kosten) },
+    { label: 'Marge Dezember', wert: prozent(marge), verlust: marge < 0 },
+  ];
+
   return {
-    ...a,
-    pfad: `M110,110 L${von.x.toFixed(1)},${von.y.toFixed(1)} A${R},${R} 0 ${winkel > 180 ? 1 : 0} 1 ${bis.x.toFixed(1)},${bis.y.toFixed(1)} Z`,
-    text: mitte,
+    name,
+    umsatz,
+    kosten,
+    antwort,
+    ergebnis,
+    schnitt,
+    flaechen,
+    namenBei,
+    verlustBei,
+    kennzahlen,
+    verlust: marge < 0,
   };
 });
 ---
 
 <div class="sk-vergleich" data-ansicht="nachher">
-  <div class="sk-vergleich__schalter" role="group" aria-label="Ansicht wählen">
-    <button type="button" data-wahl="vorher" aria-pressed="false">Vorher</button>
-    <button type="button" data-wahl="nachher" aria-pressed="true">Nachher</button>
+  <div class="sk-vergleich__kopf">
+    <p class="sk-vergleich__frage"><span>Die Frage</span>{frage}</p>
+    <div class="sk-vergleich__schalter" role="group" aria-label="Ansicht wählen">
+      <button type="button" data-wahl="vorher" aria-pressed="false">Vorher</button>
+      <button type="button" data-wahl="nachher" aria-pressed="true">Nachher</button>
+    </div>
   </div>
 
   <div class="sk-vergleich__flaeche">
     <div class="sk-vergleich__vorher">
-      <p class="sk-vergleich__vorher-titel">{vorherTitel}</p>
-      <div class="sk-vergleich__torte">
-        <svg
-          width="220"
-          height="220"
-          viewBox="0 0 220 220"
-          role="img"
-          aria-label="Bunte Tortengrafik mit sechs Produktgruppen"
-        >
-          {
-            stuecke.map((s) => (
-              <>
-                <path d={s.pfad} fill={s.farbe} stroke="#ffffff" stroke-width="2" />
-                <text x={s.text.x.toFixed(1)} y={s.text.y.toFixed(1)} text-anchor="middle" dominant-baseline="middle">
-                  {s.prozent}%
-                </text>
-              </>
-            ))
-          }
-        </svg>
-        <ul class="sk-vergleich__legende">
-          {
-            anteile.map((a) => (
-              <li>
-                <span style={`background:${a.farbe}`} />
-                {a.name}
-              </li>
-            ))
-          }
-        </ul>
+      <div class="sk-vergleich__laschen" role="group" aria-label="Datei wählen">
+        {
+          filialen.map((f, i) => (
+            <button type="button" data-filiale={i} aria-pressed={i === 0 ? 'true' : 'false'}>
+              {f.datei}
+            </button>
+          ))
+        }
+      </div>
+      <div class="sk-vergleich__blaetter">
+        {
+          filialen.map((f, nr) => (
+            <div class:list={['sk-vergleich__blatt', { 'is-aktiv': nr === 0 }]} data-inhalt={nr}>
+              {excel(f).map((d) => (
+                <figure>
+                  <figcaption>{d.titel}</figcaption>
+                  <svg
+                    viewBox="0 0 300 182"
+                    role="img"
+                    aria-label={`Säulendiagramm ${f.name}: ${d.titel} je Monat in Tsd. €`}
+                  >
+                    {[0, 50, 100, 150, 200, 250].map((w) => (
+                      <>
+                        <line x1={SAEULE.links} x2={SAEULE.links + SAEULE.breite} y1={saeuleY(w)} y2={saeuleY(w)} />
+                        <text x={SAEULE.links - 6} y={saeuleY(w) + 3} text-anchor="end">
+                          {w}
+                        </text>
+                      </>
+                    ))}
+                    {d.werte.map((w, i) => (
+                      <>
+                        <rect
+                          x={(SAEULE.links + schritt * i + 4).toFixed(1)}
+                          y={saeuleY(w).toFixed(1)}
+                          width={(schritt - 8).toFixed(1)}
+                          height={(saeuleY(0) - saeuleY(w)).toFixed(1)}
+                          fill={d.farbe}
+                        />
+                        <text x={(SAEULE.links + schritt * (i + 0.5)).toFixed(1)} y="175" text-anchor="middle">
+                          {i + 1}
+                        </text>
+                      </>
+                    ))}
+                  </svg>
+                </figure>
+              ))}
+            </div>
+          ))
+        }
       </div>
     </div>
 
     <div class="sk-vergleich__nachher">
-      <p class="sk-vergleich__aussage"><slot /></p>
-      <ul class="sk-vergleich__balken">
+      <div class="sk-vergleich__chips" role="group" aria-label="Filiale wählen">
         {
-          anteile.map((a) => (
-            <li class:list={{ 'is-groesster': a.prozent === groesster }}>
-              <span>{a.name}</span>
-              <span class="sk-vergleich__spur">
-                <span style={`width:${((a.prozent / groesster) * 100).toFixed(0)}%`} />
-              </span>
-              <span>{a.prozent} %</span>
-            </li>
+          ansichten.map((a, i) => (
+            <button type="button" data-filiale={i} aria-pressed={i === 0 ? 'true' : 'false'}>
+              {a.name}
+            </button>
           ))
         }
-      </ul>
+      </div>
+
+      <div class="sk-vergleich__filialen">
+        {
+          ansichten.map((a, nr) => (
+            <div
+              class:list={['sk-vergleich__filiale', { 'is-verlust': a.verlust, 'is-aktiv': nr === 0 }]}
+              data-inhalt={nr}
+            >
+              <p class="sk-vergleich__aussage">{a.antwort}</p>
+
+              <dl class="sk-vergleich__kennzahlen">
+                {a.kennzahlen.map((k) => (
+                  <div class:list={{ 'is-verlust': k.verlust }}>
+                    <dt>{k.label}</dt>
+                    <dd>{k.wert}</dd>
+                  </div>
+                ))}
+              </dl>
+
+              <svg class="sk-vergleich__plot" viewBox="0 0 600 264" aria-hidden="true">
+                {striche.map((w) => (
+                  <>
+                    <line class="raster" x1={PLOT.links} x2={PLOT.rechts} y1={y(w)} y2={y(w)} />
+                    <text x={PLOT.links - 8} y={y(w) + 4} text-anchor="end">
+                      {w}
+                    </text>
+                  </>
+                ))}
+                {monate.map((m, i) => (
+                  <text class:list={{ 'nur-breit': i % 3 !== 0 }} x={x(i)} y="258" text-anchor="middle">
+                    {m}
+                  </text>
+                ))}
+
+                {a.flaechen.map((f) => (
+                  <polygon class={f.verlust ? 'verlust' : 'gewinn'} points={f.punkte} />
+                ))}
+                <polyline class="kosten" points={linie(a.kosten)} />
+                <polyline class="umsatz" points={linie(a.umsatz)} />
+
+                <text class="name name--umsatz" x={x(a.namenBei)} y={y(a.umsatz[a.namenBei]) - 14} text-anchor="middle">
+                  Umsatz
+                </text>
+                <text class="name name--kosten" x={x(a.namenBei)} y={y(a.kosten[a.namenBei]) + 28} text-anchor="middle">
+                  Kosten
+                </text>
+                {a.schnitt && <circle class="kipppunkt" cx={a.schnitt.x} cy={a.schnitt.y} r="6" />}
+                {a.verlustBei !== undefined && (
+                  <text
+                    class="name name--verlust"
+                    x={x(a.verlustBei)}
+                    y={y(a.umsatz[a.verlustBei]) + 30}
+                    text-anchor={a.verlustBei === 0 ? 'start' : 'end'}
+                  >
+                    Verlust
+                  </text>
+                )}
+
+                {monate.map((m, i) => {
+                  const tipX = Math.min(Math.max(x(i) - 75, PLOT.links), PLOT.rechts - 150);
+                  return (
+                    <g class="monat">
+                      <rect class="treffer" x={x(i) - band / 2} y="0" width={band} height="264" />
+                      <line x1={x(i)} x2={x(i)} y1={PLOT.oben} y2={PLOT.unten} />
+                      <circle cx={x(i)} cy={y(a.umsatz[i])} r="4" />
+                      <circle cx={x(i)} cy={y(a.kosten[i])} r="4" />
+                      <g transform={`translate(${tipX.toFixed(1)} 152)`}>
+                        <rect class="tip" width="150" height="80" rx="8" />
+                        <text x="12" y="20">{`${m}, in Tsd. €`}</text>
+                        {[
+                          ['Umsatz', String(a.umsatz[i])],
+                          ['Kosten', String(a.kosten[i])],
+                          ['Ergebnis', mitVorzeichen(a.ergebnis[i])],
+                        ].map(([name, wert], zeile) => (
+                          <>
+                            <text x="12" y={37 + zeile * 16}>
+                              {name}
+                            </text>
+                            <text x="138" y={37 + zeile * 16} text-anchor="end">
+                              {wert}
+                            </text>
+                          </>
+                        ))}
+                      </g>
+                    </g>
+                  );
+                })}
+              </svg>
+
+              <div class="sr-only">
+                <table>
+                  <caption>{a.name}: Umsatz, Kosten und Ergebnis je Monat in Tsd. €</caption>
+                  <thead>
+                    <tr>
+                      <>
+                        <th>Monat</th>
+                        <th>Umsatz</th>
+                        <th>Kosten</th>
+                        <th>Ergebnis</th>
+                      </>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {monate.map((m, i) => (
+                      <tr>
+                        <th>{m}</th>
+                        <td>{a.umsatz[i]}</td>
+                        <td>{a.kosten[i]}</td>
+                        <td>{mitVorzeichen(a.ergebnis[i])}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+
       <p class="sk-vergleich__quelle">{quelle}</p>
     </div>
   </div>
@@ -109,10 +306,21 @@ const stuecke = anteile.map((a) => {
       vergleich.dataset.ready = 'true';
 
       const knoepfe = vergleich.querySelectorAll<HTMLButtonElement>('[data-wahl]');
-      knoepfe.forEach((knopf) =>
+      const zeige = (ansicht: string) => {
+        vergleich.dataset.ansicht = ansicht;
+        knoepfe.forEach((k) => k.setAttribute('aria-pressed', String(k.dataset.wahl === ansicht)));
+      };
+      knoepfe.forEach((knopf) => knopf.addEventListener('click', () => zeige(knopf.dataset.wahl ?? 'nachher')));
+      zeige('vorher');
+
+      const auswahl = vergleich.querySelectorAll<HTMLButtonElement>('[data-filiale]');
+      const inhalte = vergleich.querySelectorAll<HTMLElement>('[data-inhalt]');
+      auswahl.forEach((knopf) =>
         knopf.addEventListener('click', () => {
-          vergleich.dataset.ansicht = knopf.dataset.wahl;
-          knoepfe.forEach((k) => k.setAttribute('aria-pressed', String(k === knopf)));
+          const nr = knopf.dataset.filiale;
+          auswahl.forEach((k) => k.setAttribute('aria-pressed', String(k.dataset.filiale === nr)));
+          inhalte.forEach((i) => i.classList.toggle('is-aktiv', i.dataset.inhalt === nr));
+          knopf.scrollIntoView({ block: 'nearest', inline: 'nearest' });
         })
       );
     });
@@ -126,19 +334,62 @@ const stuecke = anteile.map((a) => {
   .sk-vergleich {
     display: flex;
     flex-direction: column;
+    gap: 20px;
+  }
+  .sk-vergleich__kopf {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
     gap: 16px;
   }
+  .sk-vergleich__frage {
+    margin: 0;
+    font-family: var(--sk-font-head);
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--sk-schrift);
+  }
+  .sk-vergleich__frage span {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--sk-gruen);
+  }
 
+  /* ── Umschalter: der Schieber ist breiter als eine Hälfte und überlappt die andere Seite ── */
   .sk-vergleich__schalter {
-    align-self: flex-start;
-    display: inline-flex;
-    padding: 4px;
+    position: relative;
+    display: inline-grid;
+    grid-template-columns: repeat(2, 104px);
     background: var(--sk-flaeche);
     border-radius: var(--sk-radius-pill);
+    box-shadow: inset 0 0 0 1px var(--sk-rand);
+  }
+  .sk-vergleich__schalter::before {
+    content: '';
+    position: absolute;
+    top: -3px;
+    bottom: -3px;
+    left: -3px;
+    width: calc(50% + 14px);
+    border-radius: var(--sk-radius-pill);
+    background: var(--sk-kohle);
+    box-shadow: 0 2px 6px rgb(22 24 27 / 0.25);
+    transition:
+      transform 0.28s ease,
+      background 0.28s ease;
+  }
+  .sk-vergleich[data-ansicht='nachher'] .sk-vergleich__schalter::before {
+    transform: translateX(calc(104px - 8px));
+    background: var(--sk-gruen);
   }
   .sk-vergleich__schalter button {
-    height: 40px;
-    padding: 0 20px;
+    position: relative;
+    height: 42px;
+    padding: 0;
     border: 0;
     border-radius: var(--sk-radius-pill);
     background: transparent;
@@ -147,94 +398,118 @@ const stuecke = anteile.map((a) => {
     font-weight: 600;
     color: var(--sk-schiefer);
     cursor: pointer;
-    transition:
-      background 0.2s,
-      color 0.2s;
+    transition: color 0.28s;
+  }
+  .sk-vergleich__schalter button[aria-pressed='true'] {
+    color: var(--sk-kreide);
   }
   .sk-vergleich__schalter button:focus-visible {
     outline: 2px solid var(--sk-gruen);
-    outline-offset: 2px;
-  }
-  .sk-vergleich__schalter [data-wahl='vorher'][aria-pressed='true'] {
-    background: var(--sk-weiss);
-    color: var(--sk-schrift);
-  }
-  .sk-vergleich__schalter [data-wahl='nachher'][aria-pressed='true'] {
-    background: var(--sk-gruen);
-    color: var(--sk-kreide);
+    outline-offset: 5px;
   }
 
+  /* Beide Ansichten liegen übereinander, damit beim Umschalten nichts springt */
   .sk-vergleich__flaeche {
-    box-sizing: border-box;
-    min-height: 380px;
-    padding: 28px;
+    display: grid;
+    overflow: hidden;
     background: var(--sk-weiss);
     border: 1px solid var(--sk-linie);
     border-radius: 20px;
   }
+  .sk-vergleich__vorher,
+  .sk-vergleich__nachher {
+    grid-area: 1 / 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    transition: opacity 0.28s;
+  }
   .sk-vergleich[data-ansicht='nachher'] .sk-vergleich__vorher,
   .sk-vergleich[data-ansicht='vorher'] .sk-vergleich__nachher {
-    display: none;
+    visibility: hidden;
+    opacity: 0;
   }
 
-  /* ── Vorher: absichtlich wie ein Standarddiagramm aus der Tabellenkalkulation ── */
+  /* ── Vorher: absichtlich wie Standarddiagramme aus der Tabellenkalkulation ── */
   .sk-vergleich__vorher {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    min-height: 322px;
     font-family: Arial, sans-serif;
   }
-  .sk-vergleich__vorher-titel {
-    margin: 0;
-    font-size: 15px;
-    font-weight: 700;
-    text-align: center;
-    color: var(--sk-schrift);
-  }
-  .sk-vergleich__torte {
-    flex: 1;
+  .sk-vergleich__laschen {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 32px;
+    gap: 4px;
+    padding: 10px 14px 0;
+    overflow-x: auto;
+    background: #e6e6e6;
+    box-shadow: inset 0 -1px 0 #bfbfbf;
   }
-  .sk-vergleich__torte svg {
-    max-width: 100%;
+  .sk-vergleich__laschen button {
+    flex: none;
+    height: 40px;
+    padding: 0 14px;
+    border: 1px solid #bfbfbf;
+    border-radius: 8px 8px 0 0;
+    background: #d6d6d6;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    color: #444444;
+    cursor: pointer;
+  }
+  .sk-vergleich__laschen button:hover {
+    background: #f0f0f0;
+  }
+  .sk-vergleich__laschen button[aria-pressed='true'] {
+    background: #ffffff;
+    border-bottom-color: #ffffff;
+    color: #16181b;
+  }
+  .sk-vergleich__laschen button:focus-visible {
+    outline: 2px solid var(--sk-gruen);
+    outline-offset: -4px;
+  }
+  .sk-vergleich__blaetter {
+    flex: 1;
+    display: grid;
+  }
+  .sk-vergleich__blatt {
+    grid-area: 1 / 1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+    background-image:
+      linear-gradient(to right, #e4e4e4 1px, transparent 1px), linear-gradient(to bottom, #e4e4e4 1px, transparent 1px);
+    background-size: 72px 24px;
+  }
+  .sk-vergleich__blatt figure {
+    margin: 0;
+    padding: 14px 10px 10px;
+    background: #ffffff;
+    border: 1px solid #bfbfbf;
+  }
+  .sk-vergleich__blatt figcaption {
+    margin-bottom: 8px;
+    font-size: 15px;
+    text-align: center;
+    color: #595959;
+  }
+  .sk-vergleich__blatt svg {
+    display: block;
+    width: 100%;
     height: auto;
   }
-  .sk-vergleich__torte text {
-    font-family: Arial, sans-serif;
-    font-size: 12px;
-    font-weight: 700;
-    fill: #ffffff;
+  .sk-vergleich__blatt line {
+    stroke: #d9d9d9;
   }
-  .sk-vergleich__legende {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    font-size: 13px;
-  }
-  .sk-vergleich__legende li {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .sk-vergleich__legende span {
-    width: 12px;
-    height: 12px;
+  .sk-vergleich__blatt text {
+    font-size: 10px;
+    fill: #595959;
   }
 
   /* ── Nachher: Grau ist Kontext, Farbe ist Aussage ── */
   .sk-vergleich__nachher {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-    min-height: 322px;
+    gap: 20px;
+    padding: 28px;
   }
   .sk-vergleich__aussage {
     margin: 0;
@@ -244,63 +519,204 @@ const stuecke = anteile.map((a) => {
     line-height: 1.3;
     color: var(--sk-schrift);
   }
-  .sk-vergleich__aussage :global(.sk-hl) {
-    color: var(--sk-gruen);
-  }
-  .sk-vergleich__balken {
+  .sk-vergleich__chips {
     display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
+    flex-wrap: wrap;
+    gap: 8px;
   }
-  .sk-vergleich__balken li {
-    display: grid;
-    grid-template-columns: 110px minmax(0, 1fr) 48px;
-    align-items: center;
-    gap: 12px;
+  .sk-vergleich__chips button {
+    height: 40px;
+    padding: 0 18px;
+    border: 1px solid var(--sk-rand);
+    border-radius: var(--sk-radius-pill);
+    background: transparent;
     font-family: var(--sk-font-head);
     font-size: 14px;
-    font-weight: 500;
+    font-weight: 600;
     color: var(--sk-schiefer);
+    cursor: pointer;
+    transition:
+      background 0.2s,
+      border-color 0.2s,
+      color 0.2s;
   }
-  .sk-vergleich__balken li > span:last-child {
-    text-align: right;
-  }
-  .sk-vergleich__spur span {
-    display: block;
-    height: 22px;
-    background: var(--sk-linie);
-    border-radius: 2px;
-  }
-  .sk-vergleich__balken .is-groesster {
-    font-weight: 700;
+  .sk-vergleich__chips button:hover {
+    border-color: var(--sk-gruen);
     color: var(--sk-gruen);
   }
-  .sk-vergleich__balken .is-groesster > span:first-child {
+  .sk-vergleich__chips button[aria-pressed='true'] {
+    background: var(--sk-gruen);
+    border-color: var(--sk-gruen);
+    color: var(--sk-kreide);
+  }
+  .sk-vergleich__chips button:focus-visible {
+    outline: 2px solid var(--sk-gruen);
+    outline-offset: 2px;
+  }
+  .sk-vergleich__filialen {
+    display: grid;
+  }
+  .sk-vergleich__filiale {
+    grid-area: 1 / 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .sk-vergleich__blatt:not(.is-aktiv),
+  .sk-vergleich__filiale:not(.is-aktiv) {
+    visibility: hidden;
+  }
+  .sk-vergleich__filiale .sk-vergleich__aussage {
+    color: var(--sk-gruen);
+  }
+  .sk-vergleich__filiale.is-verlust .sk-vergleich__aussage {
+    color: var(--sk-ocker);
+  }
+  .sk-vergleich__kennzahlen {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: space-between;
+    gap: 16px;
+    margin: 0;
+  }
+  .sk-vergleich__kennzahlen dt {
+    font-size: 14px;
+    color: var(--sk-schiefer);
+  }
+  .sk-vergleich__kennzahlen dd {
+    margin: 2px 0 0;
+    font-family: var(--sk-font-head);
+    font-size: 22px;
+    font-weight: 700;
     color: var(--sk-schrift);
   }
-  .sk-vergleich__balken .is-groesster .sk-vergleich__spur span {
-    background: var(--sk-gruen);
+  .sk-vergleich__kennzahlen .is-verlust dd {
+    color: var(--sk-ocker);
   }
+
+  .sk-vergleich__plot {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .sk-vergleich__plot text {
+    font-family: var(--sk-font-head);
+    font-size: 12px;
+    fill: var(--sk-schiefer);
+  }
+  .sk-vergleich__plot .raster {
+    stroke: var(--sk-linie);
+  }
+  .sk-vergleich__plot polyline {
+    fill: none;
+    stroke-width: 2.5;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+  .sk-vergleich__plot .umsatz {
+    stroke: var(--sk-schrift);
+  }
+  .sk-vergleich__plot .kosten {
+    stroke: var(--sk-schiefer);
+    stroke-dasharray: 6 5;
+  }
+  .sk-vergleich__plot .gewinn {
+    fill: var(--sk-gruen);
+    opacity: 0.14;
+  }
+  .sk-vergleich__plot .verlust {
+    fill: var(--sk-ocker);
+    opacity: 0.75;
+  }
+  .sk-vergleich__plot .name {
+    font-size: 14px;
+    font-weight: 700;
+    fill: var(--sk-schrift);
+  }
+  .sk-vergleich__plot .name--kosten {
+    fill: var(--sk-schiefer);
+  }
+  .sk-vergleich__plot .name--verlust {
+    fill: var(--sk-ocker);
+  }
+  .sk-vergleich__plot .kipppunkt {
+    fill: var(--sk-ocker);
+    stroke: var(--sk-weiss);
+    stroke-width: 2;
+  }
+
+  /* Werte je Monat beim Überfahren */
+  .sk-vergleich__plot .monat > :not(.treffer) {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .sk-vergleich__plot .monat:hover > :not(.treffer) {
+    opacity: 1;
+  }
+  .sk-vergleich__plot .treffer {
+    fill: transparent;
+  }
+  .sk-vergleich__plot .monat line {
+    stroke: var(--sk-rand);
+  }
+  .sk-vergleich__plot .monat circle {
+    fill: var(--sk-schrift);
+    stroke: var(--sk-weiss);
+    stroke-width: 2;
+  }
+  .sk-vergleich__plot .tip {
+    fill: var(--sk-kohle);
+  }
+  .sk-vergleich__plot .monat text {
+    fill: var(--sk-kreide);
+  }
+
   .sk-vergleich__quelle {
     margin: auto 0 0;
-    font-family: var(--sk-font-head);
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
+    font-size: 13px;
     color: var(--sk-schiefer);
   }
 
   @media (max-width: 640px) {
-    .sk-vergleich__flaeche {
+    .sk-vergleich__blatt {
+      grid-template-columns: 1fr;
+    }
+    .sk-vergleich__nachher {
       padding: 20px;
     }
-    .sk-vergleich__balken li {
-      grid-template-columns: 92px minmax(0, 1fr) 40px;
+    .sk-vergleich__kennzahlen {
+      grid-template-columns: 1fr;
       gap: 8px;
-      font-size: 13px;
+    }
+    .sk-vergleich__kennzahlen > div {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+    .sk-vergleich__kennzahlen dd {
+      font-size: 18px;
+    }
+    .sk-vergleich__plot > text {
+      font-size: 20px;
+    }
+    .sk-vergleich__plot > .name {
+      font-size: 22px;
+    }
+    .sk-vergleich__plot > .name--umsatz {
+      transform: translateY(-14px);
+    }
+    .sk-vergleich__plot > .nur-breit,
+    .sk-vergleich__plot .monat {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sk-vergleich__schalter::before,
+    .sk-vergleich__vorher,
+    .sk-vergleich__nachher {
+      transition: none;
     }
   }
 </style>

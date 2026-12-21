@@ -5,16 +5,14 @@ interface Props {
   nummer?: string;
   label?: string;
   fragen: { frage: string; antwort: string }[];
-  offen?: number;
   /** Fragen auf zwei Spalten verteilen, Überschrift (falls vorhanden) steht darüber */
   zweispaltig?: boolean;
 }
 
-const { nummer, label, fragen, offen = 0, zweispaltig = false } = Astro.props;
+const { nummer, label, fragen, zweispaltig = false } = Astro.props;
 
-const eintraege = fragen.map((f, i) => ({ ...f, open: i === offen }));
-const mitte = Math.ceil(eintraege.length / 2);
-const spalten = zweispaltig ? [eintraege.slice(0, mitte), eintraege.slice(mitte)] : [eintraege];
+const mitte = Math.ceil(fragen.length / 2);
+const spalten = zweispaltig ? [fragen.slice(0, mitte), fragen.slice(mitte)] : [fragen];
 
 const schema = {
   '@context': 'https://schema.org',
@@ -43,7 +41,7 @@ const schema = {
       spalten.map((spalte) => (
         <div class="sk-faq__list">
           {spalte.map((f) => (
-            <details class="sk-faq__item" open={f.open}>
+            <details class="sk-faq__item">
               <summary class="sk-faq__frage">
                 {f.frage}
                 <span class="sk-faq__icon" aria-hidden="true" />

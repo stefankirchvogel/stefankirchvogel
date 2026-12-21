@@ -18,7 +18,9 @@ import CtaBand from '~/components/sk/CtaBand.astro';
 import { getHomePermalink, getPermalink } from '~/utils/permalinks';
 
 const metadata = {
-  title: 'Data Analytics Köln – Dashboards & Datenvisualisierung',
+  title: 'Data Analytics Beratung aus Köln',
+  description:
+      'Data Analytics Beratung für KMU: KPI Dashboards, automatisierte Reportings und klare Analysen, zum Beispiel mit Qlik Sense.'
 };
 
 const breadcrumbs = [
@@ -28,9 +30,9 @@ const breadcrumbs = [
 ];
 
 const regeln = [
+  { titel: 'Erst die Frage, dann die Grafik.', text: 'Sie entscheidet, welche Zahlen gebraucht werden.' },
+  { titel: 'Zeigen, was zusammengehört.', text: 'Erst Umsatz und Kosten in einem Bild geben die Antwort.' },
   { titel: 'Grau ist Kontext, Farbe ist Aussage.', text: 'Nur das Wichtige bekommt Farbe.' },
-  { titel: 'Eine Frage pro Grafik.', text: 'Die Überschrift nennt die Antwort.' },
-  { titel: 'In zehn Sekunden verständlich.', text: 'Sonst ist es noch nicht fertig.' },
 ];
 ---
 
@@ -38,8 +40,8 @@ const regeln = [
   <Breadcrumbs items={breadcrumbs} />
 
   <Hero
-    label="Data Analytics · Datenvisualisierung · Köln"
-    lead="Ich mache aus Ihren Zahlen Dashboards und Analysen, die Ihr Team wirklich nutzt – klar gestaltet, automatisch aktuell und zugeschnitten auf die Fragen, die Ihr Geschäft bewegen."
+    label="Data Analytics · Datenvisualisierung · Business Intelligence"
+    lead="Sie tragen die Verantwortung. Dann sollten Sie auch die Zahlen kennen: Ich baue KPI Dashboards, die Klartext reden. Entscheiden müssen Sie dann nur noch selbst."
     fakten={[
       { label: 'Vorher', wert: 'Zahlenfriedhof', text: 'Tabellen, die keiner liest', ocker: true },
       { label: 'Nachher', wert: 'Klare Sicht', text: 'eine Seite, eine Aussage', akzent: true },
@@ -47,7 +49,7 @@ const regeln = [
       { label: 'Erfahrung', wert: 'Marketing &amp; Sales', text: 'Analytics, Ford-Werke' },
     ]}
   >
-    <span class="sk-hl">Data Analytics</span> – damit Sie in zehn Sekunden sehen, was los ist.
+    <span class="sk-hl">Data Analytics Beratung</span> macht aus Zahlen Entscheidungen
 
     <Fragment slot="actions">
       <Button href={getPermalink('/kontakt')} arrow>Erstgespräch vereinbaren</Button>
@@ -65,31 +67,32 @@ const regeln = [
     <div class="textspalten">
       <TextColumn label="Kurz erklärt" titel="Was ist Data Analytics?">
         <p>
-          Data Analytics bedeutet, Daten auszuwerten, um konkrete Geschäftsfragen zu beantworten: Was ist passiert?
-          Warum ist es passiert? Und was passiert wahrscheinlich als Nächstes?
+          Im Kern ist Data Analytics die <strong>Auswertung Ihrer Geschäftsdaten</strong>, um Ihre Entscheidungen auf ein stabiles Faktenfundament zu stellen und Veränderungen 
+          frühzeitig zu erkennen. 
         </p>
         <p>
-          <strong>Datenvisualisierung</strong> macht die Antwort sichtbar – als Dashboard, als Bericht oder als einzelne Grafik.
-          Ein <strong>Dashboard</strong> bündelt die wichtigsten Kennzahlen (KPIs) auf einer Seite und aktualisiert sich automatisch.
+          <strong>Datenvisualisierung</strong> macht die Antwort auf Unternehmensfragen sichtbar – als Dashboard, Bericht oder einzelne Grafik.
+          Ein <strong>Dashboard</strong> bündelt die wichtigsten Kennzahlen (KPIs) auf einer Seite und aktualisiert sich automatisch und regelmäßig.
         </p>
         <p>
-          Mit <strong>Prognosen</strong> geht es einen Schritt weiter: Statistische Modelle und KI schätzen zum Beispiel,
+          Mit <strong>Prognosen</strong> oder <strong> Predictive Analytics</strong> geht es einen Schritt weiter. KI und statistische Modelle schätzen zum Beispiel,
           wie viel Sie im nächsten Quartal verkaufen oder wann ein Artikel ausverkauft ist.
         </p>
       </TextColumn>
 
       <TextColumn label="Der Nutzen" titel="Was bringt ein gutes Dashboard?" akzent>
         <p>
-          Alle sehen dieselben Zahlen. Abweichungen fallen sofort auf, nicht erst im Monatsabschluss. Und Meetings
-          drehen sich um Entscheidungen statt um die Frage, wessen Excel-Datei stimmt.
+          Ein gutes Dashboard schafft eine <strong>zentrale Informationsgrundlage</strong> für Ihr Unternehmen.
+          Geschäftsführung, Vertrieb und Finanzen arbeiten mit denselben, aktuellen Informationen. So erkennen Sie Abweichungen früh
+          und entscheiden auf gleicher Basis.
         </p>
         <p>
-          Entscheidend ist die Gestaltung: Ein Dashboard mit 30 bunten Grafiken nutzt niemand. Ich baue Ansichten, die
-          eine Frage beantworten und in zehn Sekunden verständlich sind.
+          Am Anfang steht die Frage, die Sie beantworten möchten. Daraus ergibt sich, welche Kennzahlen ins Dashboard gehören
+          und welche Darstellung dazu passt. So bleibt jede Ansicht übersichtlich und schnell verständlich.
         </p>
         <p>
-          Für kleine und mittlere Unternehmen ohne teure Großlösung: mit Werkzeugen, die Ihr Team selbst weiterpflegen
-          kann.
+          <strong>Business Intelligence</strong> ist nicht nur etwas für Konzerne. Auch kleine und mittelständische Unternehmen 
+          können ihr <strong>Reporting automatisieren</strong>, Schritt für Schritt.
         </p>
       </TextColumn>
     </div>
@@ -98,25 +101,39 @@ const regeln = [
   <Section id="vorher-nachher" nummer="02" label="Vorher – Nachher">
     <div class="vergleich">
       <ChartCompare
-        vorherTitel="Umsatz nach Produktgruppe 2026 (in %)"
-        quelle="Anteil am Umsatz 2026 · Beispielzahlen"
-        anteile={[
-          { name: 'Ersatzteile', prozent: 34, farbe: '#E4572E' },
-          { name: 'Neugeräte', prozent: 22, farbe: '#F3A712' },
-          { name: 'Service', prozent: 16, farbe: '#A8C686' },
-          { name: 'Zubehör', prozent: 12, farbe: '#669BBC' },
-          { name: 'Schulungen', prozent: 9, farbe: '#8E7DBE' },
-          { name: 'Sonstiges', prozent: 7, farbe: '#D17A9E' },
+        frage="Wie entwickeln sich unsere Filialen?"
+        monate={['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez']}
+        filialen={[
+          {
+            name: 'Köln',
+            datei: 'Köln_final_v3.xlsx',
+            umsatz: [162, 167, 171, 176, 182, 187, 193, 198, 204, 210, 216, 222],
+            kosten: [150, 153, 155, 158, 161, 164, 167, 170, 173, 176, 179, 182],
+            antwort: 'Sie wächst stetig.',
+          },
+          {
+            name: 'Bonn',
+            datei: 'Auswertung_Bonn.xlsx',
+            umsatz: [170, 180, 190, 199, 206, 210, 211, 210, 212, 211, 210, 211],
+            kosten: [150, 156, 163, 170, 177, 185, 194, 203, 212, 221, 229, 238],
+            antwort: 'Seit Oktober machen wir Verlust.',
+          },
+          {
+            name: 'Düsseldorf',
+            datei: 'Jahresbericht_Düsseldorf_V2.xlsx',
+            umsatz: [160, 164, 170, 176, 183, 189, 196, 202, 208, 213, 219, 224],
+            kosten: [184, 186, 187, 188, 189, 189, 190, 191, 192, 193, 193, 194],
+            antwort: 'Seit Juli verdienen wir wieder Geld.',
+          },
         ]}
-      >
-        Ersatzteile bringen <span class="sk-hl">ein Drittel</span> des Umsatzes.
-      </ChartCompare>
+        quelle="Umsatz und Kosten je Monat in Tsd. €, Beispielzahlen"
+      />
 
       <div class="vergleich__text">
         <SectionHeader
-          lead="Dieselben Zahlen, zweimal gezeigt. Schalten Sie um – und achten Sie darauf, wie lange Sie für die Aussage brauchen."
+          lead="Gleiche Zahlen, andere Wirkung. Schalten Sie um und sehen Sie, was gute Datenvisualisierung ausmacht."
         >
-          Gute Grafiken sind <span class="sk-hl">kein Zufall</span>.
+         Eine Frage. <span class="sk-hl">Eine klare Antwort.</span>
         </SectionHeader>
         <ol class="regeln">
           {
@@ -145,14 +162,16 @@ const regeln = [
       />
       <QuestionCard
         bereich="Marketing"
-        frage="Welcher Kanal bringt wirklich Anfragen?"
-        ergebnis="Kanal-Dashboard"
+        frage="Welchen Traffic bringen meine Ads Kampagnen auf die Website"
+        ergebnis="Traffic Channel Dashboard"
         link={{ text: 'mit SEO', href: getPermalink('/seo-berater') }}
       />
-      <QuestionCard bereich="Einkauf & Lager" frage="Was ist in vier Wochen ausverkauft?" ergebnis="Bestandsampel" />
+      <QuestionCard 
+        bereich="Einkauf & Lager" frage="Was ist in vier Wochen ausverkauft oder verlieren Marge?" 
+        ergebnis="Bestandsampel" />
       <QuestionCard
         bereich="Geschäftsführung"
-        frage="Wie läuft die Woche – auf einer Seite?"
+        frage="Wie läuft der Monat – auf einer Seite?"
         ergebnis="Wochen-Cockpit"
       />
       <QuestionCard
@@ -246,13 +265,13 @@ const regeln = [
   </Section>
 
   <Section id="fuer-wen" nummer="05" label="Für wen">
-    <SectionHeader zentriert>Für alle, die mit Zahlen entscheiden wollen.</SectionHeader>
+    <SectionHeader zentriert>Für alle, die <span class="sk-hl">mit Zahlen</span> entscheiden wollen.</SectionHeader>
 
     <div class="zielgruppen">
       <AudienceCard
         icon="tabler:building"
         titel="Geschäftsführung von KMU"
-        text="Ein Überblick auf einer Seite statt zehn Excel-Dateien und drei Meinungen."
+        text="Ein Überblick auf einer Seite statt zehn Excel Dateien in verschiedenen Versionen."
       />
       <AudienceCard
         icon="tabler:chart-bar"
@@ -261,13 +280,13 @@ const regeln = [
       />
       <AudienceCard
         icon="tabler:shopping-cart"
-        titel="Online-Händler"
-        text="Shop, Marktplätze und Werbung in einer Sicht – mit Bestandsampel."
+        titel="Online Händler"
+        text="Sehen, welche Produkte sich verkaufen, welche Marge sie bringen und ob sich Ihre Werbung lohnt."
       />
       <AudienceCard
         icon="tabler:users"
         titel="Agenturen"
-        text="Kunden-Reportings, die Eindruck machen – und die man in zehn Sekunden versteht."
+        text="Reports für Ihre Kunden: schnell, automatisch und mit klarem Blick auf das, was Ihre Arbeit bringt."
         akzent
       />
     </div>
@@ -282,49 +301,49 @@ const regeln = [
         {
           frage: 'Was kostet ein Dashboard bei Ihnen?',
           antwort:
-            'Der Dashboard-Sprint startet ab 1.000 €. Größere Dashboard-Pakete und Analysen ab [PREIS] €, die laufende Betreuung ab [PREIS] € im Monat. Alle Preise zzgl. USt.',
+            'Der Dashboard Sprint startet ab 1.000 €. Größere Dashboard Pakete und Analysen ab [PREIS] €, die laufende Betreuung ab [PREIS] € im Monat. Alle Preise zzgl. USt.',
         },
         {
           frage: 'Mit welchen Werkzeugen arbeiten Sie?',
           antwort:
-            'Bevorzugt mit dem, was Sie schon nutzen, zum Beispiel [WERKZEUGE PRÜFEN]. So bleiben Sie unabhängig und Ihr Team kann selbst weiterarbeiten.',
+            'Das richtet sich danach, was Sie schon nutzen und wer das Dashboard später pflegt. Für klassische BI Dashboards arbeite ich mit <strong>Qlik Sense</strong>. Soll es genau auf Sie zugeschnitten sein, baue ich <strong>eigene Web Dashboards mit HTML und Angular</strong>. Für Datenaufbereitung, Analysen und Prognosen nutze ich <strong>Python, SQL und BigQuery</strong>.',
         },
         {
           frage: 'Brauche ich zuerst Data Engineering?',
           antwort:
-            'Nicht immer. Liegen Ihre Zahlen in ein bis zwei sauberen Quellen, starten wir direkt mit dem Dashboard. Sind sie über viele Systeme verstreut, lohnt sich zuerst eine gemeinsame Datenbasis.',
+            '<strong>Nicht unbedingt.</strong> Kommen Ihre Zahlen aus ein oder zwei gepflegten Quellen, können wir direkt mit dem Dashboard loslegen. Sind sie auf viele Systeme verteilt oder widersprechen sie sich, schaffen wir mit <strong><a href="/data-engineering">Data Engineering</a></strong> zuerst eine gemeinsame Datenbasis. Was bei Ihnen nötig ist, klären wir im Erstgespräch.',
         },
         {
           frage: 'Reicht dafür nicht Excel?',
           antwort:
-            'Für eine einzelne Auswertung oft schon. Sobald Zahlen regelmäßig, automatisch und für mehrere Personen bereitstehen sollen, ist ein Dashboard schneller und verlässlicher.',
+            'Für eine <strong>einzelne Auswertung</strong> oft schon. Schwierig wird es, wenn mehrere Personen damit arbeiten. Dateien liegen in verschiedenen Versionen vor, jeder pflegt sie anders, und Zahlen werden von Hand übertragen. Auch bei <strong>größeren Datenmengen</strong> stößt Excel schnell an <strong>Grenzen</strong>. Ein <strong>Dashboard</strong> greift direkt auf Ihre Daten zu, aktualisiert sich automatisch und zeigt allen denselben Stand.',
         },
         {
           frage: 'Kann mein Team das Dashboard später selbst anpassen?',
           antwort:
-            'Ja. Zur Übergabe gehören eine Einweisung und eine kurze Dokumentation, damit Ihr Team neue Ansichten selbst anlegen kann.',
+            'Ja, mit etwas Einarbeitung. Dashboard Software wie Qlik Sense kann Ihr Team nach einer Schulung selbst anpassen. Bei einem programmierten Dashboard braucht es dafür Entwickler, oder Sie geben die Änderung an mich weiter.',
         },
         {
-          frage: 'Was passiert genau im Dashboard-Sprint?',
+          frage: 'Was passiert genau im Dashboard Sprint?',
           antwort:
-            'Wir legen gemeinsam eine Frage und die passenden Kennzahlen fest. Ich baue daraus ein erstes Dashboard mit automatischer Aktualisierung und übergebe es an Ihr Team. Umfang: [UMFANG].',
+            'Zuerst legen wir <strong>gemeinsam eine Frage</strong> und die passenden Kennzahlen fest. Daraus baue ich ein <strong>erstes kleines Dashboard</strong>, das sich automatisch aktualisiert. Zum Schluss übergebe ich es Ihnen mit einer kurzen Einweisung. So sehen Sie schnell, was ein Dashboard Ihnen bringt, ohne gleich ein großes Projekt zu starten.',
         },
         {
           frage: 'Sind auch Prognosen und KI möglich?',
           antwort:
-            'Ja, wenn die Datenbasis stimmt. Absatzprognosen habe ich schon in meiner Masterarbeit bei Procter & Gamble entwickelt; heute nutze ich dafür auch Machine Learning.',
+            '<strong>Ja, wenn die Datenbasis stimmt.</strong> Ich bringe sechs Jahre Erfahrung aus dem Big Data Umfeld mit und bin zertifizierter <strong>Google Cloud Professional Machine Learning Engineer</strong>. Damit lassen sich zum Beispiel Absatz, Nachfrage oder Liquidität vorausschauend planen. Ob sich eine Prognose für Sie lohnt, prüfen wir vorher an Ihren Daten.',
         },
         {
-          frage: 'Was passiert mit meinen Daten?',
+          frage: 'Was bringt mir ein SEO Dashboard?',
           antwort:
-            'Ihre Daten bleiben bei Ihnen oder in einem Rechenzentrum in der EU. Ich verarbeite nur die Daten, die für die Auswertung nötig sind.',
+            'Ein <strong>SEO Dashboard</strong> zeigt auf einen Blick, wie sich Rankings, Klicks und Anfragen über Google entwickeln. So sehen Sie, welche Seiten neue Kunden bringen und wo Potenzial liegen bleibt. Als <strong><a href="/seo-berater">SEO Berater</a></strong> helfe ich Ihnen auch dabei, aus den Zahlen die richtigen Maßnahmen abzuleiten.',
         },
       ]}
     />
   </Section>
 
   <CtaBand
-    titel="Lassen Sie uns sprechen."
+    titel="Ihre Zahlen haben etwas zu sagen."
     buttonHref={getPermalink('/kontakt')}
     kontakt={[{ text: 'ich@stefankirchvogel.de', href: 'mailto:ich@stefankirchvogel.de' }, { text: '[TELEFON]' }]}
   >

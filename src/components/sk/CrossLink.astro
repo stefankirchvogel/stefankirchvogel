@@ -30,7 +30,7 @@ const { icon, linkText, href } = Astro.props;
     justify-content: space-between;
     gap: 16px;
     padding: 24px 32px;
-    background: var(--sk-flaeche);
+    background: var(--sk-gruen);
     border-radius: var(--sk-radius-card);
   }
   .sk-verweis__text {
@@ -40,26 +40,26 @@ const { icon, linkText, href } = Astro.props;
     margin: 0;
     font-size: var(--sk-fs-card);
     line-height: 1.5;
-    color: var(--sk-schrift);
+    color: var(--sk-auf-gruen-text);
   }
   .sk-verweis__text :global(strong) {
+    color: var(--sk-weiss);
     font-weight: 600;
   }
   .sk-verweis :global(.sk-verweis__icon) {
     flex: none;
     width: 32px;
     height: 32px;
-    color: var(--sk-gruen);
+    color: var(--sk-weiss);
   }
   .sk-verweis__link {
     font-family: var(--sk-font-head);
     font-size: var(--sk-fs-klein);
     font-weight: 600;
-    color: var(--sk-gruen);
+    color: var(--sk-weiss);
     text-decoration: none;
   }
   .sk-verweis__link:hover {
-    color: var(--sk-gruen-hover);
     text-decoration: underline;
   }
 
