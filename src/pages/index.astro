@@ -13,7 +13,9 @@ import SplitRow from '~/components/sk/SplitRows.astro';
 import Terminal from '~/components/sk/Terminal.astro';
 import PartnerAnimation from '~/components/sk/PartnerAnimation.astro';
 import portrait from '~/assets/images/sk_home.webp';
-import bildSeo from '~/assets/images/seo_sichtbarkeit_baum.png';
+import bildSeo from '~/assets/images/tree-tops.webp';
+import bildDataEng from '~/assets/images/creek.webp';
+import bildDataAnal from '~/assets/images/high-seat.webp';
 import FkLogo from '~/assets/images/fk-logo.svg';
 import { getPermalink } from '~/utils/permalinks';
 
@@ -63,7 +65,7 @@ const metadata = {
         karte="seo"
         href="/seo-berater"
         bild={bildSeo}
-        bildAlt="Stilistiche Darstellung von Suchergebnissen bei Google und in einer KI-Antwort mit einem Baum der die Anderen überragt"
+        bildAlt="Nadelwald im Morgennebel, einzelne Baumspitzen ragen heraus: Sinnbild für SEO, GEO und KI-Sichtbarkeit bei Google und ChatGPT"
         einstieg={{ titel: 'Sichtbarkeits Check', text: 'Was sieht man heute?', preis: 'free' }}
       >
         Google, ChatGPT und Co.: Wer aus dem Wald herausragen will, muss seine Website hegen und pflegen. Das Ziel liegt
@@ -74,6 +76,8 @@ const metadata = {
         titel="Data Engineering"
         karte="engineering"
         href="/data-engineering"
+        bild={bildDataEng}
+        bildAlt="Gebirgsbach fließt durch Wald und Wiese: Sinnbild für Data Engineering und Datenpipelines, die Daten zusammenführen"
         einstieg={{ titel: 'Daten Workshop', text: 'Was schlummert in Ihren Systemen?', preis: 'ab 1.000 €' }}
       >
         Website, Shop, CRM, Buchhaltung: Überall plätschern Daten vor sich hin. Aus vielen Bächen wird ein Fluss.
@@ -83,6 +87,8 @@ const metadata = {
         titel="Data Analytics & Visualisierung"
         karte="analytics"
         href="/data-analytics"
+        bild={bildDataAnal}
+        bildAlt="Hölzerner Hochsitz vor weitem Himmel: Sinnbild für Data Analytics und Datenvisualisierung, ein Dashboard mit Überblick"
         einstieg={{ titel: 'Dashboard Sprint', text: 'Was sagen Ihre Zahlen?', preis: 'ab 1.000 €' }}
       >
         Umsatz, Kosten, Kunden: Vor lauter Zahlen sieht man den Wald nicht mehr. Ich baue Ihnen den Hochsitz:
