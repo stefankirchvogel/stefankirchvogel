@@ -14,11 +14,8 @@ interface Fakt {
 interface Props {
   label?: string;
   lead?: string;
-  /** Zusammen mit `fakten` erscheint das Bild als rundes Porträt über den Fakten */
   bild?: ImageMetadata;
   bildAlt?: string;
-  /** Mit `fakten`: Bildkarte in Spaltenbreite und unbeschnitten statt rundem Porträt */
-  bildKarte?: boolean;
   /** Bild links neben dem Text, auf dem Handy darüber */
   bildLinks?: boolean;
   name?: string;
@@ -27,31 +24,13 @@ interface Props {
   faktenTitel?: string;
 }
 
-const {
-  label,
-  lead,
-  bild,
-  bildAlt = '',
-  bildKarte = false,
-  bildLinks = false,
-  name,
-  rolle,
-  fakten,
-  faktenTitel,
-} = Astro.props;
+const { label, lead, bild, bildAlt = '', bildLinks = false, name, rolle, fakten, faktenTitel } = Astro.props;
 const titel = (await Astro.slots.render('default')).trim();
 ---
 
-<section
-  class:list={[
-    'sk-hero',
-    fakten && 'sk-hero--fakten',
-    fakten && bildKarte && 'sk-hero--karte',
-    bildLinks && 'sk-hero--bild-links',
-  ]}
->
+<section class:list={['sk-hero', fakten && 'sk-hero--fakten', bildLinks && 'sk-hero--bild-links']}>
   <div class="sk-container sk-hero__grid">
-    <div>
+    <div class="sk-hero__text">
       {label && <p class="sk-hero__label">{label}</p>}
       <h1 class="sk-hero__title">
         <Fragment set:html={titel} /><span class="sk-cursor" aria-hidden="true">_</span>
@@ -103,14 +82,14 @@ const titel = (await Astro.slots.render('default')).trim();
 
     {
       fakten && (
-        <div>
+        <div class="sk-hero__seite">
           {bild && (
-            <div class={bildKarte ? 'sk-hero__karte' : 'sk-hero__rund'}>
+            <div class="sk-hero__karte">
               <Image
                 src={bild}
                 alt={bildAlt}
-                widths={bildKarte ? [340, 420, 680, 840, 1020] : [190, 380, 570]}
-                sizes={bildKarte ? '(max-width: 900px) 90vw, 340px' : '190px'}
+                widths={[340, 420, 680, 840, 1020]}
+                sizes="(max-width: 900px) 90vw, 340px"
                 loading="eager"
                 fetchpriority="high"
               />
@@ -270,30 +249,25 @@ const titel = (await Astro.slots.render('default')).trim();
   }
   .sk-hero--fakten .sk-hero__grid {
     grid-template-columns: minmax(0, 1fr) 340px;
-    align-items: end;
+    align-items: stretch;
   }
-  .sk-hero--karte .sk-hero__grid {
-    align-items: start;
+
+  .sk-hero--fakten .sk-hero__text,
+  .sk-hero--fakten .sk-hero__seite {
+    display: flex;
+    flex-direction: column;
+  }
+  .sk-hero--fakten .sk-hero__actions {
+    margin-top: auto;
+  }
+  .sk-hero--fakten .sk-hero__seite {
+    justify-content: flex-end;
   }
   .sk-hero--fakten .sk-hero__title {
     font-size: clamp(34px, 4.6vw, 52px);
   }
   .sk-hero--fakten .sk-hero__lead {
     max-width: 640px;
-  }
-  .sk-hero__rund {
-    width: 190px;
-    aspect-ratio: 1;
-    margin: 0 auto 12px;
-    overflow: hidden;
-    border: 3px solid var(--sk-gruen);
-    border-radius: 50%;
-  }
-  .sk-hero__rund :global(img) {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
   }
   .sk-hero__karte {
     max-width: 420px;
@@ -305,6 +279,8 @@ const titel = (await Astro.slots.render('default')).trim();
     display: block;
     width: 100%;
     height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
   }
   .sk-hero__fakten {
     display: grid;
