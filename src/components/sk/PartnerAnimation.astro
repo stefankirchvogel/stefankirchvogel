@@ -10,8 +10,7 @@ import fkLogo from '~/assets/images/fk-logo.svg?url';
   </figcaption>
 
   <div class="sk-netz__buehne" aria-hidden="true">
-    <span class="sk-netz__linie"></span>
-    <span class="sk-netz__punkt"></span>
+    <span class="sk-netz__strom"></span>
 
     <span class="sk-netz__knoten sk-netz__knoten--kunde">Sie</span>
     <span class="sk-netz__knoten sk-netz__knoten--fk">
@@ -38,13 +37,15 @@ import fkLogo from '~/assets/images/fk-logo.svg?url';
 <style>
   .sk-netz {
     --k: 56px;
-    --dauer: 7s;
+    --dauer: 8s;
     --kurve: cubic-bezier(0.65, 0, 0.35, 1);
     --x-sie: calc(100% / 6);
     --x-sk: 50%;
     --x-fk: calc(100% * 5 / 6);
-    --punkt-start: calc(var(--x-sie) + var(--k) / 2);
-    --punkt-ziel: calc(var(--x-sk) - var(--k) / 2 - 18px);
+    --linie-start: calc(var(--x-sie) + var(--k) / 2);
+    --linie-ende: calc(100% - var(--x-sk) + var(--k) / 2);
+    --strom-hell: #6ee7c0;
+    --strom-glow: rgb(31 111 92 / 0.55);
     --fk-ziel: calc(var(--x-sk) + var(--k) * 0.85);
     margin: 0 0 32px;
   }
@@ -63,25 +64,32 @@ import fkLogo from '~/assets/images/fk-logo.svg?url';
     position: relative;
     height: calc(var(--k) + 8px);
   }
-  .sk-netz__linie {
+  /* Verbindung Sie ↔ SK: existiert anfangs nicht, baut sich auf, leuchtet elektrisiert, erlischt */
+  .sk-netz__strom {
     position: absolute;
     top: 50%;
-    left: var(--punkt-start);
-    right: calc(100% - var(--x-sk) + var(--k) / 2);
-    height: 2px;
-    margin-top: -1px;
-    background: var(--sk-linie);
+    left: var(--linie-start);
+    right: var(--linie-ende);
+    height: 3px;
+    margin-top: -1.5px;
+    border-radius: 2px;
+    background: var(--sk-gruen);
+    box-shadow:
+      0 0 4px var(--strom-hell),
+      0 0 10px var(--strom-glow),
+      0 0 22px var(--strom-glow);
+    opacity: 0;
+    transform: scaleX(0);
+    transform-origin: left center;
+    animation:
+      sk-netz-strom var(--dauer) var(--kurve) infinite,
+      sk-netz-flackern 1.7s steps(1) infinite;
   }
-  .sk-netz__punkt {
-    position: absolute;
-    top: 50%;
-    left: var(--punkt-start);
-    width: 18px;
-    height: 18px;
-    margin-top: -9px;
-    border-radius: 50%;
-    background: radial-gradient(circle, var(--sk-gruen) 0 45%, rgb(31 111 92 / 0) 70%);
-    animation: sk-netz-punkt var(--dauer) var(--kurve) infinite;
+
+  /* Startet erst, wenn die Grafik im Bild ist – so sieht man den Ablauf von Anfang an */
+  .sk-netz:not(.is-aktiv) .sk-netz__strom,
+  .sk-netz:not(.is-aktiv) .sk-netz__knoten--fk {
+    animation-play-state: paused;
   }
 
   .sk-netz__knoten {
@@ -136,39 +144,71 @@ import fkLogo from '~/assets/images/fk-logo.svg?url';
   }
 
   /* ── Animation ── */
-  @keyframes sk-netz-punkt {
-    0% {
-      left: var(--punkt-start);
-      opacity: 0;
-    }
-    5% {
-      left: var(--punkt-start);
+  /*
+    Ablauf (8s):
+    0,3–1,3 s  Verbindung Kunde → SK baut sich auf (Auftrag)
+    1,3–2,3 s  Pause
+    2,3–3,1 s  farbenkollektiv rückt an SK heran
+    4,6–5,3 s  Verbindung erlischt
+    5,3–6,3 s  Pause
+    6,3–7,1 s  farbenkollektiv rückt wieder weg
+  */
+  @keyframes sk-netz-strom {
+    0%,
+    3.75% {
       opacity: 1;
+      transform: scaleX(0);
     }
-    25%,
-    51% {
-      left: var(--punkt-ziel);
+    16.25%,
+    57.5% {
+      opacity: 1;
+      transform: scaleX(1);
+    }
+    66.25%,
+    99% {
+      opacity: 0;
+      transform: scaleX(1);
+    }
+    100% {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+  }
+  /* Elektrisches Flackern */
+  @keyframes sk-netz-flackern {
+    0%,
+    100% {
+      filter: brightness(1);
+    }
+    8% {
+      filter: brightness(1.6);
+    }
+    12% {
+      filter: brightness(0.85);
+    }
+    46% {
+      filter: brightness(1.35);
+    }
+    50% {
+      filter: brightness(1);
     }
     71% {
-      left: var(--punkt-start);
-      opacity: 1;
+      filter: brightness(1.8);
     }
-    76%,
-    100% {
-      left: var(--punkt-start);
-      opacity: 0;
+    74% {
+      filter: brightness(0.9);
     }
   }
   @keyframes sk-netz-fk {
     0%,
-    25% {
+    28.75% {
       left: var(--x-fk);
     }
-    37%,
-    76% {
+    38.75%,
+    78.75% {
       left: var(--fk-ziel);
     }
-    88%,
+    88.75%,
     100% {
       left: var(--x-fk);
     }
@@ -188,15 +228,36 @@ import fkLogo from '~/assets/images/fk-logo.svg?url';
 
   /* ── Bewegung reduziert: Endzustand ── */
   @media (prefers-reduced-motion: reduce) {
-    .sk-netz__punkt,
+    .sk-netz__strom,
     .sk-netz__knoten--fk {
       animation: none;
     }
-    .sk-netz__punkt {
-      left: var(--punkt-ziel);
+    .sk-netz__strom {
+      opacity: 1;
+      transform: none;
     }
     .sk-netz__knoten--fk {
       left: var(--fk-ziel);
     }
   }
 </style>
+
+<script>
+  const netze = document.querySelectorAll<HTMLElement>('.sk-netz');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (eintraege) => {
+        for (const e of eintraege) {
+          if (e.isIntersecting) {
+            e.target.classList.add('is-aktiv');
+            io.unobserve(e.target);
+          }
+        }
+      },
+      { threshold: 0.6 }
+    );
+    netze.forEach((n) => io.observe(n));
+  } else {
+    netze.forEach((n) => n.classList.add('is-aktiv'));
+  }
+</script>
