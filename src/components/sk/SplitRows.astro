@@ -110,7 +110,11 @@ const { erste = false } = Astro.props;
   .sk-row__inhalt :global(li::marker) {
     color: var(--sk-gruen);
   }
-  .sk-row__inhalt :global(a) {
+  .sk-row :global(.sk-row__aktion) {
+    margin: 24px 0 0;
+  }
+
+  .sk-row__inhalt :global(a:not(.sk-btn)) {
     color: var(--sk-gruen);
   }
 

@@ -27,7 +27,7 @@ const metadata = {
 
 <Layout metadata={metadata}>
   <Hero
-    lead="SEO Experte, Data Nerd & KI Stratege, der die Geschäfts- und Techwelt miteinander verschmelzen lässt. Von Mensch und Maschine gesehen werden: Mehr Traffic, mehr Anfragen und Entscheidungen aus Ihren Daten heraus."
+    lead="Als SEO-Experte, Data Nerd und KI-Stratege verbinde ich Geschäfts- und Techwelt. Sichtbarkeit bei Mensch und Maschine, Klarheit in Ihren Zahlen: mehr Traffic, mehr Anfragen, fundierte Entscheidungen."
     bild={portrait}
     bildAlt="Porträt von Stefan Kirchvogel"
     name="Stefan Kirchvogel"
@@ -43,12 +43,12 @@ const metadata = {
 
     <Fragment slot="tags">
       <Tag ton="gruen" karte="seo">SEO</Tag>
-      <Tag ton="ocker" karte="seo">GEO</Tag>
-      <Tag karte="seo">KI Sichtbarkeit</Tag>
-      <Tag ton="gruen" karte="engineering">Data Engineering</Tag>
+      <Tag ton="gruen" karte="seo">GEO</Tag>
+      <Tag ton="gruen" karte="seo">KI Sichtbarkeit</Tag>
+      <Tag ton="ocker" karte="engineering">Data Engineering</Tag>
       <Tag ton="ocker" karte="engineering">Data Pipeline</Tag>
       <Tag karte="analytics">Data Analytics</Tag>
-      <Tag ton="gruen" karte="analytics">Datenvisualisierung</Tag>
+      <Tag  karte="analytics">Datenvisualisierung</Tag>
     </Fragment>
   </Hero>
 
@@ -74,7 +74,7 @@ const metadata = {
         titel="Data Engineering"
         karte="engineering"
         href="/data-engineering"
-        einstieg={{ titel: 'Daten Workshop', text: 'Sie haben mehr Daten, als Sie denken', preis: 'ab 1.000 €' }}
+        einstieg={{ titel: 'Daten Workshop', text: 'Was schlummert in Ihren Systemen?', preis: 'ab 1.000 €' }}
       >
         Website, Shop, CRM, Buchhaltung: Überall plätschern Daten vor sich hin. Aus vielen Bächen wird ein Fluss.
       </ServiceCard>
@@ -83,9 +83,9 @@ const metadata = {
         titel="Data Analytics & Visualisierung"
         karte="analytics"
         href="/data-analytics"
-        einstieg={{ titel: 'Dashboard Sprint', text: 'Kleines Dashboard, große Wirkung', preis: 'ab 1.000 €' }}
+        einstieg={{ titel: 'Dashboard Sprint', text: 'Was sagen Ihre Zahlen?', preis: 'ab 1.000 €' }}
       >
-        Umsatz, Kosten, Kunden: Vor lauter Zahlen ssieht man den Wald nicht mehr. Ich baue Ihnen den Hochsitz:
+        Umsatz, Kosten, Kunden: Vor lauter Zahlen sieht man den Wald nicht mehr. Ich baue Ihnen den Hochsitz:
         Dashboard, ein Blick, alles klar!
       </ServiceCard>
     </div>
@@ -96,6 +96,15 @@ const metadata = {
       <SectionHeader slot="titel">
         Ich spreche <span class="sk-hl"><br />Nerd & Business.</span>
       </SectionHeader>
+      <p slot="titel" class="sk-row__aktion">
+        <Button href={getPermalink('/ueber-mich')} klein arrow>Über mich</Button>
+      </p>
+      <p>
+        Berater liefern meist nur die Strategie, Entwickler setzen erst beim Ticket an. Bei mir bekommen Sie <b>Strategie 
+        und Umsetzung aus einer Hand.</b> Mit <a href={getPermalink('/ueber-mich')}><b>meiner Erfahrung</b></a> übersetze 
+        ich Ihre Anforderungen direkt in technische Maßnahmen um. Sie erklären mir Ihr
+        Problem, ich arbeite an der Lösung.
+      </p>
       <Terminal
         szenen={[
           {
@@ -140,14 +149,14 @@ const metadata = {
     <SplitRow>
       <h3 slot="titel">Direkt mit dem Experten,<br /> <span class="sk-hl">ohne Umwege.</span></h3>
       <p>
-        Bei mir sprechen Sie vom <b>ersten Termin bis zum Ergebnis mit derselben Person</b>. Dazwischen sitzt Kein Key
+        Bei mir sprechen Sie vom <b>ersten Termin bis zum Ergebnis mit derselben Person</b>. Dazwischen sitzt kein Key
         Account Manager, kein Projektleiter, kein Junior.
       </p>
       <ul>
-        <li><b>Keine stille Post:</b> Was Sie mir erklären, geht nicht aufm Weg verloren.</li>
+        <li><b>Keine stille Post:</b> Was Sie mir erklären, geht nicht auf dem Weg verloren.</li>
         <li><b>Kurze Wege:</b> Schnelle Entscheidungen statt in Abstimmungsschleifen gefangen zu sein.</li>
         <li><b>Sie bezahlen Arbeit an Ihrem Projekt:</b> keinen Agentur Overhead.</li>
-        <li>Ich kenne Ihr Projekt auch in sechs Monaten noch im Detail.</li>
+        <li><b>Ich kenne Ihr Projekt</b> auch in sechs Monaten noch im Detail.</li>
       </ul>
     </SplitRow>
 
