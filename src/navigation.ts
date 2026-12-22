@@ -17,14 +17,14 @@ export const footerData = {
     {
       title: 'Leistungen',
       links: [
-        { text: 'SEO Berater', href: getPermalink('/seo-berater') },
+        { text: 'SEO-Berater', href: getPermalink('/seo-berater') },
         { text: 'Data Engineering', href: getPermalink('/data-engineering') },
         { text: 'Data Analytics', href: getPermalink('/data-analytics') },
       ],
     },
   ],
   kontakt: [
-    { text: 'Email', href: 'mailto:ich@stefankirchvogel.de' },
+    { text: 'E-Mail', href: 'mailto:ich@stefankirchvogel.de' },
     { text: 'Telefon', href: 'tel:0221' },
     { text: 'LinkedIn', href: 'https://www.linkedin.com/in/stefan-kirchvogel' },
   ],

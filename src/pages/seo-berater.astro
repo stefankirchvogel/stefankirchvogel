@@ -21,7 +21,7 @@ import { getHomePermalink, getPermalink } from '~/utils/permalinks';
 const metadata = {
   title: 'Freelancer für SEO und KI-Sichtbarkeit aus Köln',
   description:
-    'SEO-Berater und Freelancer aus Köln: Mehr Sichtbarkeit bei Google und in KI Antworten, vom Audit bis zur Umsetzung. Erstgespräch kostenlos.',
+    'SEO-Berater und Freelancer aus Köln: Mehr Sichtbarkeit bei Google und in KI-Antworten, vom Audit bis zur Umsetzung. Erstgespräch kostenlos.',
 };
 
 const breadcrumbs = [
@@ -72,7 +72,7 @@ const titelVon = (schritte: { titel: string }[]) => schritte.map((schritt) => sc
 
   <Hero
     label="SEO · GEO · Suchmaschinenoptimierung · KI-Sichtbarkeit"
-    lead="Gerade sucht jemand genau das, was Sie anbieten. Findet er Sie oder Ihren Wettbewerb? Ich bringe Sie bei Google und in KI Antworten nach vorne und messe, was wirkt."
+    lead="Gerade sucht jemand genau das, was Sie anbieten. Findet er Sie oder Ihren Wettbewerb? Ich bringe Sie bei Google und in KI-Antworten nach vorne und messe, was wirkt."
     bild={portrait}
     bildAlt="Stefan Kirchvogel, SEO- und GEO-Berater aus Köln"
     faktenTitel="Spielfelder"
@@ -193,12 +193,7 @@ const titelVon = (schritte: { titel: string }[]) => schritte.map((schritt) => sc
         titel="Sichtbarkeits Audit"
         preis="ab 800 €"
         hinweis="einmalig · 1–2 Wochen"
-        leistungen={[
-          'Wie sichtbar bin ich?',
-          'Wo hakt es?',
-          'Wer sind meine Wettbewerber?',
-          'Keyword Recherche',
-        ]}
+        leistungen={['Wie sichtbar bin ich?', 'Wo hakt es?', 'Wer sind meine Wettbewerber?', 'Keyword Recherche']}
         buttonText="Audit anfragen"
       />
       <PriceCard
@@ -206,7 +201,7 @@ const titelVon = (schritte: { titel: string }[]) => schritte.map((schritt) => sc
         titel="Starter"
         preis="ab 2.200 €"
         hinweis="einmalig · Projekt"
-        leistungen={['Sichtbarkeits Audit', 'Maßnahmen Empfehlung & Priorisierung']}
+        leistungen={['Sichtbarkeits Audit', 'Maßnahmenempfehlung & Priorisierung']}
         zusatz={['OnPage Umsetzung']}
         buttonText="Starter anfragen"
         empfohlen
@@ -216,7 +211,7 @@ const titelVon = (schritte: { titel: string }[]) => schritte.map((schritt) => sc
         titel="Grower"
         preis="ab 3.600 €"
         hinweis="einmalig · Projekt"
-        leistungen={['Sichtbarkeits Audit', 'Maßnahmen Empfehlung & Priorisierung', 'OnPage Umsetzung']}
+        leistungen={['Sichtbarkeits Audit', 'Maßnahmenempfehlung & Priorisierung', 'OnPage Umsetzung']}
         zusatz={['Content Erstellung (z. B. Landingpage / SEO Text für bestehende Seiten)']}
         buttonText="Grower anfragen"
       />
