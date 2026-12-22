@@ -1,24 +1,58 @@
 ---
-import Layout from '~/layouts/Layout.astro';
+import Layout from '~/layouts/PageLayout.astro';
+import Breadcrumbs from '~/components/sk/Breadcrumbs.astro';
 import { getHomePermalink } from '~/utils/permalinks';
 
-const title = `Error 404`;
+const metadata = {
+  title: 'Seite nicht gefunden (404)',
+  robots: { index: false, follow: true },
+};
+
+const breadcrumbs = [{ text: 'Start', href: getHomePermalink() }, { text: '404' }];
 ---
 
-<Layout metadata={{ title }}>
-  <section class="flex items-center h-full p-16">
-    <div class="container flex flex-col items-center justify-center px-5 mx-auto my-8">
-      <div class="max-w-md text-center">
-        <h2 class="mb-8 font-bold text-9xl">
-          <span class="sr-only">Error</span>
-          <span class="text-primary">404</span>
-        </h2>
-        <p class="text-3xl font-semibold md:text-3xl">Sorry, we couldn't find this page.</p>
-        <p class="mt-4 mb-8 text-lg text-muted dark:text-slate-400">
-          But don't worry, you can find plenty of other things on our homepage.
-        </p>
-        <a rel="noopener noreferrer" href={getHomePermalink()} class="btn ml-4">Back to homepage</a>
-      </div>
+<Layout metadata={metadata}>
+  <Breadcrumbs items={breadcrumbs} />
+
+  <section class="sk-404">
+    <div class="sk-container">
+      <p class="sk-404__ausruf">Oh …</p>
+      <p class="sk-404__code sk-hl">404</p>
+      <h1 class="sk-404__title">Diese Seite gibt es nicht :/</h1>
+      <p class="sk-404__text">Hier ist selbst die KI ratlos, und die erfindet sonst gern mal was.</p>
     </div>
   </section>
 </Layout>
+
+<style>
+  .sk-404 {
+    padding-block: 48px var(--sk-section);
+  }
+  .sk-404__ausruf {
+    margin: 0 0 8px;
+    font-family: var(--sk-font-head);
+    font-size: clamp(32px, 4.4vw, 48px);
+    line-height: 1.1;
+    color: var(--sk-ocker);
+  }
+  .sk-404__code {
+    margin: 0;
+    font-family: var(--sk-font-head);
+    font-size: clamp(72px, 12vw, 140px);
+    font-weight: var(--sk-fw-head);
+    line-height: 1;
+    letter-spacing: var(--sk-ls-head);
+  }
+  .sk-404__title {
+    margin: 16px 0 0;
+    font-size: clamp(26px, 3.4vw, 36px);
+    line-height: 1.2;
+  }
+  .sk-404__text {
+    max-width: 60ch;
+    margin: 16px 0 0;
+    font-size: clamp(22px, 2.6vw, 28px);
+    line-height: 1.4;
+    color: var(--sk-schiefer);
+  }
+</style>
