@@ -17,12 +17,16 @@ const { erste = false } = Astro.props;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
     gap: 64px;
     align-items: center;
-    padding-block: 56px;
+    padding-block: 40px;
     border-top: 1px solid var(--sk-linie);
   }
   .sk-row--erste {
     padding-top: 0;
     border-top: 0;
+  }
+  /* Letzte Zeile: Abstand nach unten liefert die Sektion */
+  .sk-row:last-child {
+    padding-bottom: 0;
   }
 
   .sk-row__titel :global(.sk-sh) {
@@ -122,7 +126,13 @@ const { erste = false } = Astro.props;
     .sk-row {
       grid-template-columns: 1fr;
       gap: 32px;
-      padding-block: 40px;
+      padding-block: 32px;
+    }
+    .sk-row--erste {
+      padding-top: 0;
+    }
+    .sk-row:last-child {
+      padding-bottom: 0;
     }
 
     /* Logo auf dem Handy mittig in der vollen Breite */

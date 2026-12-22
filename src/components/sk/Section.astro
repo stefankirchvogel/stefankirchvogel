@@ -56,6 +56,13 @@ const labelText = label ? (nummer ? `${nummer} / ${label}` : label) : undefined;
     padding-block: calc(var(--sk-section) / 2);
   }
 
+  .sk-section--kohle + .sk-section--hell {
+    padding-top: var(--sk-section);
+  }
+  .sk-section--hell:has(+ .sk-section--kohle) {
+    padding-bottom: var(--sk-section);
+  }
+
   .sk-section--kohle {
     padding-block: var(--sk-section);
     background: var(--sk-kohle);
@@ -71,7 +78,7 @@ const labelText = label ? (nummer ? `${nummer} / ${label}` : label) : undefined;
     display: flex;
     align-items: center;
     gap: 24px;
-    margin-bottom: 48px;
+    margin-bottom: 32px;
   }
   .sk-section__linie {
     flex: 1;
@@ -92,6 +99,7 @@ const labelText = label ? (nummer ? `${nummer} / ${label}` : label) : undefined;
   @media (max-width: 640px) {
     .sk-section__divider {
       gap: 16px;
+      margin-bottom: 24px;
     }
     .sk-section__linie {
       flex: 1 0 24px;

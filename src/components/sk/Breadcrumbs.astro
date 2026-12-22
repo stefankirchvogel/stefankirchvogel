@@ -54,6 +54,10 @@ const schema = {
   .sk-breadcrumbs {
     padding-top: 16px;
   }
+  /* Hero direkt unter den Brotkrumen: Abstand nach oben stark verkürzen */
+  .sk-breadcrumbs + :global(.sk-hero) {
+    padding-top: 24px;
+  }
   .sk-breadcrumbs__list {
     display: flex;
     flex-wrap: wrap;

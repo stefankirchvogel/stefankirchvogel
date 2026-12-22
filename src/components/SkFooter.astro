@@ -74,18 +74,18 @@ const { beschreibung = '', links = [], kontakt = [], secondaryLinks = [], footNo
 
 <style>
   .sk-footer {
-    margin-top: var(--sk-section);
+    margin-top: calc(var(--sk-section) / 2);
     background: var(--sk-kreide);
     border-top: 1px solid var(--sk-linie);
   }
   .sk-footer__inner {
-    padding-block: 64px 32px;
+    padding-block: 32px 24px;
   }
   .sk-footer__top {
     display: flex;
     flex-wrap: wrap;
     gap: clamp(32px, 5vw, 96px);
-    padding-bottom: 48px;
+    padding-bottom: 32px;
   }
   .sk-footer__brand {
     flex: 1 1 320px;
