@@ -24,8 +24,8 @@ export const footerData = {
     },
   ],
   kontakt: [
-    { text: 'E-Mail', href: 'mailto:ich@stefankirchvogel.de' },
-    { text: 'Telefon', href: 'tel:0221' },
+    { text: 'E-Mail', href: 'mailto:stefan@kirchvogel.tech' },
+    { text: 'Telefon', href: 'tel:+491731627054' },
     { text: 'LinkedIn', href: 'https://www.linkedin.com/in/stefan-kirchvogel' },
   ],
   secondaryLinks: [

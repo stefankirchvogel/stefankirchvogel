@@ -1,6 +1,6 @@
 site:
   name: 'Stefan Kirchvogel'
-  site: 'https://stefankirchvogel.de'
+  site: 'https://kirchvogel.tech'
   base: '/'
   trailingSlash: false
 
@@ -9,7 +9,7 @@ site:
 # Default SEO metadata
 metadata:
   title:
-    default: 'Stefan Kirchvogel | IT- und Unternehmensberater Köln'
+    default: 'Stefan Kirchvogel | SEO, Sichtbarkeits und Data Experte aus Köln'
     template: '%s | Stefan Kirchvogel'
   description: 'SEO & GEO, Data Engineering und Data Analytics für kleine und mittelständische Unternehmen in Köln'
   robots:

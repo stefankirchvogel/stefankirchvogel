@@ -6,10 +6,9 @@ interface Props {
   titel: string;
   buttonText?: string;
   buttonHref: string;
-  kontakt?: { text: string; href?: string }[];
 }
 
-const { id = 'kontakt', titel, buttonText = 'Erstgespräch vereinbaren', buttonHref, kontakt = [] } = Astro.props;
+const { id = 'kontakt', titel, buttonText = 'Erstgespräch vereinbaren', buttonHref } = Astro.props;
 ---
 
 <section id={id} class="sk-cta-wrap">
@@ -18,18 +17,6 @@ const { id = 'kontakt', titel, buttonText = 'Erstgespräch vereinbaren', buttonH
       <div class="sk-cta__text">
         <h2 class="sk-cta__title">{titel}</h2>
         <div class="sk-cta__lead"><slot /></div>
-        {
-          kontakt.length > 0 && (
-            <p class="sk-cta__kontakt">
-              {kontakt.map((k, i) => (
-                <>
-                  {i > 0 && <span aria-hidden="true"> · </span>}
-                  {k.href ? <a href={k.href}>{k.text}</a> : <span>{k.text}</span>}
-                </>
-              ))}
-            </p>
-          )
-        }
       </div>
       <Button href={buttonHref} variant="invert" arrow>{buttonText}</Button>
     </div>
@@ -65,14 +52,5 @@ const { id = 'kontakt', titel, buttonText = 'Erstgespräch vereinbaren', buttonH
     font-size: var(--sk-fs-klein);
     line-height: 1.6;
     color: var(--sk-auf-gruen-text);
-  }
-  .sk-cta__kontakt {
-    margin: var(--sk-space-4) 0 0;
-    font-family: var(--sk-font-head);
-    font-size: var(--sk-fs-meta);
-    color: var(--sk-auf-gruen-text);
-  }
-  .sk-cta__kontakt a {
-    color: var(--sk-kreide);
   }
 </style>
