@@ -58,7 +58,7 @@ const buttonVariant = empfohlen || dunkel ? 'white' : 'primary';
     display: flex;
     flex-direction: column;
     height: 100%;
-    padding: 27px;
+    padding: var(--sk-space-6);
     background: var(--sk-weiss);
     border: 2px solid var(--sk-gruen);
     border-radius: var(--sk-radius-card);
@@ -99,11 +99,11 @@ const buttonVariant = empfohlen || dunkel ? 'white' : 'primary';
     position: absolute;
     top: 20px;
     right: 28px;
-    padding: 5px 10px;
+    padding: var(--sk-space-1) var(--sk-space-2);
     border-radius: var(--sk-radius-pill);
     background: var(--sk-kreide);
     font-family: var(--sk-font-head);
-    font-size: 11px;
+    font-size: var(--sk-fs-mikro);
     font-weight: 500;
     line-height: 1.3;
     text-transform: uppercase;
@@ -111,39 +111,39 @@ const buttonVariant = empfohlen || dunkel ? 'white' : 'primary';
   }
   .sk-preis__label {
     font-family: var(--sk-font-head);
-    font-size: 12px;
+    font-size: var(--sk-fs-meta);
     line-height: 1.4;
     text-transform: uppercase;
     letter-spacing: 0.08em;
     color: var(--preis-label);
   }
   .sk-preis .sk-preis__titel {
-    margin-top: 6px;
-    font-size: 22px;
+    margin-top: var(--sk-space-2);
+    font-size: var(--sk-fs-lead);
     line-height: 1.3;
     color: var(--sk-schrift);
   }
   .sk-preis .sk-preis__betrag {
-    margin-top: 16px;
+    margin-top: var(--sk-space-4);
     font-family: var(--sk-font-head);
-    font-size: 26px;
+    font-size: var(--sk-fs-gross);
     font-weight: 600;
     line-height: 1.3;
     letter-spacing: var(--sk-ls-head);
     color: var(--preis-akzent);
   }
   .sk-preis .sk-preis__hinweis {
-    margin-top: 4px;
-    font-size: 14px;
+    margin-top: var(--sk-space-1);
+    font-size: var(--sk-fs-klein);
     line-height: 1.5;
     color: var(--sk-schiefer);
   }
 
   .sk-preis__liste {
     display: grid;
-    gap: 10px;
-    margin: 16px 0 24px;
-    padding: 20px 0 0;
+    gap: var(--sk-space-2);
+    margin: var(--sk-space-4) 0 var(--sk-space-6);
+    padding: var(--sk-space-5) 0 0;
     border-top: 1px solid var(--sk-linie);
     list-style: none;
     font-size: var(--sk-fs-klein);
@@ -152,7 +152,7 @@ const buttonVariant = empfohlen || dunkel ? 'white' : 'primary';
   }
   .sk-preis__liste li {
     position: relative;
-    padding-left: 22px;
+    padding-left: var(--sk-space-6);
   }
   .sk-preis__liste li::before {
     content: '✓' / '';
@@ -173,7 +173,7 @@ const buttonVariant = empfohlen || dunkel ? 'white' : 'primary';
   }
   /* Button füllt die Karte, wenig Innenabstand lässt auch lange Texte mit Pfeil hinein */
   .sk-preis__aktion :global(.sk-btn) {
-    padding: 0 8px;
+    padding: 0 var(--sk-space-2);
   }
 
   /* Vier schmale Karten nebeneinander: Titel belegt immer zwei Zeilen,

@@ -125,17 +125,17 @@ const isActive = (href?: string) => (href ? normalize(href) === currentPath : fa
   }
   .sk-header__inner {
     min-height: 84px;
-    padding-block: 16px;
+    padding-block: var(--sk-space-4);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 32px;
+    gap: var(--sk-space-8);
   }
 
   .sk-brand {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: var(--sk-space-3);
     color: var(--sk-schrift);
     text-decoration: none;
   }
@@ -148,7 +148,7 @@ const isActive = (href?: string) => (href ? normalize(href) === currentPath : fa
   .sk-brand__name {
     font-family: var(--sk-font-head);
     font-weight: 600;
-    font-size: 18px;
+    font-size: var(--sk-fs-body);
     line-height: 1.05;
     letter-spacing: -0.01em;
   }
@@ -156,12 +156,12 @@ const isActive = (href?: string) => (href ? normalize(href) === currentPath : fa
   .sk-nav {
     display: flex;
     align-items: center;
-    gap: 32px;
+    gap: var(--sk-space-8);
   }
   .sk-nav__list {
     display: flex;
     align-items: center;
-    gap: 28px;
+    gap: var(--sk-space-6);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -172,14 +172,14 @@ const isActive = (href?: string) => (href ? normalize(href) === currentPath : fa
   .sk-nav__link {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: var(--sk-space-2);
     min-height: 44px;
     padding: 0;
     background: none;
     border: 0;
     cursor: pointer;
     font-family: var(--sk-font-body);
-    font-size: 15px;
+    font-size: var(--sk-fs-klein);
     white-space: nowrap;
     text-transform: uppercase;
     letter-spacing: 0.06em;
@@ -207,11 +207,11 @@ const isActive = (href?: string) => (href ? normalize(href) === currentPath : fa
     left: -16px;
     min-width: 220px;
     margin: 0;
-    padding: 8px;
+    padding: var(--sk-space-2);
     list-style: none;
     background: var(--sk-flaeche);
     border: 1px solid var(--sk-linie);
-    border-radius: 10px;
+    border-radius: var(--sk-radius-m);
     box-shadow: 0 8px 24px rgb(22 24 27 / 0.06);
   }
   @media (hover: hover) {
@@ -224,10 +224,10 @@ const isActive = (href?: string) => (href ? normalize(href) === currentPath : fa
   }
   .sk-sub__link {
     display: block;
-    padding: 10px 12px;
-    border-radius: 6px;
+    padding: var(--sk-space-2) var(--sk-space-3);
+    border-radius: var(--sk-radius-m);
     font-family: var(--sk-font-head);
-    font-size: 14px;
+    font-size: var(--sk-fs-klein);
     letter-spacing: -0.01em;
     color: var(--sk-schrift);
     text-decoration: none;
@@ -242,12 +242,12 @@ const isActive = (href?: string) => (href ? normalize(href) === currentPath : fa
     display: inline-flex;
     align-items: center;
     height: 44px;
-    padding: 0 22px;
+    padding: 0 var(--sk-space-6);
     border: 1px solid var(--sk-gruen);
     border-radius: var(--sk-radius-pill);
     font-family: var(--sk-font-body);
     font-weight: 600;
-    font-size: 15px;
+    font-size: var(--sk-fs-klein);
     color: var(--sk-gruen);
     text-decoration: none;
     transition:
@@ -266,7 +266,7 @@ const isActive = (href?: string) => (href ? normalize(href) === currentPath : fa
   .sk-burger:focus-visible {
     outline: 2px solid var(--sk-gruen);
     outline-offset: 4px;
-    border-radius: 6px;
+    border-radius: var(--sk-radius-m);
   }
 
   .sk-burger {
@@ -277,13 +277,13 @@ const isActive = (href?: string) => (href ? normalize(href) === currentPath : fa
     .sk-header__inner {
       flex-wrap: wrap;
       /* 20px + 44px Logo + 20px = 84px: Logo bleibt beim Öffnen des Menüs stehen */
-      padding: 20px 12px;
+      padding: var(--sk-space-5) var(--sk-space-3);
     }
     .sk-burger {
       display: inline-flex;
       flex-direction: column;
       justify-content: center;
-      gap: 5px;
+      gap: var(--sk-space-1);
       width: 44px;
       height: 44px;
       background: none;
@@ -316,8 +316,8 @@ const isActive = (href?: string) => (href ? normalize(href) === currentPath : fa
       width: 100%;
       flex-direction: column;
       align-items: stretch;
-      gap: 16px;
-      padding: 8px 0 16px;
+      gap: var(--sk-space-4);
+      padding: var(--sk-space-2) 0 var(--sk-space-4);
     }
     .sk-header.is-open .sk-nav {
       display: flex;
@@ -330,13 +330,13 @@ const isActive = (href?: string) => (href ? normalize(href) === currentPath : fa
     .sk-nav__link {
       width: 100%;
       justify-content: space-between;
-      font-size: 16px;
+      font-size: var(--sk-fs-klein);
       border-bottom: 1px solid var(--sk-linie);
     }
     .sk-sub {
       position: static;
       min-width: 0;
-      padding: 4px 0 8px 12px;
+      padding: var(--sk-space-1) 0 var(--sk-space-2) var(--sk-space-3);
       background: none;
       border: 0;
       box-shadow: none;

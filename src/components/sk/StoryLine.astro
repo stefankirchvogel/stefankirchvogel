@@ -22,9 +22,9 @@ const { stationen } = Astro.props;
   .sk-story {
     position: relative;
     display: grid;
-    gap: 36px;
-    margin: 0 0 0 7px;
-    padding: 0 0 36px 2px;
+    gap: var(--sk-space-8);
+    margin: 0 0 0 var(--sk-space-2);
+    padding: 0 0 var(--sk-space-8) 2px;
     list-style: none;
   }
   /* Linie beginnt in der Mitte des ersten Punkts */
@@ -39,7 +39,7 @@ const { stationen } = Astro.props;
   }
   .sk-story__station {
     position: relative;
-    padding-left: 36px;
+    padding-left: var(--sk-space-8);
   }
   .sk-story__station::before {
     content: '';
@@ -53,7 +53,7 @@ const { stationen } = Astro.props;
   }
   .sk-story__label {
     margin: 0;
-    font-size: 12px;
+    font-size: var(--sk-fs-meta);
     font-weight: 400;
     line-height: 1.3;
     text-transform: uppercase;
@@ -61,7 +61,7 @@ const { stationen } = Astro.props;
     color: var(--sk-ocker);
   }
   .sk-story__text {
-    margin: 8px 0 0;
+    margin: var(--sk-space-2) 0 0;
     font-size: var(--sk-fs-body);
     line-height: 1.7;
     color: var(--sk-schrift);
@@ -69,7 +69,7 @@ const { stationen } = Astro.props;
 
   @media (max-width: 640px) {
     .sk-story__station {
-      padding-left: 24px;
+      padding-left: var(--sk-space-6);
     }
   }
 </style>

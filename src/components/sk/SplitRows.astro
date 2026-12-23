@@ -15,9 +15,9 @@ const { erste = false } = Astro.props;
   .sk-row {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
-    gap: 64px;
+    gap: var(--sk-space-16);
     align-items: center;
-    padding-block: 40px;
+    padding-block: var(--sk-space-10);
     border-top: 1px solid var(--sk-linie);
   }
   .sk-row--erste {
@@ -50,7 +50,7 @@ const { erste = false } = Astro.props;
 
   .sk-row__titel :global(.sk-partner-logo) {
     display: inline-block;
-    margin-top: 32px;
+    margin-top: var(--sk-space-8);
     transition: opacity 0.2s;
   }
   .sk-row__titel :global(.sk-partner-logo svg) {
@@ -67,7 +67,7 @@ const { erste = false } = Astro.props;
   .sk-row__titel :global(.sk-partner-logo:focus-visible) {
     outline: 2px solid var(--sk-gruen);
     outline-offset: 6px;
-    border-radius: 6px;
+    border-radius: var(--sk-radius-m);
   }
 
   @keyframes sk-wackeln {
@@ -101,21 +101,21 @@ const { erste = false } = Astro.props;
     color: var(--sk-schiefer);
   }
   .sk-row__inhalt :global(p) {
-    margin: 0 0 16px;
+    margin: 0 0 var(--sk-space-4);
   }
   .sk-row__inhalt :global(ul) {
     margin: 0;
-    padding-left: 20px;
+    padding-left: var(--sk-space-5);
     list-style: disc;
   }
   .sk-row__inhalt :global(li + li) {
-    margin-top: 8px;
+    margin-top: var(--sk-space-2);
   }
   .sk-row__inhalt :global(li::marker) {
     color: var(--sk-gruen);
   }
   .sk-row :global(.sk-row__aktion) {
-    margin: 24px 0 0;
+    margin: var(--sk-space-6) 0 0;
   }
 
   .sk-row__inhalt :global(a:not(.sk-btn)) {
@@ -125,8 +125,8 @@ const { erste = false } = Astro.props;
   @media (max-width: 900px) {
     .sk-row {
       grid-template-columns: 1fr;
-      gap: 32px;
-      padding-block: 32px;
+      gap: var(--sk-space-8);
+      padding-block: var(--sk-space-8);
     }
     .sk-row--erste {
       padding-top: 0;
@@ -148,7 +148,7 @@ const { erste = false } = Astro.props;
     .sk-row__inhalt :global(.sk-netz) {
       order: 1;
       width: 100%;
-      margin: 32px 0 0;
+      margin: var(--sk-space-8) 0 0;
     }
   }
 </style>

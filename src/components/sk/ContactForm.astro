@@ -199,8 +199,8 @@ const auswahl = [
   .sk-form {
     display: flex;
     flex-direction: column;
-    gap: 24px;
-    padding: 32px;
+    gap: var(--sk-space-6);
+    padding: var(--sk-space-8);
     background: var(--sk-weiss);
     border: 1px solid var(--sk-linie);
     border-radius: var(--sk-radius-card);
@@ -208,13 +208,13 @@ const auswahl = [
   .sk-form__grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
+    gap: var(--sk-space-4);
   }
 
   .sk-feld label,
   .sk-termin legend {
     display: block;
-    margin-bottom: 6px;
+    margin-bottom: var(--sk-space-2);
     padding: 0;
     font-size: var(--sk-fs-klein);
     font-weight: 600;
@@ -224,12 +224,12 @@ const auswahl = [
   .sk-feld textarea {
     display: block;
     width: 100%;
-    padding: 10px 14px;
+    padding: var(--sk-space-2) var(--sk-space-4);
     border: 1px solid var(--sk-linie);
-    border-radius: 12px;
+    border-radius: var(--sk-radius-l);
     background: var(--sk-weiss);
     font-family: var(--sk-font-body);
-    font-size: 16px;
+    font-size: var(--sk-fs-klein);
     font-weight: 600;
     line-height: 1.5;
     color: var(--sk-schrift);
@@ -256,8 +256,8 @@ const auswahl = [
     border-color: var(--sk-ocker);
   }
   .sk-feld__fehler {
-    margin: 6px 0 0;
-    font-size: 14px;
+    margin: var(--sk-space-2) 0 0;
+    font-size: var(--sk-fs-klein);
     line-height: 1.4;
     color: var(--sk-ocker);
   }
@@ -271,15 +271,15 @@ const auswahl = [
   .sk-termin__zeile {
     display: grid;
     grid-template-columns: 64px minmax(0, 1fr);
-    gap: 8px;
+    gap: var(--sk-space-2);
     align-items: center;
   }
   .sk-termin__zeile + .sk-termin__zeile {
-    margin-top: 10px;
+    margin-top: var(--sk-space-2);
   }
   .sk-termin__label {
     font-family: var(--sk-font-head);
-    font-size: 12px;
+    font-size: var(--sk-fs-meta);
     text-transform: uppercase;
     letter-spacing: 0.06em;
     color: var(--sk-schiefer);
@@ -287,7 +287,7 @@ const auswahl = [
   .sk-termin__optionen {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: var(--sk-space-2);
   }
   .sk-chip {
     position: relative;
@@ -304,7 +304,7 @@ const auswahl = [
     display: inline-flex;
     align-items: center;
     height: 40px;
-    padding: 0 14px;
+    padding: 0 var(--sk-space-4);
     border: 1px solid var(--sk-rand);
     border-radius: var(--sk-radius-pill);
     font-size: var(--sk-fs-klein);
@@ -328,9 +328,9 @@ const auswahl = [
   }
 
   .sk-form__hinweis {
-    margin: 12px 0 0;
-    padding-inline: 32px;
-    font-size: 13px;
+    margin: var(--sk-space-3) 0 0;
+    padding-inline: var(--sk-space-8);
+    font-size: var(--sk-fs-meta);
     line-height: 1.5;
     color: var(--sk-schiefer);
   }
@@ -345,14 +345,14 @@ const auswahl = [
     margin-top: -24px;
   }
   .sk-form__status p {
-    margin: 24px 0 0;
+    margin: var(--sk-space-6) 0 0;
     font-size: var(--sk-fs-klein);
     line-height: 1.5;
   }
 
   @media (max-width: 640px) {
     .sk-form {
-      padding: 20px;
+      padding: var(--sk-space-5);
     }
     .sk-form__grid {
       grid-template-columns: minmax(0, 1fr);
@@ -364,7 +364,7 @@ const auswahl = [
       display: grid;
     }
     .sk-form__hinweis {
-      padding-inline: 20px;
+      padding-inline: var(--sk-space-5);
     }
   }
 </style>

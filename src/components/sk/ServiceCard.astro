@@ -75,12 +75,12 @@ const { titel, karte, href, bild, bildAlt = '', einstieg } = Astro.props;
   .sk-card__body {
     position: relative;
     z-index: 1;
-    padding: 32px 32px 28px;
+    padding: var(--sk-space-8) var(--sk-space-8) var(--sk-space-6);
     text-align: center;
   }
   .sk-card__title {
-    margin: 0 0 16px;
-    font-size: 22px;
+    margin: 0 0 var(--sk-space-4);
+    font-size: var(--sk-fs-lead);
     line-height: 1.25;
     color: var(--sk-schrift);
   }
@@ -139,12 +139,12 @@ const { titel, karte, href, bild, bildAlt = '', einstieg } = Astro.props;
     bottom: -1px;
     z-index: 3;
     width: calc(100% - 64px);
-    padding: 14px 18px;
+    padding: var(--sk-space-4) var(--sk-space-4);
     transform: translateX(-50%);
     text-align: center;
     background: var(--sk-weiss);
     border: 1px solid var(--sk-linie);
-    border-radius: 12px 12px 0 0;
+    border-radius: var(--sk-radius-l) var(--sk-radius-l) 0 0;
     box-shadow: 0 -6px 20px rgb(22 24 27 / 0.06);
   }
   .sk-card__einstieg p {
@@ -152,16 +152,16 @@ const { titel, karte, href, bild, bildAlt = '', einstieg } = Astro.props;
   }
   .sk-card__einstieg-label {
     font-family: var(--sk-font-head);
-    font-size: 11px;
+    font-size: var(--sk-fs-mikro);
     text-transform: uppercase;
     letter-spacing: 0.08em;
     color: var(--sk-ocker);
   }
   .sk-card__einstieg-titel {
-    margin-top: 4px !important;
+    margin-top: var(--sk-space-1) !important;
     font-family: var(--sk-font-head);
     font-weight: 600;
-    font-size: 15px;
+    font-size: var(--sk-fs-klein);
     color: var(--sk-schrift);
   }
   .sk-card__einstieg-text {
@@ -171,12 +171,12 @@ const { titel, karte, href, bild, bildAlt = '', einstieg } = Astro.props;
     color: var(--sk-schiefer);
   }
   .sk-card__einstieg-preis {
-    margin-top: 10px !important;
-    padding-top: 10px;
+    margin-top: var(--sk-space-2) !important;
+    padding-top: var(--sk-space-2);
     border-top: 1px solid var(--sk-linie);
     font-family: var(--sk-font-head);
     font-weight: 600;
-    font-size: 14px;
+    font-size: var(--sk-fs-klein);
     color: var(--sk-gruen);
   }
 </style>

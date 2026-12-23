@@ -17,13 +17,13 @@ const { titel, as: Tag = 'h2' } = Astro.props;
   .sk-recht-zeile {
     display: grid;
     grid-template-columns: 340px minmax(0, 1fr);
-    gap: 8px 48px;
-    padding-block: 28px;
+    gap: var(--sk-space-2) var(--sk-space-12);
+    padding-block: var(--sk-space-6);
     border-top: 1px solid var(--sk-linie);
   }
   .sk-recht-zeile__titel {
     margin: 0;
-    font-size: 17px;
+    font-size: var(--sk-fs-card);
     line-height: 1.65;
     letter-spacing: 0;
     overflow-wrap: break-word;
@@ -40,7 +40,7 @@ const { titel, as: Tag = 'h2' } = Astro.props;
     font-style: normal;
   }
   .sk-recht-zeile__inhalt :global(* + :is(p, ul, address)) {
-    margin-top: 16px;
+    margin-top: var(--sk-space-4);
   }
   .sk-recht-zeile__inhalt :global(h4) {
     margin: 0;
@@ -51,17 +51,17 @@ const { titel, as: Tag = 'h2' } = Astro.props;
     color: var(--sk-schrift);
   }
   .sk-recht-zeile__inhalt :global(* + h4) {
-    margin-top: 28px;
+    margin-top: var(--sk-space-6);
   }
   .sk-recht-zeile__inhalt :global(h4 + p) {
-    margin-top: 4px;
+    margin-top: var(--sk-space-1);
   }
   .sk-recht-zeile__inhalt :global(ul) {
-    padding-left: 20px;
+    padding-left: var(--sk-space-5);
     list-style: disc;
   }
   .sk-recht-zeile__inhalt :global(li + li) {
-    margin-top: 8px;
+    margin-top: var(--sk-space-2);
   }
   .sk-recht-zeile__inhalt :global(li::marker) {
     color: var(--sk-gruen);
@@ -87,7 +87,7 @@ const { titel, as: Tag = 'h2' } = Astro.props;
   @media (max-width: 900px) {
     .sk-recht-zeile {
       grid-template-columns: minmax(0, 1fr);
-      padding-block: 24px;
+      padding-block: var(--sk-space-6);
     }
   }
 </style>

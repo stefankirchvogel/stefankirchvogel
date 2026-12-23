@@ -47,7 +47,7 @@ import fkLogo from '~/assets/images/fk-logo.svg?url';
     --strom-hell: #6ee7c0;
     --strom-glow: rgb(31 111 92 / 0.55);
     --fk-ziel: calc(var(--x-sk) + var(--k) * 0.85);
-    margin: 0 0 32px;
+    margin: 0 0 var(--sk-space-8);
   }
 
   .sk-netz__sr {
@@ -107,7 +107,7 @@ import fkLogo from '~/assets/images/fk-logo.svg?url';
     background: var(--sk-gruen);
     font-family: var(--sk-font-head);
     font-weight: 600;
-    font-size: 14px;
+    font-size: var(--sk-fs-klein);
     color: var(--sk-kreide);
   }
   .sk-netz__knoten--fk {
@@ -132,14 +132,14 @@ import fkLogo from '~/assets/images/fk-logo.svg?url';
   .sk-netz__labels {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    margin-top: 12px;
+    margin-top: var(--sk-space-3);
     text-align: center;
   }
   .sk-netz__label {
     display: block;
     font-family: var(--sk-font-head);
     font-weight: 500;
-    font-size: 13px;
+    font-size: var(--sk-fs-meta);
     color: var(--sk-schrift);
   }
 

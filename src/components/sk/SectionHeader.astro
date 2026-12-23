@@ -19,15 +19,15 @@ const { nummer, label, as: Tag = 'h2', zentriert = false, lead } = Astro.props;
 
 <style>
   .sk-sh {
-    margin-bottom: 40px;
+    margin-bottom: var(--sk-space-10);
   }
   .sk-sh--zentriert {
     text-align: center;
   }
   .sk-sh__label {
-    margin: 0 0 16px;
+    margin: 0 0 var(--sk-space-4);
     font-family: var(--sk-font-head);
-    font-size: 16px;
+    font-size: var(--sk-fs-klein);
     font-weight: 500;
     text-transform: uppercase;
     letter-spacing: 0.08em;
@@ -41,7 +41,7 @@ const { nummer, label, as: Tag = 'h2', zentriert = false, lead } = Astro.props;
   }
   .sk-sh__lead {
     max-width: 56ch;
-    margin: 12px 0 0;
+    margin: var(--sk-space-3) 0 0;
     font-size: var(--sk-fs-body);
     line-height: 1.6;
     color: var(--sk-text, var(--sk-schiefer));

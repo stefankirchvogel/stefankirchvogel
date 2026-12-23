@@ -39,17 +39,17 @@ const stil = `--platz:${platz}` + (platzStart ? `; --platz-start:${platzStart}` 
     grid-template-columns: 40px minmax(0, 1fr);
     align-content: center;
     align-items: center;
-    row-gap: 6px;
+    row-gap: var(--sk-space-2);
     min-height: 60px;
-    padding: 6px 14px;
+    padding: var(--sk-space-2) var(--sk-space-4);
     background: var(--sk-weiss);
     border: 1px solid var(--sk-linie);
-    border-radius: 12px;
+    border-radius: var(--sk-radius-l);
   }
   .sk-search-hit__platz {
     grid-row: span 2;
     font-family: var(--sk-font-head);
-    font-size: 13px;
+    font-size: var(--sk-fs-meta);
     font-weight: 600;
     color: var(--sk-schiefer);
   }
@@ -59,13 +59,13 @@ const stil = `--platz:${platz}` + (platzStart ? `; --platz-start:${platzStart}` 
   }
   .sk-search-hit__name {
     font-family: var(--sk-font-head);
-    font-size: 14px;
+    font-size: var(--sk-fs-klein);
     font-weight: 600;
     line-height: 1.4;
     color: var(--sk-schiefer);
   }
   .sk-search-hit__text {
-    font-size: 13px;
+    font-size: var(--sk-fs-meta);
     line-height: 1.4;
     color: var(--sk-schiefer);
   }

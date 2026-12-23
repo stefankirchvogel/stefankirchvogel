@@ -77,8 +77,8 @@ const labelText = label ? (nummer ? `${nummer} / ${label}` : label) : undefined;
   .sk-section__divider {
     display: flex;
     align-items: center;
-    gap: 24px;
-    margin-bottom: 32px;
+    gap: var(--sk-space-6);
+    margin-bottom: var(--sk-space-8);
   }
   .sk-section__linie {
     flex: 1;
@@ -88,7 +88,7 @@ const labelText = label ? (nummer ? `${nummer} / ${label}` : label) : undefined;
   .sk-section__label {
     margin: 0;
     font-family: var(--sk-font-head);
-    font-size: 20px;
+    font-size: var(--sk-fs-lead);
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.08em;
@@ -98,15 +98,15 @@ const labelText = label ? (nummer ? `${nummer} / ${label}` : label) : undefined;
 
   @media (max-width: 640px) {
     .sk-section__divider {
-      gap: 16px;
-      margin-bottom: 24px;
+      gap: var(--sk-space-4);
+      margin-bottom: var(--sk-space-6);
     }
     .sk-section__linie {
       flex: 1 0 24px;
     }
     .sk-section__label {
       min-width: 0;
-      font-size: 16px;
+      font-size: var(--sk-fs-klein);
       line-height: 1.35;
       text-align: center;
       white-space: normal;

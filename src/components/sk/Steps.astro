@@ -95,7 +95,7 @@ const { schritte } = Astro.props;
     --cursor-b: 10px;
     --cursor-h: 22px;
     position: relative;
-    padding-top: 64px;
+    padding-top: var(--sk-space-16);
   }
 
   /* ── Desktop: Spur waagerecht über den Schritten ── */
@@ -149,7 +149,7 @@ const { schritte } = Astro.props;
   .sk-ablauf__liste {
     display: grid;
     grid-template-columns: repeat(var(--n), minmax(0, 1fr));
-    gap: 32px;
+    gap: var(--sk-space-8);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -168,7 +168,7 @@ const { schritte } = Astro.props;
   .sk-ablauf__num {
     margin: 0;
     font-family: var(--sk-font-head);
-    font-size: 20px;
+    font-size: var(--sk-fs-lead);
     font-weight: 500;
     line-height: 1;
     color: var(--sk-text, var(--sk-schiefer));
@@ -179,7 +179,7 @@ const { schritte } = Astro.props;
   }
   .sk-ablauf__titel {
     margin: 0;
-    font-size: 20px;
+    font-size: var(--sk-fs-lead);
     color: var(--sk-head, var(--sk-schrift));
   }
   .sk-ablauf__text {
@@ -193,22 +193,22 @@ const { schritte } = Astro.props;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 8px 16px;
-    margin: 12px 0;
+    gap: var(--sk-space-2) var(--sk-space-4);
+    margin: var(--sk-space-3) 0;
   }
 
   .sk-ablauf__cta {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
-    margin-top: 10px;
+    gap: var(--sk-space-1);
+    margin-top: var(--sk-space-2);
     height: 32px;
-    padding: 0 14px;
+    padding: 0 var(--sk-space-4);
     border: 1px solid var(--sk-label, var(--sk-gruen));
     border-radius: var(--sk-radius-pill);
     font-family: var(--sk-font-body);
     font-weight: 600;
-    font-size: 13px;
+    font-size: var(--sk-fs-meta);
     color: var(--sk-label, var(--sk-gruen));
     text-decoration: none;
     white-space: nowrap;
@@ -229,7 +229,7 @@ const { schritte } = Astro.props;
   @media (max-width: 900px) {
     .sk-ablauf {
       padding-top: 0;
-      padding-left: 44px;
+      padding-left: var(--sk-space-10);
     }
     .sk-ablauf__spur {
       right: auto;
@@ -265,7 +265,7 @@ const { schritte } = Astro.props;
     }
     .sk-ablauf__liste {
       grid-template-columns: 1fr;
-      gap: 48px;
+      gap: var(--sk-space-12);
     }
   }
 

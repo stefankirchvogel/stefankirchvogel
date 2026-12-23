@@ -247,10 +247,10 @@ const letzter = LINIE[LINIE.length - 1];
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    gap: 4px 12px;
-    margin-bottom: 10px;
+    gap: var(--sk-space-1) var(--sk-space-3);
+    margin-bottom: var(--sk-space-2);
     font-family: var(--sk-font-head);
-    font-size: 12px;
+    font-size: var(--sk-fs-meta);
     line-height: 1.4;
     text-transform: uppercase;
     letter-spacing: 0.08em;
@@ -260,16 +260,16 @@ const letzter = LINIE[LINIE.length - 1];
   /* ── Frage über dem Fenster ── */
   .sk-analyse__marke {
     display: block;
-    margin-bottom: 6px;
+    margin-bottom: var(--sk-space-2);
     font-family: var(--sk-font-head);
-    font-size: 12px;
+    font-size: var(--sk-fs-meta);
     line-height: 1.3;
     text-transform: uppercase;
     letter-spacing: 0.08em;
     color: var(--sk-ocker);
   }
   .sk-analyse__frage {
-    margin: 8px 0 20px;
+    margin: var(--sk-space-2) 0 var(--sk-space-5);
   }
   /* Platzhalter und getippter Text liegen übereinander */
   .sk-analyse__frage-zeile {
@@ -304,7 +304,7 @@ const letzter = LINIE[LINIE.length - 1];
     overflow: hidden;
     background: var(--sk-weiss);
     border: 1px solid var(--sk-linie);
-    border-radius: 20px;
+    border-radius: var(--sk-radius-card);
     font-family: var(--sk-font-head);
     letter-spacing: 0;
     color: var(--sk-schrift);
@@ -314,13 +314,13 @@ const letzter = LINIE[LINIE.length - 1];
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    padding: 14px 24px;
+    gap: var(--sk-space-3);
+    padding: var(--sk-space-4) var(--sk-space-6);
     background: var(--sk-flaeche);
     border-bottom: 1px solid var(--sk-linie);
   }
   .sk-analyse__name {
-    font-size: 13px;
+    font-size: var(--sk-fs-meta);
     color: var(--sk-schiefer);
   }
   .sk-analyse__name strong {
@@ -332,11 +332,11 @@ const letzter = LINIE[LINIE.length - 1];
     display: inline-flex;
     align-items: center;
     height: 28px;
-    padding: 0 12px;
+    padding: 0 var(--sk-space-3);
     background: var(--sk-weiss);
     border: 1px solid var(--farbe);
     border-radius: var(--sk-radius-pill);
-    font-size: 12px;
+    font-size: var(--sk-fs-meta);
     font-weight: 600;
     color: var(--farbe);
     transition:
@@ -352,7 +352,7 @@ const letzter = LINIE[LINIE.length - 1];
 
   /* ScrollArea in der Karte: scrollt bis an den Kartenrand statt bis an den Bildschirmrand */
   .sk-analyse__karte :global(.sk-scroll) {
-    padding-block: 28px 22px;
+    padding-block: var(--sk-space-6) var(--sk-space-6);
   }
   .sk-analyse__karte :global(.sk-scroll__ausschnitt) {
     margin-inline: 0;
@@ -367,20 +367,20 @@ const letzter = LINIE[LINIE.length - 1];
   .sk-analyse__raster {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-    gap: 28px;
+    gap: var(--sk-space-6);
     align-items: stretch;
   }
   .sk-analyse__spalte {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: var(--sk-space-3);
   }
   .sk-analyse__spalte--trenner {
-    padding-left: 28px;
+    padding-left: var(--sk-space-6);
     border-left: 1px solid var(--sk-linie);
   }
   .sk-analyse__label {
-    font-size: 11px;
+    font-size: var(--sk-fs-mikro);
     text-transform: uppercase;
     letter-spacing: 0.08em;
     color: var(--sk-schiefer);
@@ -389,7 +389,7 @@ const letzter = LINIE[LINIE.length - 1];
   /* ── Tabelle ── */
   .sk-analyse__tabelle {
     border-top: 1px solid var(--sk-linie);
-    font-size: 13px;
+    font-size: var(--sk-fs-meta);
   }
   .sk-analyse__zeile {
     display: grid;
@@ -400,7 +400,7 @@ const letzter = LINIE[LINIE.length - 1];
     transition: background 0.25s;
   }
   .sk-analyse__zeile span {
-    padding: 8px 6px;
+    padding: var(--sk-space-2) var(--sk-space-2);
     text-align: right;
   }
   .sk-analyse__zeile span:first-child {
@@ -427,14 +427,14 @@ const letzter = LINIE[LINIE.length - 1];
   .sk-analyse__balkenliste {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: var(--sk-space-2);
   }
   .sk-analyse__balkenzeile {
     display: grid;
     grid-template-columns: 52px minmax(0, 1fr) 64px;
     align-items: center;
-    gap: 8px;
-    font-size: 13px;
+    gap: var(--sk-space-2);
+    font-size: var(--sk-fs-meta);
     color: var(--sk-schiefer);
   }
   .sk-analyse__balkenzeile.is-treffer {
@@ -474,8 +474,8 @@ const letzter = LINIE[LINIE.length - 1];
   .sk-analyse__linie {
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    margin-top: 8px;
+    gap: var(--sk-space-2);
+    margin-top: var(--sk-space-2);
     opacity: 0.25;
     transition: opacity 0.4s;
   }
@@ -505,11 +505,11 @@ const letzter = LINIE[LINIE.length - 1];
   .sk-analyse__achsenwert,
   .sk-analyse__endwert {
     font-family: var(--sk-font-head);
-    font-size: 10px;
+    font-size: var(--sk-fs-mikro);
     fill: var(--sk-schiefer);
   }
   .sk-analyse__endwert {
-    font-size: 11px;
+    font-size: var(--sk-fs-mikro);
     font-weight: 700;
     fill: var(--sk-ocker);
     opacity: 0;
@@ -518,17 +518,17 @@ const letzter = LINIE[LINIE.length - 1];
   /* ── Stufen unter dem Raster ── */
   .sk-analyse__stufen {
     display: flex;
-    gap: 6px;
-    margin: 20px 0 0;
+    gap: var(--sk-space-2);
+    margin: var(--sk-space-5) 0 0;
     padding: 0;
     list-style: none;
   }
   .sk-analyse__stufen li {
     flex: 1 1 0;
     min-width: 120px;
-    padding-top: 8px;
+    padding-top: var(--sk-space-2);
     border-top: 3px solid var(--sk-linie);
-    font-size: 11px;
+    font-size: var(--sk-fs-mikro);
     font-weight: 500;
     text-transform: uppercase;
     letter-spacing: 0.08em;
@@ -547,14 +547,14 @@ const letzter = LINIE[LINIE.length - 1];
 
   /* ── Antwort unter dem Fenster ── */
   .sk-analyse__antwort {
-    margin-top: 24px;
+    margin-top: var(--sk-space-6);
   }
   .sk-analyse__teile {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
-    gap: 24px;
+    gap: var(--sk-space-6);
     align-items: stretch;
-    padding-top: 16px;
+    padding-top: var(--sk-space-4);
     border-top: 2px solid var(--sk-gruen);
     font-size: var(--sk-fs-klein);
     line-height: 1.5;
@@ -563,7 +563,7 @@ const letzter = LINIE[LINIE.length - 1];
   .sk-analyse__teil {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: var(--sk-space-1);
     opacity: 0;
     transform: translateY(6px);
     transition:
@@ -582,15 +582,15 @@ const letzter = LINIE[LINIE.length - 1];
   }
   .sk-analyse__teil-label {
     font-family: var(--sk-font-head);
-    font-size: 11px;
+    font-size: var(--sk-fs-mikro);
     text-transform: uppercase;
     letter-spacing: 0.08em;
     color: var(--sk-ocker);
   }
   .sk-analyse__teil--empfehlung {
-    padding: 12px 14px;
+    padding: var(--sk-space-3) var(--sk-space-4);
     background: var(--sk-gruen);
-    border-radius: 10px;
+    border-radius: var(--sk-radius-m);
     font-weight: 600;
     color: var(--sk-kreide);
   }
@@ -619,19 +619,19 @@ const letzter = LINIE[LINIE.length - 1];
   @media (max-width: 900px) {
     .sk-analyse__teile {
       grid-template-columns: minmax(0, 1fr);
-      gap: 16px;
+      gap: var(--sk-space-4);
     }
   }
 
   @media (max-width: 640px) {
     .sk-analyse__leiste {
-      padding-inline: 16px;
+      padding-inline: var(--sk-space-4);
     }
     .sk-analyse__karte {
       --rand: 16px;
     }
     .sk-analyse__karte :global(.sk-scroll) {
-      padding-block: 16px;
+      padding-block: var(--sk-space-4);
     }
     /* Wie bei der PipelineAnimation: zoom verkleinert auch den Platzbedarf und die Scrollbreite */
     .sk-analyse__inhalt {

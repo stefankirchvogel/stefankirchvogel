@@ -233,10 +233,10 @@ const paketStil = ({ links, sichtbar }: { links: number; sichtbar: boolean }) =>
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    gap: 4px 12px;
-    margin-bottom: 10px;
+    gap: var(--sk-space-1) var(--sk-space-3);
+    margin-bottom: var(--sk-space-2);
     font-family: var(--sk-font-head);
-    font-size: 12px;
+    font-size: var(--sk-fs-meta);
     line-height: 1.4;
     text-transform: uppercase;
     letter-spacing: 0.08em;
@@ -247,7 +247,7 @@ const paketStil = ({ links, sichtbar }: { links: number; sichtbar: boolean }) =>
     overflow: hidden;
     background: var(--sk-weiss);
     border: 1px solid var(--sk-linie);
-    border-radius: 20px;
+    border-radius: var(--sk-radius-card);
     font-family: var(--sk-font-head);
     letter-spacing: 0;
     color: var(--sk-schrift);
@@ -257,13 +257,13 @@ const paketStil = ({ links, sichtbar }: { links: number; sichtbar: boolean }) =>
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    padding: 14px 24px;
+    gap: var(--sk-space-3);
+    padding: var(--sk-space-4) var(--sk-space-6);
     background: var(--sk-flaeche);
     border-bottom: 1px solid var(--sk-linie);
   }
   .sk-pipeline__name {
-    font-size: 13px;
+    font-size: var(--sk-fs-meta);
     color: var(--sk-schiefer);
   }
   .sk-pipeline__name strong {
@@ -275,11 +275,11 @@ const paketStil = ({ links, sichtbar }: { links: number; sichtbar: boolean }) =>
     display: inline-flex;
     align-items: center;
     height: 28px;
-    padding: 0 12px;
+    padding: 0 var(--sk-space-3);
     background: var(--sk-weiss);
     border: 1px solid var(--farbe);
     border-radius: var(--sk-radius-pill);
-    font-size: 12px;
+    font-size: var(--sk-fs-meta);
     font-weight: 600;
     color: var(--farbe);
     transition:
@@ -299,7 +299,7 @@ const paketStil = ({ links, sichtbar }: { links: number; sichtbar: boolean }) =>
     --rand: 24px;
   }
   .sk-pipeline__karte :global(.sk-scroll) {
-    padding-block: 28px 22px;
+    padding-block: var(--sk-space-6) var(--sk-space-6);
   }
   .sk-pipeline__karte :global(.sk-scroll__ausschnitt) {
     margin-inline: 0;
@@ -315,11 +315,11 @@ const paketStil = ({ links, sichtbar }: { links: number; sichtbar: boolean }) =>
     display: grid;
     grid-template-columns: 160px minmax(0, 1fr) 320px minmax(0, 0.7fr) 170px minmax(0, 0.7fr) 190px;
     grid-template-rows: repeat(5, 56px);
-    row-gap: 12px;
+    row-gap: var(--sk-space-3);
     align-items: center;
   }
   .sk-pipeline__titel {
-    font-size: 14px;
+    font-size: var(--sk-fs-klein);
     font-weight: 600;
   }
 
@@ -327,9 +327,9 @@ const paketStil = ({ links, sichtbar }: { links: number; sichtbar: boolean }) =>
   .sk-pipeline__ziel {
     box-sizing: border-box;
     display: flex;
-    padding: 0 12px;
+    padding: 0 var(--sk-space-3);
     border: 1px solid var(--sk-linie);
-    border-radius: 10px;
+    border-radius: var(--sk-radius-m);
     transition:
       border-color 0.4s,
       background 0.4s;
@@ -347,7 +347,7 @@ const paketStil = ({ links, sichtbar }: { links: number; sichtbar: boolean }) =>
     background: var(--sk-weiss);
   }
   .sk-pipeline__zeilen {
-    font-size: 11px;
+    font-size: var(--sk-fs-mikro);
     color: var(--sk-gruen);
     opacity: 0;
     transition: opacity 0.4s;
@@ -359,7 +359,7 @@ const paketStil = ({ links, sichtbar }: { links: number; sichtbar: boolean }) =>
   .sk-pipeline__leitung {
     position: relative;
     height: 2px;
-    margin: 0 14px;
+    margin: 0 var(--sk-space-4);
     background: var(--sk-linie);
     transition: background 0.4s;
   }
@@ -396,8 +396,8 @@ const paketStil = ({ links, sichtbar }: { links: number; sichtbar: boolean }) =>
     align-self: stretch;
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    padding: 16px 18px;
+    gap: var(--sk-space-2);
+    padding: var(--sk-space-4) var(--sk-space-4);
     overflow: hidden;
     background: var(--sk-kohle);
     border-radius: var(--sk-radius-card);
@@ -407,13 +407,13 @@ const paketStil = ({ links, sichtbar }: { links: number; sichtbar: boolean }) =>
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
-    padding-bottom: 10px;
+    gap: var(--sk-space-2);
+    padding-bottom: var(--sk-space-2);
     border-bottom: 1px solid #3a3d42;
   }
   .sk-pipeline__punkte {
     display: flex;
-    gap: 6px;
+    gap: var(--sk-space-2);
   }
   .sk-pipeline__punkte i {
     width: 9px;
@@ -422,14 +422,14 @@ const paketStil = ({ links, sichtbar }: { links: number; sichtbar: boolean }) =>
     background: #3a3d42;
   }
   .sk-pipeline__uhr {
-    font-size: 12px;
+    font-size: var(--sk-fs-meta);
     color: var(--sk-auf-kohle-akzent);
   }
   .sk-pipeline__log {
     display: flex;
     flex-direction: column;
-    gap: 7px;
-    font-size: 12px;
+    gap: var(--sk-space-2);
+    font-size: var(--sk-fs-meta);
     line-height: 1.45;
   }
   .sk-pipeline__logzeile {
@@ -458,16 +458,16 @@ const paketStil = ({ links, sichtbar }: { links: number; sichtbar: boolean }) =>
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 10px;
+    gap: var(--sk-space-2);
     height: 248px;
-    padding: 14px;
+    padding: var(--sk-space-4);
     background: var(--sk-weiss);
     border: 2px solid var(--sk-gruen);
     border-radius: var(--sk-radius-card);
     text-align: center;
   }
   .sk-pipeline__lager-label {
-    font-size: 11px;
+    font-size: var(--sk-fs-mikro);
     text-transform: uppercase;
     letter-spacing: 0.08em;
     color: var(--sk-schiefer);
@@ -475,7 +475,7 @@ const paketStil = ({ links, sichtbar }: { links: number; sichtbar: boolean }) =>
   .sk-pipeline__tabelle {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: var(--sk-space-1);
     width: 128px;
   }
   .sk-pipeline__tabellenkopf,
@@ -509,13 +509,13 @@ const paketStil = ({ links, sichtbar }: { links: number; sichtbar: boolean }) =>
     border-color: var(--sk-gruen);
   }
   .sk-pipeline__datensaetze {
-    font-size: 18px;
+    font-size: var(--sk-fs-body);
     font-weight: 700;
     color: var(--sk-gruen);
   }
   .sk-pipeline__lager-text {
     font-family: var(--sk-font-body);
-    font-size: 12px;
+    font-size: var(--sk-fs-meta);
     color: var(--sk-schiefer);
   }
 
@@ -523,7 +523,7 @@ const paketStil = ({ links, sichtbar }: { links: number; sichtbar: boolean }) =>
     grid-column: 7;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
+    gap: var(--sk-space-2);
     height: 56px;
   }
   .sk-pipeline__ziel.is-an {
@@ -535,7 +535,7 @@ const paketStil = ({ links, sichtbar }: { links: number; sichtbar: boolean }) =>
     gap: 2px;
   }
   .sk-pipeline__ziel-stand {
-    font-size: 11px;
+    font-size: var(--sk-fs-mikro);
     color: var(--sk-schiefer);
   }
   .sk-pipeline__ziel.is-an .sk-pipeline__ziel-stand {
@@ -559,17 +559,17 @@ const paketStil = ({ links, sichtbar }: { links: number; sichtbar: boolean }) =>
   /* ── Stufen unter dem Raster ── */
   .sk-pipeline__stufen {
     display: flex;
-    gap: 6px;
-    margin: 20px 0 0;
+    gap: var(--sk-space-2);
+    margin: var(--sk-space-5) 0 0;
     padding: 0;
     list-style: none;
   }
   .sk-pipeline__stufen li {
     flex: 1 1 0;
     min-width: 120px;
-    padding-top: 8px;
+    padding-top: var(--sk-space-2);
     border-top: 3px solid var(--sk-linie);
-    font-size: 11px;
+    font-size: var(--sk-fs-mikro);
     font-weight: 500;
     text-transform: uppercase;
     letter-spacing: 0.08em;
@@ -588,13 +588,13 @@ const paketStil = ({ links, sichtbar }: { links: number; sichtbar: boolean }) =>
 
   @media (max-width: 640px) {
     .sk-pipeline__leiste {
-      padding-inline: 16px;
+      padding-inline: var(--sk-space-4);
     }
     .sk-pipeline__karte {
       --rand: 16px;
     }
     .sk-pipeline__karte :global(.sk-scroll) {
-      padding-block: 16px;
+      padding-block: var(--sk-space-4);
     }
     /* Halbe Größe: die ganze Grafik nimmt etwa ein Drittel der Bildschirmhöhe ein.
        zoom verkleinert anders als transform auch den Platzbedarf und die Scrollbreite. */

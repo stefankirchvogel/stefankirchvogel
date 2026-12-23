@@ -79,7 +79,7 @@ const { titel, beschreibung, adressleiste = false } = Astro.props;
     overflow: hidden;
     background: var(--sk-weiss);
     border: 1px solid var(--sk-linie);
-    border-radius: 20px;
+    border-radius: var(--sk-radius-card);
     letter-spacing: 0;
   }
   .sk-app-window.is-aktiv {
@@ -88,13 +88,13 @@ const { titel, beschreibung, adressleiste = false } = Astro.props;
   .sk-app-window__leiste {
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding: 12px 18px;
+    gap: var(--sk-space-3);
+    padding: var(--sk-space-3) var(--sk-space-4);
     background: var(--sk-flaeche);
   }
   .sk-app-window__punkte {
     display: flex;
-    gap: 6px;
+    gap: var(--sk-space-2);
   }
   .sk-app-window__punkte i {
     width: 10px;
@@ -104,15 +104,15 @@ const { titel, beschreibung, adressleiste = false } = Astro.props;
   }
   .sk-app-window__titel {
     flex: 1;
-    padding-block: 4px;
+    padding-block: var(--sk-space-1);
     font-family: var(--sk-font-head);
-    font-size: 13px;
+    font-size: var(--sk-fs-meta);
     font-weight: 600;
     line-height: 18px;
     color: var(--sk-schrift);
   }
   .sk-app-window__titel--adresse {
-    padding-inline: 12px;
+    padding-inline: var(--sk-space-3);
     border-radius: var(--sk-radius-pill);
     background: var(--sk-kreide);
   }

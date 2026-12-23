@@ -334,27 +334,27 @@ const ansichten = filialen.map(({ name, umsatz, kosten, antwort }) => {
   .sk-vergleich {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: var(--sk-space-5);
   }
   .sk-vergleich__kopf {
     display: flex;
     flex-wrap: wrap;
     align-items: flex-end;
     justify-content: space-between;
-    gap: 16px;
+    gap: var(--sk-space-4);
   }
   .sk-vergleich__frage {
     margin: 0;
     font-family: var(--sk-font-head);
-    font-size: 22px;
+    font-size: var(--sk-fs-lead);
     font-weight: 700;
     line-height: 1.3;
     color: var(--sk-schrift);
   }
   .sk-vergleich__frage span {
     display: block;
-    margin-bottom: 4px;
-    font-size: 13px;
+    margin-bottom: var(--sk-space-1);
+    font-size: var(--sk-fs-meta);
     font-weight: 600;
     color: var(--sk-gruen);
   }
@@ -394,7 +394,7 @@ const ansichten = filialen.map(({ name, umsatz, kosten, antwort }) => {
     border-radius: var(--sk-radius-pill);
     background: transparent;
     font-family: var(--sk-font-head);
-    font-size: 14px;
+    font-size: var(--sk-fs-klein);
     font-weight: 600;
     color: var(--sk-schiefer);
     cursor: pointer;
@@ -414,7 +414,7 @@ const ansichten = filialen.map(({ name, umsatz, kosten, antwort }) => {
     overflow: hidden;
     background: var(--sk-weiss);
     border: 1px solid var(--sk-linie);
-    border-radius: 20px;
+    border-radius: var(--sk-radius-card);
   }
   .sk-vergleich__vorher,
   .sk-vergleich__nachher {
@@ -436,8 +436,8 @@ const ansichten = filialen.map(({ name, umsatz, kosten, antwort }) => {
   }
   .sk-vergleich__laschen {
     display: flex;
-    gap: 4px;
-    padding: 10px 14px 0;
+    gap: var(--sk-space-1);
+    padding: var(--sk-space-2) var(--sk-space-4) 0;
     overflow-x: auto;
     background: #e6e6e6;
     box-shadow: inset 0 -1px 0 #bfbfbf;
@@ -445,12 +445,12 @@ const ansichten = filialen.map(({ name, umsatz, kosten, antwort }) => {
   .sk-vergleich__laschen button {
     flex: none;
     height: 40px;
-    padding: 0 14px;
+    padding: 0 var(--sk-space-4);
     border: 1px solid #bfbfbf;
-    border-radius: 8px 8px 0 0;
+    border-radius: var(--sk-radius-m) var(--sk-radius-m) 0 0;
     background: #d6d6d6;
     font-family: Arial, sans-serif;
-    font-size: 13px;
+    font-size: var(--sk-fs-meta);
     color: #444444;
     cursor: pointer;
   }
@@ -475,21 +475,21 @@ const ansichten = filialen.map(({ name, umsatz, kosten, antwort }) => {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: center;
-    gap: 20px;
-    padding: 20px;
+    gap: var(--sk-space-5);
+    padding: var(--sk-space-5);
     background-image:
       linear-gradient(to right, #e4e4e4 1px, transparent 1px), linear-gradient(to bottom, #e4e4e4 1px, transparent 1px);
     background-size: 72px 24px;
   }
   .sk-vergleich__blatt figure {
     margin: 0;
-    padding: 14px 10px 10px;
+    padding: var(--sk-space-4) var(--sk-space-2) var(--sk-space-2);
     background: #ffffff;
     border: 1px solid #bfbfbf;
   }
   .sk-vergleich__blatt figcaption {
-    margin-bottom: 8px;
-    font-size: 15px;
+    margin-bottom: var(--sk-space-2);
+    font-size: var(--sk-fs-klein);
     text-align: center;
     color: #595959;
   }
@@ -502,19 +502,19 @@ const ansichten = filialen.map(({ name, umsatz, kosten, antwort }) => {
     stroke: #d9d9d9;
   }
   .sk-vergleich__blatt text {
-    font-size: 10px;
+    font-size: var(--sk-fs-mikro);
     fill: #595959;
   }
 
   /* ── Nachher: Grau ist Kontext, Farbe ist Aussage ── */
   .sk-vergleich__nachher {
-    gap: 20px;
-    padding: 28px;
+    gap: var(--sk-space-5);
+    padding: var(--sk-space-6);
   }
   .sk-vergleich__aussage {
     margin: 0;
     font-family: var(--sk-font-head);
-    font-size: 20px;
+    font-size: var(--sk-fs-lead);
     font-weight: 700;
     line-height: 1.3;
     color: var(--sk-schrift);
@@ -522,16 +522,16 @@ const ansichten = filialen.map(({ name, umsatz, kosten, antwort }) => {
   .sk-vergleich__chips {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: var(--sk-space-2);
   }
   .sk-vergleich__chips button {
     height: 40px;
-    padding: 0 18px;
+    padding: 0 var(--sk-space-4);
     border: 1px solid var(--sk-rand);
     border-radius: var(--sk-radius-pill);
     background: transparent;
     font-family: var(--sk-font-head);
-    font-size: 14px;
+    font-size: var(--sk-fs-klein);
     font-weight: 600;
     color: var(--sk-schiefer);
     cursor: pointer;
@@ -561,7 +561,7 @@ const ansichten = filialen.map(({ name, umsatz, kosten, antwort }) => {
     min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: var(--sk-space-5);
   }
   .sk-vergleich__blatt:not(.is-aktiv),
   .sk-vergleich__filiale:not(.is-aktiv) {
@@ -577,17 +577,17 @@ const ansichten = filialen.map(({ name, umsatz, kosten, antwort }) => {
     display: grid;
     grid-template-columns: repeat(3, auto);
     justify-content: space-between;
-    gap: 16px;
+    gap: var(--sk-space-4);
     margin: 0;
   }
   .sk-vergleich__kennzahlen dt {
-    font-size: 14px;
+    font-size: var(--sk-fs-klein);
     color: var(--sk-schiefer);
   }
   .sk-vergleich__kennzahlen dd {
     margin: 2px 0 0;
     font-family: var(--sk-font-head);
-    font-size: 22px;
+    font-size: var(--sk-fs-lead);
     font-weight: 700;
     color: var(--sk-schrift);
   }
@@ -602,7 +602,7 @@ const ansichten = filialen.map(({ name, umsatz, kosten, antwort }) => {
   }
   .sk-vergleich__plot text {
     font-family: var(--sk-font-head);
-    font-size: 12px;
+    font-size: var(--sk-fs-meta);
     fill: var(--sk-schiefer);
   }
   .sk-vergleich__plot .raster {
@@ -630,7 +630,7 @@ const ansichten = filialen.map(({ name, umsatz, kosten, antwort }) => {
     opacity: 0.75;
   }
   .sk-vergleich__plot .name {
-    font-size: 14px;
+    font-size: var(--sk-fs-klein);
     font-weight: 700;
     fill: var(--sk-schrift);
   }
@@ -674,7 +674,7 @@ const ansichten = filialen.map(({ name, umsatz, kosten, antwort }) => {
 
   .sk-vergleich__quelle {
     margin: auto 0 0;
-    font-size: 13px;
+    font-size: var(--sk-fs-meta);
     color: var(--sk-schiefer);
   }
 
@@ -683,11 +683,11 @@ const ansichten = filialen.map(({ name, umsatz, kosten, antwort }) => {
       grid-template-columns: 1fr;
     }
     .sk-vergleich__nachher {
-      padding: 20px;
+      padding: var(--sk-space-5);
     }
     .sk-vergleich__kennzahlen {
       grid-template-columns: 1fr;
-      gap: 8px;
+      gap: var(--sk-space-2);
     }
     .sk-vergleich__kennzahlen > div {
       display: flex;
@@ -695,13 +695,13 @@ const ansichten = filialen.map(({ name, umsatz, kosten, antwort }) => {
       justify-content: space-between;
     }
     .sk-vergleich__kennzahlen dd {
-      font-size: 18px;
+      font-size: var(--sk-fs-body);
     }
     .sk-vergleich__plot > text {
-      font-size: 20px;
+      font-size: var(--sk-fs-lead);
     }
     .sk-vergleich__plot > .name {
-      font-size: 22px;
+      font-size: var(--sk-fs-lead);
     }
     .sk-vergleich__plot > .name--umsatz {
       transform: translateY(-14px);

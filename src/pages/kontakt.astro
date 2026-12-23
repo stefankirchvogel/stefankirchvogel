@@ -53,18 +53,18 @@ const direkt = [
 
 <style>
   .sk-kontakt {
-    padding-block: 40px var(--sk-section);
+    padding-block: var(--sk-space-10) var(--sk-section);
   }
   .sk-kontakt__grid {
     display: grid;
     grid-template-columns: 340px minmax(0, 1fr);
-    gap: 48px;
+    gap: var(--sk-space-12);
     align-items: start;
   }
   .sk-kontakt__label {
-    margin: 0 0 12px;
+    margin: 0 0 var(--sk-space-3);
     font-family: var(--sk-font-head);
-    font-size: 13px;
+    font-size: var(--sk-fs-meta);
     text-transform: uppercase;
     letter-spacing: 0.08em;
     color: var(--sk-gruen);
@@ -90,19 +90,19 @@ const direkt = [
   }
   .sk-kontakt__lead {
     max-width: 60ch;
-    margin: 16px 0 0;
-    font-size: 17px;
+    margin: var(--sk-space-4) 0 0;
+    font-size: var(--sk-fs-card);
     line-height: 1.6;
     color: var(--sk-schiefer);
   }
   .sk-kontakt__direkt {
-    margin-top: 32px;
-    padding-top: 20px;
+    margin-top: var(--sk-space-8);
+    padding-top: var(--sk-space-5);
     border-top: 1px solid var(--sk-linie);
   }
   .sk-kontakt__direkt h2 {
-    margin: 0 0 4px;
-    font-size: 12px;
+    margin: 0 0 var(--sk-space-1);
+    font-size: var(--sk-fs-meta);
     font-weight: 400;
     text-transform: uppercase;
     letter-spacing: 0.06em;
@@ -116,7 +116,7 @@ const direkt = [
   .sk-kontakt__direkt li {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: var(--sk-space-3);
     min-height: 38px;
     font-size: var(--sk-fs-klein);
     color: var(--sk-schiefer);
@@ -126,7 +126,7 @@ const direkt = [
     color: var(--sk-gruen);
   }
   .sk-kontakt__direkt a {
-    padding-block: 6px;
+    padding-block: var(--sk-space-2);
     text-decoration: none;
   }
   .sk-kontakt__direkt a:hover {
@@ -137,7 +137,7 @@ const direkt = [
   @media (max-width: 900px) {
     .sk-kontakt__grid {
       grid-template-columns: minmax(0, 1fr);
-      gap: 40px;
+      gap: var(--sk-space-10);
     }
   }
 </style>

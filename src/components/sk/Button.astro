@@ -31,14 +31,14 @@ const Tag = href ? 'a' : 'button';
     align-items: center;
     justify-content: center;
     height: 52px;
-    padding: 0 28px;
+    padding: 0 var(--sk-space-6);
     border: 1px solid var(--btn-rand, transparent);
     border-radius: var(--sk-radius-pill);
     background: var(--btn-bg);
     color: var(--btn-text);
     font-family: var(--sk-font-body);
     font-weight: 600;
-    font-size: 16px;
+    font-size: var(--sk-fs-klein);
     text-decoration: none;
     white-space: nowrap;
     cursor: pointer;
@@ -49,8 +49,8 @@ const Tag = href ? 'a' : 'button';
   }
   .sk-btn--klein {
     height: 30px;
-    padding: 0 14px;
-    font-size: 14px;
+    padding: 0 var(--sk-space-4);
+    font-size: var(--sk-fs-klein);
     vertical-align: middle;
   }
   .sk-btn__pfeil {

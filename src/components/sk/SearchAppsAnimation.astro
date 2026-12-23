@@ -132,12 +132,12 @@ const aufbau = (schritt: number) => ab(SENDEN + schritt * SCHRITT);
   .sk-search-apps-animation {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px;
+    gap: var(--sk-space-6);
   }
   .sk-search-apps-animation__hinweis {
-    margin: 12px 0 0;
+    margin: var(--sk-space-3) 0 0;
     font-family: var(--sk-font-head);
-    font-size: 12px;
+    font-size: var(--sk-fs-meta);
     line-height: 1.4;
     text-align: center;
     text-transform: uppercase;
@@ -151,25 +151,25 @@ const aufbau = (schritt: number) => ab(SENDEN + schritt * SCHRITT);
     --abstand: 4px;
     --seite: 44px;
     --schritt: calc(var(--zeile) + var(--abstand));
-    padding: 20px 22px;
+    padding: var(--sk-space-5) var(--sk-space-6);
   }
   .sk-suche__feld {
     display: flex;
     align-items: center;
     height: 44px;
-    margin-bottom: 16px;
-    padding-inline: 18px;
+    margin-bottom: var(--sk-space-4);
+    padding-inline: var(--sk-space-4);
     overflow: hidden;
     border: 1px solid var(--sk-linie);
     border-radius: var(--sk-radius-pill);
     font-family: var(--sk-font-head);
-    font-size: 15px;
+    font-size: var(--sk-fs-klein);
     white-space: nowrap;
     color: var(--sk-schrift);
   }
   .sk-suche__feld svg {
     flex-shrink: 0;
-    margin-right: 12px;
+    margin-right: var(--sk-space-3);
     color: var(--sk-schiefer);
   }
   .sk-suche__text {
@@ -180,31 +180,31 @@ const aufbau = (schritt: number) => ab(SENDEN + schritt * SCHRITT);
     --sk-bar: var(--sk-auf-gruen-text);
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    margin-bottom: 12px;
-    padding: 14px;
+    gap: var(--sk-space-2);
+    margin-bottom: var(--sk-space-3);
+    padding: var(--sk-space-4);
     background: color-mix(in srgb, var(--sk-auf-gruen-text) 40%, var(--sk-weiss));
     border: 1px solid var(--sk-auf-kohle-akzent);
-    border-radius: 12px;
+    border-radius: var(--sk-radius-l);
   }
   .sk-ki__titel {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--sk-space-2);
     margin: 0;
     font-family: var(--sk-font-head);
-    font-size: 14px;
+    font-size: var(--sk-fs-klein);
     font-weight: 600;
     line-height: 1.4;
     color: var(--sk-gruen);
   }
   .sk-ki__quelle {
     align-self: flex-start;
-    padding: 3px 12px;
+    padding: 3px var(--sk-space-3);
     border-radius: var(--sk-radius-pill);
     background: var(--sk-gruen);
     font-family: var(--sk-font-head);
-    font-size: 12px;
+    font-size: var(--sk-fs-meta);
     font-weight: 600;
     line-height: 18px;
     color: var(--sk-kreide);
@@ -227,7 +227,7 @@ const aufbau = (schritt: number) => ab(SENDEN + schritt * SCHRITT);
     height: calc(var(--seite) - var(--abstand));
     margin: 0;
     font-family: var(--sk-font-head);
-    font-size: 12px;
+    font-size: var(--sk-fs-meta);
     line-height: 32px;
     text-align: center;
     text-transform: uppercase;
@@ -240,9 +240,9 @@ const aufbau = (schritt: number) => ab(SENDEN + schritt * SCHRITT);
     flex: 1;
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    padding: 18px 20px 20px;
-    font-size: 14px;
+    gap: var(--sk-space-2);
+    padding: var(--sk-space-4) var(--sk-space-5) var(--sk-space-5);
+    font-size: var(--sk-fs-klein);
     line-height: 1.5;
     color: var(--sk-schrift);
   }
@@ -252,27 +252,27 @@ const aufbau = (schritt: number) => ab(SENDEN + schritt * SCHRITT);
   .sk-chat__frage {
     align-self: flex-end;
     max-width: 88%;
-    padding: 10px 14px;
+    padding: var(--sk-space-2) var(--sk-space-4);
     background: var(--sk-flaeche);
-    border-radius: 16px 16px 2px 16px;
+    border-radius: var(--sk-radius-card) var(--sk-radius-card) 2px var(--sk-radius-card);
   }
   .sk-chat .sk-chat__antwort {
-    margin-block: 4px;
+    margin-block: var(--sk-space-1);
   }
   .sk-chat__fuss {
-    padding: 14px 18px;
+    padding: var(--sk-space-4) var(--sk-space-4);
     border-top: 1px solid var(--sk-linie);
   }
   .sk-chat__eingabe {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: var(--sk-space-3);
     height: 48px;
-    padding-inline: 14px;
+    padding-inline: var(--sk-space-4);
     border: 1px solid var(--sk-linie);
-    border-radius: 14px;
-    font-size: 14px;
+    border-radius: var(--sk-radius-card);
+    font-size: var(--sk-fs-klein);
     color: var(--sk-rand);
   }
   /* Langer Text läuft wie in einem echten Eingabefeld nach links aus dem Bild */
@@ -390,7 +390,7 @@ const aufbau = (schritt: number) => ab(SENDEN + schritt * SCHRITT);
   @keyframes sk-zeichen {
     from,
     to {
-      font-size: 14px;
+      font-size: var(--sk-fs-klein);
     }
   }
   @keyframes sk-platzhalter {
@@ -408,20 +408,20 @@ const aufbau = (schritt: number) => ab(SENDEN + schritt * SCHRITT);
   @media (max-width: 900px) {
     .sk-search-apps-animation {
       grid-template-columns: 1fr;
-      gap: 32px;
+      gap: var(--sk-space-8);
     }
   }
   @media (max-width: 640px) {
     .sk-suche {
-      padding-inline: 14px;
+      padding-inline: var(--sk-space-4);
     }
     .sk-suche__feld {
-      padding-inline: 14px;
-      font-size: 13px;
+      padding-inline: var(--sk-space-4);
+      font-size: var(--sk-fs-meta);
     }
     .sk-chat,
     .sk-chat__fuss {
-      padding-inline: 14px;
+      padding-inline: var(--sk-space-4);
     }
   }
 </style>

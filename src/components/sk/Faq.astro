@@ -61,7 +61,7 @@ const schema = {
   .sk-faq {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-    gap: 48px;
+    gap: var(--sk-space-12);
   }
   .sk-faq--zweispaltig {
     grid-template-columns: minmax(0, 1fr);
@@ -71,7 +71,7 @@ const schema = {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: start;
-    gap: 48px;
+    gap: var(--sk-space-12);
   }
   .sk-faq__list {
     border-top: 1px solid var(--sk-linie);
@@ -83,12 +83,12 @@ const schema = {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 24px;
+    gap: var(--sk-space-6);
     min-height: 44px;
-    padding: 16px 0;
+    padding: var(--sk-space-4) 0;
     font-family: var(--sk-font-head);
     font-weight: 600;
-    font-size: 15px;
+    font-size: var(--sk-fs-klein);
     color: var(--sk-schrift);
     cursor: pointer;
     list-style: none;
@@ -103,7 +103,7 @@ const schema = {
   .sk-faq__icon::before {
     content: '+';
     font-family: var(--sk-font-head);
-    font-size: 18px;
+    font-size: var(--sk-fs-body);
     color: var(--sk-gruen);
   }
   .sk-faq__item[open] .sk-faq__icon::before {
@@ -111,8 +111,8 @@ const schema = {
   }
   .sk-faq__antwort {
     max-width: 70ch;
-    margin: 0 0 20px;
-    font-size: 15px;
+    margin: 0 0 var(--sk-space-5);
+    font-size: var(--sk-fs-klein);
     line-height: 1.65;
     color: var(--sk-schiefer);
   }

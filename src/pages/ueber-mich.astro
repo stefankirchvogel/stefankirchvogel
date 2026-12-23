@@ -245,19 +245,19 @@ const zahlen = [
   .zahlen {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 16px;
-    margin: 32px 0 0;
-    padding-top: 16px;
+    gap: var(--sk-space-4);
+    margin: var(--sk-space-8) 0 0;
+    padding-top: var(--sk-space-4);
     border-top: 1px solid var(--sk-linie);
   }
   .zahlen div {
     display: flex;
     flex-direction: column-reverse;
     justify-content: flex-end;
-    gap: 4px;
+    gap: var(--sk-space-1);
   }
   .zahlen dt {
-    font-size: 14px;
+    font-size: var(--sk-fs-klein);
     line-height: 1.45;
     color: var(--sk-schiefer);
   }
@@ -274,16 +274,16 @@ const zahlen = [
   .vierer {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 20px;
+    gap: var(--sk-space-5);
   }
   .vierer--weit {
-    gap: 32px;
+    gap: var(--sk-space-8);
   }
 
   .story {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr);
-    gap: 56px;
+    gap: var(--sk-space-12);
     align-items: start;
   }
 
@@ -291,7 +291,7 @@ const zahlen = [
   .werdegang {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr));
-    gap: 32px 64px;
+    gap: var(--sk-space-8) var(--sk-space-16);
   }
   /* Nach der dunklen Fläche braucht der nächste Abschnitt den vollen Abstand */
   :global(.sk-section.nach-kohle) {
@@ -304,7 +304,7 @@ const zahlen = [
 
   .leitsatz {
     max-width: 900px;
-    margin: 0 auto 40px;
+    margin: 0 auto var(--sk-space-10);
     font-family: var(--sk-font-head);
     font-size: clamp(21px, 2.6vw, 30px);
     font-weight: 700;

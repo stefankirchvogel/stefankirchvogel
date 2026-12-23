@@ -27,20 +27,39 @@
     --sk-font-body: var(--font-plex-sans);
 
     /* ── Typografie ─────────────────────────── */
+    --sk-fs-h2: clamp(28px, 4vw, 40px);
+    --sk-fs-gross: 26px;
     --sk-fs-lead: 21px;
     --sk-fs-body: 18px;
     --sk-fs-card: 17px;
     --sk-fs-klein: 15px;
-    --sk-fs-h2: clamp(28px, 4vw, 40px);
+    --sk-fs-meta: 13px;
+    --sk-fs-mikro: 11px;
     --sk-ls-body: 0.01em;
     --sk-ls-head: -0.02em;
     --sk-fw-head: 700;
 
     /* ── Formen & Abstände ──────────────────── */
+    --sk-radius-s: 4px;
+    --sk-radius-m: 8px;
+    --sk-radius-l: 12px;
     --sk-radius-card: 16px;
     --sk-radius-cta: 24px;
     --sk-radius-pill: 999px;
-    --sk-space: 8px;
+
+    /* Abstände: 4er-Raster, Name = Vielfaches von 4px */
+    --sk-space-1: 4px;
+    --sk-space-2: 8px;
+    --sk-space-3: 12px;
+    --sk-space-4: 16px;
+    --sk-space-5: 20px;
+    --sk-space-6: 24px;
+    --sk-space-8: 32px;
+    --sk-space-10: 40px;
+    --sk-space-12: 48px;
+    --sk-space-16: 64px;
+    --sk-space-24: 96px;
+
     --sk-section: 40px;
     --sk-container: 1200px;
     --sk-gutter: 32px;
@@ -92,7 +111,7 @@
   .sk-grid-3 {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 24px;
+    gap: var(--sk-space-6);
   }
 
   .sk-hl {

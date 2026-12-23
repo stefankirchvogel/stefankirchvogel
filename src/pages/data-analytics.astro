@@ -360,17 +360,17 @@ const regeln = [
   .textspalten {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 48px;
+    gap: var(--sk-space-12);
   }
 
   .vergleich {
     display: grid;
     grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
-    gap: 48px;
+    gap: var(--sk-space-12);
     align-items: center;
   }
   .vergleich__text :global(.sk-sh) {
-    margin-bottom: 24px;
+    margin-bottom: var(--sk-space-6);
   }
   .regeln {
     margin: 0;
@@ -379,10 +379,10 @@ const regeln = [
   }
   .regeln li {
     display: flex;
-    gap: 16px;
-    padding-block: 14px;
+    gap: var(--sk-space-4);
+    padding-block: var(--sk-space-4);
     border-top: 1px solid var(--sk-linie);
-    font-size: 16px;
+    font-size: var(--sk-fs-klein);
     line-height: 1.5;
     color: var(--sk-schrift);
   }
@@ -394,7 +394,7 @@ const regeln = [
   }
   .regeln__nummer {
     font-family: var(--sk-font-head);
-    font-size: 14px;
+    font-size: var(--sk-fs-klein);
     font-weight: 700;
     line-height: 1.7;
     color: var(--sk-gruen);
@@ -403,29 +403,29 @@ const regeln = [
   .fragen {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
+    gap: var(--sk-space-4);
   }
 
   .pakete,
   .zielgruppen {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 20px;
+    gap: var(--sk-space-5);
   }
   .zeitsaetze-titel {
-    margin: 40px 0 16px;
-    font-size: 22px;
+    margin: var(--sk-space-10) 0 var(--sk-space-4);
+    font-size: var(--sk-fs-lead);
     line-height: 1.3;
     color: var(--sk-schrift);
   }
   .zeitsaetze {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
+    gap: var(--sk-space-5);
   }
   .preis-hinweis {
-    margin: 16px 0 0;
-    font-size: 14px;
+    margin: var(--sk-space-4) 0 0;
+    font-size: var(--sk-fs-klein);
     color: var(--sk-schiefer);
   }
 

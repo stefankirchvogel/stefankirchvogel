@@ -39,14 +39,14 @@ const { id = 'kontakt', titel, buttonText = 'Erstgespräch vereinbaren', buttonH
 <style>
   .sk-cta-wrap {
     padding-block: calc(var(--sk-section) / 2);
-    scroll-margin-top: 24px;
+    scroll-margin-top: var(--sk-space-6);
   }
   .sk-cta {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 32px;
+    gap: var(--sk-space-8);
     padding: clamp(32px, 6vw, 64px);
     background: var(--sk-gruen);
     border-radius: var(--sk-radius-cta);
@@ -55,21 +55,21 @@ const { id = 'kontakt', titel, buttonText = 'Erstgespräch vereinbaren', buttonH
     flex: 1 1 420px;
   }
   .sk-cta__title {
-    margin: 0 0 12px;
+    margin: 0 0 var(--sk-space-3);
     font-size: clamp(28px, 4vw, 40px);
     line-height: 1.15;
     color: var(--sk-kreide);
   }
   .sk-cta__lead {
     max-width: 56ch;
-    font-size: 16px;
+    font-size: var(--sk-fs-klein);
     line-height: 1.6;
     color: var(--sk-auf-gruen-text);
   }
   .sk-cta__kontakt {
-    margin: 16px 0 0;
+    margin: var(--sk-space-4) 0 0;
     font-family: var(--sk-font-head);
-    font-size: 13px;
+    font-size: var(--sk-fs-meta);
     color: var(--sk-auf-gruen-text);
   }
   .sk-cta__kontakt a {
