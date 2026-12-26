@@ -11,6 +11,10 @@ DirectorySlash Off
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
+  # www.kirchvogel.tech → kirchvogel.tech (in Plesk ist „Bevorzugte Domain“ gesperrt)
+  RewriteCond %{HTTP_HOST} ^www\.kirchvogel\.tech$ [NC]
+  RewriteRule ^ https://kirchvogel.tech%{REQUEST_URI} [R=301,L]
+
   # /kontakt/ → /kontakt (dauerhaft, damit nur eine URL je Seite im Index landet)
   RewriteCond %{REQUEST_FILENAME} -d
   RewriteRule ^(.+)/$ /$1 [R=301,L]
@@ -31,3 +35,8 @@ DirectorySlash Off
     Header set Cache-Control "public, max-age=0, must-revalidate"
   </If>
 </IfModule>
+
+# ── Upload-Protokoll der GitHub Action nicht öffentlich ausliefern ──
+<Files ".ftp-deploy-sync-state.json">
+  Require all denied
+</Files>
