@@ -35,8 +35,3 @@ DirectorySlash Off
     Header set Cache-Control "public, max-age=0, must-revalidate"
   </If>
 </IfModule>
-
-# ── Upload-Protokoll der GitHub Action nicht öffentlich ausliefern ──
-<Files ".ftp-deploy-sync-state.json">
-  Require all denied
-</Files>
