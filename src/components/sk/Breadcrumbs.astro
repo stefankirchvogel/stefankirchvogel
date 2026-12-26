@@ -54,9 +54,16 @@ const schema = {
   .sk-breadcrumbs {
     padding-top: var(--sk-space-4);
   }
-  /* Hero direkt unter den Brotkrumen: Abstand nach oben stark verkürzen */
-  .sk-breadcrumbs + :global(.sk-hero) {
+  /* Hero unter den Brotkrumen: Abstand nach oben stark verkürzen.
+     "~" statt "+", weil das JSON-LD Script dazwischen steht. */
+  .sk-breadcrumbs ~ :global(.sk-hero) {
     padding-top: var(--sk-space-6);
+  }
+  /* Nur auf Desktop zeigen, gleicher Breakpoint wie die Navigation */
+  @media (max-width: 1000px) {
+    .sk-breadcrumbs {
+      display: none;
+    }
   }
   .sk-breadcrumbs__list {
     display: flex;

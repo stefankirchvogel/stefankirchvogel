@@ -243,20 +243,20 @@ const isActive = (href?: string) => (href ? normalize(href) === currentPath : fa
     align-items: center;
     height: 44px;
     padding: 0 var(--sk-space-6);
-    border: 1px solid var(--sk-gruen);
+    background: var(--sk-gruen);
     border-radius: var(--sk-radius-pill);
     font-family: var(--sk-font-body);
     font-weight: 600;
     font-size: var(--sk-fs-klein);
-    color: var(--sk-gruen);
+    color: var(--sk-kreide);
     text-decoration: none;
-    transition:
-      background 0.15s,
-      color 0.15s;
+    transition: background 0.15s;
   }
   .sk-nav__cta:hover {
-    background: var(--sk-gruen);
-    color: var(--sk-kreide);
+    background: var(--sk-gruen-hover);
+  }
+  .sk-nav__cta:active {
+    background: color-mix(in srgb, var(--sk-gruen-hover) 85%, black);
   }
 
   .sk-brand:focus-visible,
@@ -268,9 +268,23 @@ const isActive = (href?: string) => (href ? normalize(href) === currentPath : fa
     outline-offset: 4px;
     border-radius: var(--sk-radius-m);
   }
+  .sk-nav__cta:focus-visible {
+    border-radius: var(--sk-radius-pill);
+  }
 
   .sk-burger {
     display: none;
+  }
+
+  @media (min-width: 1001px) {
+    .sk-header {
+      position: sticky;
+      top: 0;
+    }
+    /* Sprungmarken landen unter der fixierten Navigation statt dahinter */
+    :global(html) {
+      scroll-padding-top: 85px;
+    }
   }
 
   @media (max-width: 1000px) {

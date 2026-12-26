@@ -35,7 +35,9 @@ const schema = {
   aria-label="Breadcrumb"
   class:list={[
     'text-sm text-muted',
-    bar ? 'max-w-7xl mx-auto w-full px-3 lg:px-6 pt-4 [&>ol]:ml-2 rtl:[&>ol]:ml-0 rtl:[&>ol]:mr-2' : '',
+    bar
+      ? 'hidden min-[1001px]:block max-w-7xl mx-auto w-full px-3 lg:px-6 pt-4 [&>ol]:ml-2 rtl:[&>ol]:ml-0 rtl:[&>ol]:mr-2'
+      : '',
     className,
   ]}
 >
