@@ -115,14 +115,28 @@ const auswahl = [
       <p id="kontakt-anliegen-fehler" class="sk-feld__fehler" hidden></p>
     </div>
 
+    <!-- Honeypot gegen Spam-Bots: für Menschen unsichtbar, Bots füllen es aus. -->
+    <div class="sk-form__falle" aria-hidden="true">
+      <label for="kontakt-fax">Fax</label>
+      <input id="kontakt-fax" name="fax" type="text" tabindex="-1" autocomplete="off" />
+    </div>
+
     <div class="sk-form__fuss">
       <Button arrow>Anfrage senden</Button>
     </div>
 
     <div class="sk-form__status" role="status">
-      <p hidden>
+      <p data-status="inaktiv" hidden>
         Das Formular ist noch nicht aktiv, Ihre Anfrage wurde nicht gesendet. Bitte schreiben Sie mir an{' '}
         <a href={`mailto:${email}`}>{email}</a>.
+      </p>
+      <p data-status="sendet" hidden>Ihre Anfrage wird gesendet …</p>
+      <p data-status="ok" class="sk-form__ok" hidden>
+        Danke, Ihre Anfrage ist angekommen. Sie hören in der Regel innerhalb von 24 Stunden von mir.
+      </p>
+      <p data-status="fehler" class="sk-form__fehler" hidden>
+        <span data-meldung>Ihre Anfrage konnte gerade nicht gesendet werden.</span> Bitte versuchen Sie es noch einmal oder
+        schreiben Sie mir an <a href={`mailto:${email}`}>{email}</a>.
       </p>
     </div>
   </form>
@@ -143,7 +157,42 @@ const auswahl = [
     const felder = Array.from(
       form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input[required], textarea[data-max]')
     );
-    const status = form.querySelector<HTMLElement>('.sk-form__status p');
+    const meldungen = Array.from(form.querySelectorAll<HTMLElement>('.sk-form__status [data-status]'));
+    const knopf = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    // Für die Zeitsperre in kontakt.php: Bots senden meist sofort nach dem Laden.
+    let geoeffnet = Date.now();
+
+    const zeige = (status?: 'inaktiv' | 'sendet' | 'ok' | 'fehler', text?: string) => {
+      meldungen.forEach((p) => (p.hidden = p.dataset.status !== status));
+      const ziel = form.querySelector<HTMLElement>('[data-meldung]');
+      if (status === 'fehler' && ziel) ziel.textContent = text || 'Ihre Anfrage konnte gerade nicht gesendet werden.';
+    };
+
+    const sende = async () => {
+      zeige('sendet');
+      if (knopf) knopf.disabled = true;
+      try {
+        const inhalt = new FormData(form);
+        inhalt.set('dauer', String(Date.now() - geoeffnet));
+        const antwort = await fetch(form.action, {
+          method: 'POST',
+          body: inhalt,
+          headers: { Accept: 'application/json' },
+        });
+        const daten = await antwort.json().catch(() => ({}));
+        if (antwort.ok && daten.ok) {
+          form.reset();
+          geoeffnet = Date.now();
+          zeige('ok');
+        } else {
+          zeige('fehler', daten.meldung);
+        }
+      } catch {
+        zeige('fehler');
+      } finally {
+        if (knopf) knopf.disabled = false;
+      }
+    };
 
     const pruefe = (feld: HTMLInputElement | HTMLTextAreaElement) => {
       // Kein maxlength: Das würde überzählige Zeichen stillschweigend abschneiden.
@@ -175,19 +224,23 @@ const auswahl = [
     });
 
     form.addEventListener('submit', (event) => {
-      if (status) status.hidden = true;
+      // Ohne JavaScript schickt der Browser das Formular normal ab (kontakt.php leitet auf /danke weiter).
+      event.preventDefault();
+      zeige();
 
       const ersterFehler = felder.filter((feld) => !pruefe(feld))[0];
       if (ersterFehler) {
-        event.preventDefault();
         ersterFehler.focus();
         return;
       }
 
       if (!form.dataset.aktiv) {
-        event.preventDefault();
-        if (status) status.hidden = false;
+        zeige('inaktiv');
+        return;
       }
+
+      if (knopf?.disabled) return;
+      sende();
     });
   }
 
@@ -348,6 +401,25 @@ const auswahl = [
     margin: var(--sk-space-6) 0 0;
     font-size: var(--sk-fs-klein);
     line-height: 1.5;
+  }
+  .sk-form__status .sk-form__ok {
+    font-weight: 600;
+    color: var(--sk-gruen);
+  }
+  .sk-form__status .sk-form__fehler {
+    color: var(--sk-ocker);
+  }
+  /* Honeypot: aus dem sichtbaren Bereich geschoben statt display:none, das manche Bots erkennen. */
+  .sk-form__falle {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .sk-form button[disabled] {
+    opacity: 0.6;
+    cursor: wait;
   }
 
   @media (max-width: 640px) {

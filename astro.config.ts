@@ -56,7 +56,10 @@ export default defineConfig({
   ],
 
   integrations: [
-    sitemap(),
+    sitemap({
+      // Die Dankeseite nach dem Kontaktformular ist noindex und gehört nicht in die Sitemap.
+      filter: (page) => !/\/danke\/?$/.test(page),
+    }),
     mdx(),
     icon({
       // Local SVG icons (used as <Icon name="file-name" />) live next to the other assets.
