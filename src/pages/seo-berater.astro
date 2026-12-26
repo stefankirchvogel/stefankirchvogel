@@ -7,7 +7,7 @@ import Button from '~/components/sk/Button.astro';
 import Hero from '~/components/sk/Hero.astro';
 import SearchAppsAnimation from '~/components/sk/SearchAppsAnimation.astro';
 import TextColumn from '~/components/sk/TextColumn.astro';
-import ProcessFlow from '~/components/sk/ProcessFlow.astro';
+import SeoAnsatz from '~/components/sk/SeoAnsatz.astro';
 import DetailList from '~/components/sk/DetailList.astro';
 import Schedule from '~/components/sk/Schedule.astro';
 import PriceCard from '~/components/sk/PriceCard.astro';
@@ -64,7 +64,6 @@ const nachverfolgung = [
     text: 'Regelmäßig messen, wo Sie bei Google stehen, welche Seiten geklickt werden und bei welchen Fragen die KI Sie nennt. Was wirkt, wird ausgebaut. Was nicht wirkt, wird angepasst.',
   },
 ];
-const titelVon = (schritte: { titel: string }[]) => schritte.map((schritt) => schritt.titel);
 ---
 
 <Layout metadata={metadata}>
@@ -145,15 +144,9 @@ const titelVon = (schritte: { titel: string }[]) => schritte.map((schritt) => sc
   </Section>
 
   <Section id="ansatz" nummer="02" label="Mein Ansatz">
-    <SectionHeader zentriert>
-      Verstehen, handeln und <span class="sk-hl">dranbleiben</span>.
-    </SectionHeader>
-
-    <ProcessFlow
-      grundlage={{ label: 'Grundlage', schritte: titelVon(grundlage) }}
-      massnahmen={{ label: 'Maßnahmen', schritte: titelVon(massnahmen) }}
-      nachverfolgung={{ label: 'Nachverfolgung', schritte: titelVon(nachverfolgung) }}
-    />
+    <div class="ansatz-animation">
+      <SeoAnsatz />
+    </div>
     <DetailList
       eintraege={[
         ...grundlage.map((schritt) => ({ ...schritt, ton: 'ocker' as const })),
@@ -362,6 +355,10 @@ const titelVon = (schritte: { titel: string }[]) => schritte.map((schritt) => sc
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--sk-space-12);
+  }
+
+  .ansatz-animation {
+    margin-bottom: var(--sk-space-12);
   }
 
   .zeitplan-hinweis {
