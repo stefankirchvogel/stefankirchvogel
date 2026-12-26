@@ -12,6 +12,10 @@ interface Props {
 }
 
 const { titel, karte, href, bild, bildAlt = '', einstieg } = Astro.props;
+
+// Eigener Link, damit der Slider einen eigenen Hover hat. Per Tab reicht der Link im Titel.
+const Einstieg = href ? 'a' : 'div';
+const einstiegAttrs = href ? { href, tabindex: -1 } : {};
 ---
 
 <article class="sk-card" data-karte={karte}>
@@ -38,23 +42,28 @@ const { titel, karte, href, bild, bildAlt = '', einstieg } = Astro.props;
         <div class="sk-card__platzhalter" aria-hidden="true" />
       )
     }
-
-    {
-      einstieg && (
-        <div class="sk-card__einstieg">
-          <p class="sk-card__einstieg-label">Einstieg</p>
-          <p class="sk-card__einstieg-titel">{einstieg.titel}</p>
-          <p class="sk-card__einstieg-text">{einstieg.text}</p>
-          {einstieg.preis && <p class="sk-card__einstieg-preis">{einstieg.preis}</p>}
-        </div>
-      )
-    }
   </div>
+
+  {
+    einstieg && (
+      <Einstieg class="sk-card__einstieg" {...einstiegAttrs}>
+        <p class="sk-card__einstieg-label">Einstieg</p>
+        <p class="sk-card__einstieg-titel">{einstieg.titel}</p>
+        <div class="sk-card__einstieg-mehr">
+          <div>
+            <p class="sk-card__einstieg-text">{einstieg.text}</p>
+            {einstieg.preis && <p class="sk-card__einstieg-preis">{einstieg.preis}</p>}
+          </div>
+        </div>
+      </Einstieg>
+    )
+  }
 </article>
 
 <style>
   .sk-card {
     position: relative;
+    isolation: isolate;
     display: flex;
     flex-direction: column;
     height: 100%;
@@ -65,16 +74,21 @@ const { titel, karte, href, bild, bildAlt = '', einstieg } = Astro.props;
       transform 0.25s ease,
       box-shadow 0.25s ease;
   }
-  .sk-card:hover,
   .sk-card.is-hover {
     transform: translateY(-6px);
     box-shadow: 0 16px 40px rgb(31 111 92 / 0.18);
   }
+  /* Nur mit Maus: auf Touch würde der erste Tipp sonst nur den Hover auslösen statt den Link */
+  @media (hover: hover) and (pointer: fine) {
+    .sk-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgb(31 111 92 / 0.18);
+    }
+  }
 
   /* ── Oben: Titel + Text ── */
+  /* Bewusst nicht positioniert, sonst deckt der Link (::after) nur diesen Teil ab */
   .sk-card__body {
-    position: relative;
-    z-index: 1;
     padding: var(--sk-space-8) var(--sk-space-8) var(--sk-space-6);
     text-align: center;
   }
@@ -112,6 +126,7 @@ const { titel, karte, href, bild, bildAlt = '', einstieg } = Astro.props;
   .sk-card__media {
     --sk-card-ueberlappung: 40px;
     position: relative;
+    z-index: -1; /* Bild liegt hinter dem Text */
     margin-top: auto;
   }
   .sk-card__media :global(img),
@@ -134,10 +149,12 @@ const { titel, karte, href, bild, bildAlt = '', einstieg } = Astro.props;
     background: var(--sk-flaeche);
   }
   .sk-card__einstieg {
+    display: block;
+    text-decoration: none;
     position: absolute;
     left: 50%;
     bottom: -1px;
-    z-index: 3;
+    z-index: 3; /* über der Linkfläche der Karte */
     width: calc(100% - 64px);
     padding: var(--sk-space-4) var(--sk-space-4);
     transform: translateX(-50%);
@@ -178,5 +195,33 @@ const { titel, karte, href, bild, bildAlt = '', einstieg } = Astro.props;
     font-weight: 600;
     font-size: var(--sk-fs-klein);
     color: var(--sk-gruen);
+  }
+
+  /* Desktop: nur Label + Titel sichtbar, der Rest fährt erst beim Hover über den Slider hoch
+     (Hover über die Karte hebt nur die Karte hervor). Tastaturfokus klappt ebenfalls aus.
+     Mobil und auf Touch Geräten bleibt der Einstieg immer ausgeklappt. */
+  @media (min-width: 901px) and (hover: hover) and (pointer: fine) {
+    .sk-card__einstieg-mehr {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition:
+        grid-template-rows 0.3s ease,
+        opacity 0.3s ease;
+    }
+    .sk-card__einstieg-mehr > div {
+      min-height: 0;
+      overflow: hidden;
+    }
+    .sk-card__einstieg:hover .sk-card__einstieg-mehr,
+    .sk-card:has(.sk-card__link:focus-visible) .sk-card__einstieg-mehr {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sk-card__einstieg-mehr {
+      transition: none;
+    }
   }
 </style>
