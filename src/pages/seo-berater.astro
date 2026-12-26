@@ -197,27 +197,32 @@ const titelVon = (schritte: { titel: string }[]) => schritte.map((schritt) => sc
         label="Einstieg"
         titel="Sichtbarkeits Audit"
         preis="ab 800 €"
-        hinweis="einmalig · 1–2 Wochen"
+        hinweis="einmalig"
         leistungen={['Wie sichtbar bin ich?', 'Wo hakt es?', 'Wer sind meine Wettbewerber?', 'Keyword Recherche']}
         buttonText="Audit anfragen"
       />
       <PriceCard
         label="Paket"
         titel="Starter"
-        preis="ab 2.200 €"
-        hinweis="einmalig · Projekt"
-        leistungen={['Sichtbarkeits Audit', 'Maßnahmenempfehlung & Priorisierung']}
-        zusatz={['OnPage Umsetzung']}
+        preis="ab 1.690 €"
+        hinweis="inkl. 5 Kernseiten"
+        leistungen={['Sichtbarkeits Audit']}
+        zusatz={['OnPage', 'Texte überarbeitet', 'Messbasis & Übergabe']}
         buttonText="Starter anfragen"
         empfohlen
       />
       <PriceCard
         label="Paket"
         titel="Grower"
-        preis="ab 3.600 €"
-        hinweis="einmalig · Projekt"
-        leistungen={['Sichtbarkeits Audit', 'Maßnahmenempfehlung & Priorisierung', 'OnPage Umsetzung']}
-        zusatz={['Content Erstellung (z. B. Landingpage / SEO Text für bestehende Seiten)']}
+        preis="ab 2.990 €"
+        hinweis="inkl. 5 + 3 neue Seiten"
+        leistungen={[
+          'Sichtbarkeits Audit',
+          'OnPage',
+          'Texte überarbeitet',
+          'Messbasis & Übergabe',
+        ]}
+        zusatz={['3 neue Seiten, z. B. für ein fehlendes Keyword']}
         buttonText="Grower anfragen"
       />
       <PriceCard
@@ -234,6 +239,18 @@ const titelVon = (schritte: { titel: string }[]) => schritte.map((schritt) => sc
         buttonText="Betreuung anfragen"
         dunkel
       />
+    </div>
+
+    <div class="umfang">
+      <div class="umfang__text">
+        <h3 class="umfang__titel">Den Umfang entwickeln wir gemeinsam.</h3>
+        <p class="umfang__beschreibung">
+          Jede Website und jedes Ziel ist anders. Im kostenlosen Erstgespräch schauen wir genau hin, was Sie brauchen,
+          und legen zusammen fest, welche Seiten, Texte und Maßnahmen dazugehören. Danach erhalten Sie ein Angebot, das
+          zu Ihrem Bedarf passt.
+        </p>
+      </div>
+      <Button href={getPermalink('/kontakt')} arrow>Erstgespräch vereinbaren</Button>
     </div>
 
     <h3 class="zeitsaetze-titel">Lieber flexibel? Nach Zeit.</h3>
@@ -291,7 +308,7 @@ const titelVon = (schritte: { titel: string }[]) => schritte.map((schritt) => sc
         {
           frage: 'Was kostet SEO bei Ihnen?',
           antwort:
-            'Das Sichtbarkeits Audit startet ab 800 €. Der Starter beginnt bei 2.200 €, der Grower bei 3.600 €, die laufende Betreuung bei 690 € im Monat. Kleinere Aufgaben rechne ich nach Stundensatz (110 €) oder Tagessatz (840 €) ab. Alle Preise zzgl. USt.',
+            'Das Sichtbarkeits Audit startet ab 800 €. Der Starter für 5 Kernseiten beginnt bei 1.690 €, der Grower mit 3 zusätzlichen neuen Seiten bei 2.990 €. Der genaue Preis richtet sich nach der Größe Ihrer Website, das klären wir im Erstgespräch. Die laufende Betreuung startet bei 690 € im Monat. Kleinere Aufgaben rechne ich nach Stundensatz (110 €) oder Tagessatz (840 €) ab. Alle Preise zzgl. USt.',
         },
         {
           frage: 'Setzen Sie die Maßnahmen selbst um?',
@@ -366,6 +383,33 @@ const titelVon = (schritte: { titel: string }[]) => schritte.map((schritt) => sc
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: var(--sk-space-5);
+  }
+  .umfang {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sk-space-6) var(--sk-space-12);
+    margin-top: var(--sk-space-8);
+  }
+  .umfang__text {
+    flex: 1 1 280px;
+    max-width: 720px;
+  }
+  .umfang p,
+  .umfang__titel {
+    margin: 0;
+  }
+  .umfang .umfang__titel {
+    font-size: var(--sk-fs-card);
+    line-height: 1.4;
+    color: var(--sk-schrift);
+  }
+  .umfang .umfang__beschreibung {
+    margin-top: var(--sk-space-1);
+    font-size: var(--sk-fs-klein);
+    line-height: 1.6;
+    color: var(--sk-schiefer);
   }
   .zeitsaetze-titel {
     margin: var(--sk-space-10) 0 var(--sk-space-4);
