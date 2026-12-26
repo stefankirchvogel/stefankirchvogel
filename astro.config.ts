@@ -57,7 +57,6 @@ export default defineConfig({
 
   integrations: [
     sitemap({
-      // Die Dankeseite nach dem Kontaktformular ist noindex und gehört nicht in die Sitemap.
       filter: (page) => !/\/danke\/?$/.test(page),
     }),
     mdx(),
